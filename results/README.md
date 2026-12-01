@@ -1,87 +1,90 @@
-<a id="program-setting-results"></a>
+# Results
 
-# Results for code-as-policy
+Aggregates behind the tables of [arXiv:2610.19589v2](https://arxiv.org/abs/2610.19589v2).
+This file is generated from [`paper-v2.json`](paper-v2.json) by `python3 scripts/render_results.py`.
 
-Main code-as-policy cohort: 26 models, 130 A and 130 S trajectories on the same 324 JRA races over 10 race days (2024-01-06 to 2024-02-03). Protocol `economic-v1`, projection `objective-v5`, tariff `score-yen-v2` (multiplier 0.5, hit bonus 100); see the [code-as-policy reproduction guide](../docs/REPRODUCING.md).
+All runs use the same 324 JRA races over 10 race days (2024-01-06 to 2024-02-03).
 
-Snapshot: 2026-10-18 16:58:57 EDT. Schedule SHA-256 `1f74656e91857339a1e1d429bee555db317c84909904d9f26dc9ea5d2695c808`.
+## Table 2: code-as-policy, 29 configurations
 
-## Main table
+Each row averages 5 Reflect runs, each paired with a Frozen control. Rows are ranked by net score per race.
 
-For this snapshot, each model contributes rounds 1–5 by round index. Complete later rounds appear only in the [robustness table](#robustness-rounds-beyond-the-main-table). Rows are sorted by mean log gain; the order is not a significance ranking.
+| Model | Net / race | Log gain ± SD | Top-1 % | Top-3 % | Reflect − Frozen ± SE | Predictors used | Kelly % | Flat WIN % |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| GPT-6-Astra | +61.3 | 0.523 ± 0.008 | 30.0 | 48.0 | 0.000 ± 0.000 | 1.0 | −3.2 | −7.8 |
+| GPT-6.1-Sol | +59.5 | 0.525 ± 0.002 | 28.5 | 48.3 | 0.000 ± 0.000 | 1.0 | −12.4 | −10.9 |
+| Gemini 4 Argon | +54.2 | 0.471 ± 0.017 | 27.4 | 45.9 | +0.001 ± 0.003 | 1.8 | −22.8 | −16.9 |
+| Claude Opus 5.5 | +53.1 | 0.453 ± 0.030 | 27.5 | 46.0 | −0.001 ± 0.001 | 1.2 | −21.2 | −13.1 |
+| GPT-6.1-Terra | +52.6 | 0.460 ± 0.028 | 26.9 | 46.3 | +0.006 ± 0.005 | 2.0 | −22.6 | −16.5 |
+| Claude Opus 5 | +51.4 | 0.469 ± 0.039 | 27.5 | 45.7 | −0.001 ± 0.003 | 3.4 | −14.9 | −12.8 |
+| Claude Fable 5.1 | +50.7 | 0.456 ± 0.048 | 26.7 | 45.6 | +0.007 ± 0.011 | 5.0 | −26.2 | −16.3 |
+| GPT-5.6-Sol | +50.6 | 0.473 ± 0.023 | 27.8 | 45.9 | +0.004 ± 0.004 | 4.2 | −11.7 | −9.8 |
+| GPT-6-Sol | +50.2 | 0.471 ± 0.019 | 27.3 | 45.4 | +0.009 ± 0.004 | 4.2 | −13.4 | −10.8 |
+| GLM-5.3 | +38.6 | 0.401 ± 0.054 | 24.6 | 43.5 | +0.017 ± 0.010 | 5.8 | −23.1 | −16.2 |
+| Qwen3.8-2.4T-A95B | +37.7 | 0.367 ± 0.048 | 24.6 | 43.1 | +0.030 ± 0.012 | 4.2 | −16.9 | −13.3 |
+| MiMo-V2.6-Pro | +35.5 | 0.338 ± 0.195 | 24.6 | 42.9 | +0.203 ± 0.027\* | 4.8 | −7.2 | −6.9 |
+| Kimi-K3 | +32.2 | 0.348 ± 0.112 | 24.8 | 42.7 | +0.354 ± 0.049\* | 5.4 | −12.0 | −11.8 |
+| Hunyuan-4-Preview | +30.5 | 0.354 ± 0.202 | 23.2 | 40.7 | +0.018 ± 0.008 | 7.8 | −32.6 | −17.2 |
+| DeepSeek-V4.1-Flash | +30.0 | 0.323 ± 0.130 | 23.8 | 41.3 | −0.068 ± 0.017 | 5.8 | −32.7 | −18.6 |
+| Kimi-K3.1-Pro | +27.5 | 0.296 ± 0.201 | 24.9 | 43.4 | −0.056 ± 0.012\* | 6.8 | −28.4 | −16.5 |
+| DeepSeek-V4-Flash | +23.7 | 0.242 ± 0.141 | 21.5 | 40.0 | +0.010 ± 0.027 | 4.0 | −34.8 | −22.7 |
+| MiMo-V2.5-Pro | +23.2 | 0.179 ± 0.163 | 24.1 | 41.6 | +0.367 ± 0.035\* | 6.8 | −44.5 | −25.0 |
+| GPT-6-Luna | +22.4 | 0.200 ± 0.162 | 18.6 | 36.9 | +0.035 ± 0.008\* | 3.0 | −54.1 | −29.7 |
+| GLM-5.3-Flash | +22.0 | 0.286 ± 0.225 | 23.4 | 42.4 | +0.297 ± 0.047\* | 6.4 | −24.6 | −17.8 |
+| DeepSeek-V4-Pro | +21.4 | 0.270 ± 0.162 | 21.0 | 39.1 | +0.166 ± 0.029\* | 5.8 | −16.4 | −15.1 |
+| GPT-5.6-Luna | +20.6 | 0.214 ± 0.094 | 22.8 | 41.0 | −0.014 ± 0.009 | 4.6 | −38.6 | −20.6 |
+| MiMo-V2.6-Flash | +20.5 | 0.202 ± 0.143 | 17.3 | 36.8 | +0.008 ± 0.008 | 3.4 | −48.3 | −28.8 |
+| GPT-5.6-Terra | +14.7 | 0.170 ± 0.119 | 16.6 | 35.0 | −0.072 ± 0.016\* | 2.8 | −58.0 | −33.9 |
+| Gemma-4-26B-A4B | +7.8 | 0.070 ± 0.063 | 17.0 | 34.4 | −0.009 ± 0.023 | 5.2 | −52.5 | −27.2 |
+| Nemotron-3.5-Lightning | −0.6 | 0.000 ± 0.000 | 7.3 | 23.4 | 0.000 ± 0.000 | 1.4 | −56.6 | −25.0 |
+| Nemotron-3-Ultra-550B | −10.2 | −0.083 ± 0.247 | 14.9 | 31.7 | +0.359 ± 0.061\* | 9.2 | −42.7 | −23.4 |
+| Qwen3.5-35B-A3B | −25.2 | −0.218 ± 0.428 | 12.4 | 28.0 | −0.234 ± 0.133 | 10.6 | −67.5 | −40.7 |
+| Qwen3.5-9B | −33.0 | −0.280 ± 0.291 | 13.2 | 28.6 | −0.304 ± 0.065\* | 13.0 | −60.9 | −20.4 |
 
-| Model | Rounds A / S | Log gain ± SD | Share of v5 ref. | Brier skill ± SD | Top-1 | Top-3 precision | Program delivery | A − S [95% CI] | A − (S+Te) [95% CI] |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| GPT-6.1-Sol | 5 / 5 | 0.525 ± 0.002 | 86% | 0.093 ± 0.002 | 28.5% | 48.3% | 100.0% | A ≡ S | −0.011 [−0.032, 0.009] |
-| GPT-6-Astra | 5 / 5 | 0.523 ± 0.008 | 86% | 0.094 ± 0.003 | 30.0% | 48.0% | 100.0% | A ≡ S | −0.010 [−0.029, 0.010] |
-| GPT-5.6-Sol | 5 / 5 | 0.473 ± 0.023 | 78% | 0.079 ± 0.003 | 27.8% | 45.9% | 100.0% | +0.004 [−0.005, 0.014] | +0.003 [−0.005, 0.011] |
-| GPT-6-Sol | 5 / 5 | 0.471 ± 0.019 | 77% | 0.078 ± 0.009 | 27.3% | 45.4% | 100.0% | +0.009 [−0.000, 0.018] | −0.001 [−0.009, 0.008] |
-| Claude-Opus-5 | 5 / 5 | 0.469 ± 0.039 | 77% | 0.078 ± 0.008 | 27.5% | 45.7% | 100.0% | −0.001 [−0.007, 0.005] | −0.003 [−0.010, 0.004] |
-| Claude-Fable-5.1 | 5 / 5 | 0.456 ± 0.048 | 75% | 0.076 ± 0.012 | 26.7% | 45.6% | 100.0% | +0.007 [−0.018, 0.031] | +0.010 [−0.009, 0.029] |
-| Claude-Opus-5.5 | 5 / 5 | 0.453 ± 0.030 | 74% | 0.078 ± 0.005 | 27.5% | 46.0% | 100.0% | −0.001 [−0.003, 0.001] | +0.003 [−0.010, 0.015] |
-| GLM-5.3 | 5 / 5 | 0.401 ± 0.054 | 66% | 0.064 ± 0.009 | 24.6% | 43.5% | 100.0% | +0.017 [−0.006, 0.039] | +0.017 [−0.001, 0.035] |
-| Qwen3.8-2.4T-A95B | 5 / 5 | 0.367 ± 0.048 | 60% | 0.058 ± 0.010 | 24.6% | 43.1% | 100.0% | +0.030 [0.002, 0.058] | +0.002 [−0.021, 0.024] |
-| Hunyuan-4-Preview | 5 / 5 | 0.354 ± 0.202 | 58% | 0.060 ± 0.035 | 23.2% | 40.7% | 86.7% | +0.018 [−0.001, 0.037] | +0.013 [−0.002, 0.028] |
-| Kimi-K3 | 5 / 5 | 0.348 ± 0.112 | 57% | 0.053 ± 0.024 | 24.8% | 42.7% | 100.0% | +0.354 [0.244, 0.464] | +0.071 [0.027, 0.115] |
-| MiMo-V2.6-Pro | 5 / 5 | 0.338 ± 0.195 | 56% | 0.057 ± 0.031 | 24.6% | 42.9% | 100.0% | +0.203 [0.141, 0.265] | −0.009 [−0.024, 0.005] |
-| DeepSeek-V4.1-Flash | 5 / 5 | 0.323 ± 0.130 | 53% | 0.051 ± 0.025 | 23.8% | 41.3% | 100.0% | −0.068 [−0.107, −0.029] | −0.071 [−0.111, −0.031] |
-| GLM-5.3-Flash | 5 / 5 | 0.286 ± 0.225 | 47% | 0.037 ± 0.052 | 23.4% | 42.4% | 100.0% | +0.297 [0.190, 0.404] | +0.006 [−0.079, 0.092] |
-| DeepSeek-V4-Pro | 5 / 5 | 0.270 ± 0.162 | 44% | 0.042 ± 0.033 | 21.0% | 39.1% | 99.9% | +0.166 [0.099, 0.232] | +0.082 [0.026, 0.137] |
-| DeepSeek-V4-Flash | 5 / 5 | 0.242 ± 0.141 | 40% | 0.036 ± 0.020 | 21.5% | 40.0% | 100.0% | +0.010 [−0.051, 0.070] | −0.055 [−0.113, 0.003] |
-| GPT-5.6-Luna | 5 / 5 | 0.214 ± 0.094 | 35% | 0.033 ± 0.015 | 22.8% | 41.0% | 100.0% | −0.014 [−0.034, 0.005] | −0.041 [−0.090, 0.008] |
-| MiMo-V2.6-Flash | 5 / 5 | 0.202 ± 0.143 | 33% | 0.032 ± 0.024 | 17.3% | 36.8% | 98.3% | +0.008 [−0.010, 0.025] | +0.004 [−0.019, 0.027] |
-| GPT-6-Luna | 5 / 5 | 0.200 ± 0.162 | 33% | 0.033 ± 0.027 | 18.6% | 36.9% | 95.1% | +0.035 [0.017, 0.053] | +0.038 [0.019, 0.057] |
-| MiMo-V2.5-Pro | 5 / 5 | 0.179 ± 0.163 | 30% | 0.020 ± 0.040 | 24.1% | 41.6% | 99.8% | +0.367 [0.289, 0.445] | −0.035 [−0.078, 0.009] |
-| GPT-5.6-Terra | 5 / 5 | 0.170 ± 0.119 | 28% | 0.025 ± 0.018 | 16.6% | 35.0% | 98.1% | −0.072 [−0.108, −0.037] | −0.068 [−0.103, −0.033] |
-| Gemma-4-26B-A4B | 5 / 5 | 0.070 ± 0.063 | 11% | 0.007 ± 0.027 | 17.0% | 34.4% | 70.0% | −0.009 [−0.062, 0.043] | −0.016 [−0.076, 0.044] |
-| Nemotron-3.5-Lightning | 5 / 5 | 0.000 ± 0.000 | 0% | 0.000 ± 0.000 | 7.3% | 23.4% | 0.0% | A ≡ S | A ≡ S+Te |
-| Nemotron-3-Ultra | 5 / 5 | −0.083 ± 0.247 | −14% | −0.024 ± 0.055 | 14.9% | 31.7% | 98.4% | +0.359 [0.220, 0.498] | −0.079 [−0.204, 0.047] |
-| Qwen3.5-35B-A3B | 5 / 5 | −0.218 ± 0.428 | −36% | −0.056 ± 0.108 | 12.4% | 28.0% | 89.1% | −0.234 [−0.535, 0.067] | −0.258 [−0.559, 0.044] |
-| Qwen3.5-9B | 5 / 5 | −0.280 ± 0.291 | −46% | −0.053 ± 0.068 | 13.2% | 28.6% | 69.6% | −0.304 [−0.450, −0.158] | −0.314 [−0.462, −0.167] |
+\* significant after Holm correction over the 29 configurations.
 
-
-Not listed:
-
-* Gemma-4-E4B (3 complete rounds): DeepInfra deprecated the model on 2026-10-01 and has since served gemma-4-31B-it-turbo under its name, so it cannot reach five rounds.
-* Granite-4.2-8B (4 complete rounds): both round-5 attempts were rejected in warmup by DeepInfra's context window (prompts above 65,536 tokens once 65,536 output tokens are reserved), so it cannot reach five rounds without a protocol change.
-
-A ≡ S (A ≡ S+Te): on every race the A arm predicted exactly what the S arm (its recalibrated version) did, because it never replaced its initial program or never delivered one.
-
-## References
-
-Fixed programs run through the same runtime and tariff on the same races (no model calls).
-
-| Reference | Log gain | Share of v5 ref. | Brier skill | Top-1 | Top-3 precision |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| R0 | 0.000 | 0% | 0.000 | 7.1% | 23.4% |
-| R1 | 0.155 | 25% | 0.024 | 15.7% | 35.7% |
-| R2 | 0.343 | 56% | 0.061 | 23.8% | 42.0% |
-| R3 | 0.298 | 49% | 0.032 | 21.0% | 41.7% |
-
-## Robustness: rounds beyond the main table
-
-Models with complete rounds beyond 5: the same statistics over rounds 1–5 (main) and over every complete round (all).
-
-| Model | Rounds main → all | Log gain main → all | A − S main [95% CI] | A − S all [95% CI] | A − (S+Te) main [95% CI] | A − (S+Te) all [95% CI] |
+| Reference | Net / race | Log gain | Top-1 % | Top-3 % | Kelly % | Flat WIN % |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Kimi-K3 | 5 → 6 | 0.348 → 0.350 | +0.354 [0.244, 0.464] | +0.316 [0.219, 0.413] | +0.071 [0.027, 0.115] | +0.082 [0.038, 0.126] |
-| DeepSeek-V4-Pro | 5 → 6 | 0.270 → 0.266 | +0.166 [0.099, 0.232] | +0.138 [0.081, 0.195] | +0.082 [0.026, 0.137] | +0.067 [0.020, 0.114] |
-| DeepSeek-V4-Flash | 5 → 6 | 0.242 → 0.232 | +0.010 [−0.051, 0.070] | +0.039 [−0.013, 0.090] | −0.055 [−0.113, 0.003] | −0.015 [−0.065, 0.034] |
-| MiMo-V2.5-Pro | 5 → 6 | 0.179 → 0.207 | +0.367 [0.289, 0.445] | +0.304 [0.240, 0.368] | −0.035 [−0.078, 0.009] | −0.033 [−0.072, 0.007] |
+| Large-sample logit baseline | – | 0.462 | 25.3 | 45.9 | −32.8 | −25.0 |
+| Simple logit baseline | +35.4 | 0.343 | 23.8 | 42.0 | −46.8 | −24.6 |
+| Uniform | 0.0 | 0.000 | 7.1 | 23.4 | −57.8 | −26.0 |
+| Closing market | – | 0.757 | 34.0 | 51.4 | – | −19.4 |
 
-## Definitions
+## Tables 3 and 8: code-as-policy vs. LLM-as-policy
 
-* **Log gain:** mean over races of ln[n · (0.98 p + 0.02 / n)] for the winner, where p is the sealed win probability and n the field size; 0 is a uniform forecast. Tied winners average the smoothed probabilities first.
-* **± SD:** sample standard deviation across a model's rounds. Rounds share the same races, so it describes run-to-run variability, not a confidence interval.
-* **Share of v5 ref.:** log gain divided by 0.608, the log gain of a conditional logit fitted on the `objective-v5` fields of 20,730 earlier training races and scored on the same 324 races. It is relative to that fitted model only.
-* **Brier skill:** (1/k − 1/n) − Σ(p̃ᵢ − yᵢ)² with the same smoothing; 0 is uniform.
-* **Top-1 / Top-3 precision:** share of races whose top-ranked runner won / share of the predicted top three that finished in the top three.
-* **Program delivery:** share of A-arm races predicted by a validated program; failed and default predictions remain in every score.
-* **A − S:** A (daily revision) minus S (the frozen initial program) on the same races. Rounds are averaged within each race day, then a day-clustered sandwich standard error with a t(9) critical value gives the 95% interval. Pointwise, no multiple-comparison correction.
-* **A − (S+Te):** A minus S recalibrated online: a temperature and a uniform mix fitted each day only on the trajectory's earlier released days (day 0 is the identity), with no model calls. It separates program revision from recalibration a fixed rule could do.
+9 models, 3 runs per model per workflow. The runs are listed in
+[`artifacts/workflow-cohort.csv`](../artifacts/workflow-cohort.csv).
 
-## Files
+| Workflow | Log gain | Top-1 % | Fee / race | Net / race | Kelly P&L (JPY) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| code-as-policy | 0.392 | 25.5 | 15.9 | 41.2 | −17,737 |
+| LLM-as-policy | 0.316 | 21.9 | 25.6 | 20.5 | −40,192 |
+| Code-as-policy better on | 7/9 | 8/9 | 9/9 | 8/9 | 7/9 |
 
-* [`program-results.json`](program-results.json): machine-readable aggregates for the three tables above (`main`, `references`, `robustness`), plus the snapshot, schedule and exclusions. Table aggregates are stored to six decimal places and rounded further for display here.
+| Model | Log gain: code | Log gain: LLM | Top-1 %: code | Top-1 %: LLM | Top-3 %: code | Top-3 %: LLM |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| DeepSeek-V4-Flash | 0.269 ± 0.180 | 0.297 ± 0.030 | 22.94 ± 2.28 | 22.22 ± 1.63 | 41.60 ± 3.08 | 41.70 ± 0.97 |
+| DeepSeek-V4.1-Flash | 0.233 ± 0.052 | 0.277 ± 0.015 | 21.09 ± 4.03 | 21.50 ± 2.62 | 37.93 ± 1.70 | 41.87 ± 0.45 |
+| GLM-5.3 | 0.422 ± 0.065 | 0.263 ± 0.034 | 25.82 ± 0.99 | 21.19 ± 3.40 | 44.03 ± 1.28 | 40.12 ± 1.43 |
+| GLM-5.3-Flash | 0.410 ± 0.015 | 0.258 ± 0.012 | 25.00 ± 0.82 | 21.09 ± 1.78 | 44.14 ± 0.00 | 40.57 ± 0.86 |
+| GPT-6-Astra | 0.520 ± 0.009 | 0.491 ± 0.028 | 30.14 ± 0.47 | 26.65 ± 1.55 | 48.15 ± 1.16 | 46.16 ± 0.49 |
+| GPT-6-Luna | 0.236 ± 0.165 | 0.112 ± 0.146 | 20.58 ± 4.50 | 12.96 ± 5.56 | 40.12 ± 3.12 | 32.03 ± 7.08 |
+| GPT-6-Sol | 0.474 ± 0.007 | 0.367 ± 0.027 | 28.19 ± 1.17 | 21.71 ± 1.70 | 45.68 ± 1.29 | 43.21 ± 0.36 |
+| GPT-6.1-Sol | 0.524 ± 0.003 | 0.502 ± 0.008 | 28.40 ± 1.11 | 27.06 ± 0.64 | 47.87 ± 0.24 | 45.30 ± 0.59 |
+| MiMo-V2.6-Pro | 0.438 ± 0.058 | 0.281 ± 0.040 | 26.95 ± 0.64 | 23.05 ± 2.87 | 45.64 ± 1.21 | 41.53 ± 1.93 |
 
-All values are aggregates of private trajectories. No race, runner or JRDB record is included.
+## Columns
+
+* **Net / race:** forecast reward minus research fees, in score-yen per race (paper §3.4). Tables 3 and 8 use the
+  common workflow rescoring of Appendix A.5.2.
+* **Log gain:** mean of ln[n · (0.98 p + 0.02 / n)] for the winner, with p the sealed win probability and n the
+  field size. A uniform forecast scores 0.
+* **± SD:** sample standard deviation across runs of the same configuration.
+* **Top-1 / Top-3:** share of races whose top pick won / share of the predicted top three that finished in the top three.
+* **Reflect − Frozen:** paired log-gain difference between daily revision and the frozen initial predictor, with a
+  day-clustered standard error.
+* **Predictors used:** mean number of distinct predictors a Reflect run deployed.
+* **Kelly %:** return on a JPY 100,000 bankroll under WIN staking capped at 1% of the day-start bankroll.
+* **Flat WIN %:** return of JPY 100 on the top pick of every race. Both are settled at official dividends, takeout included.
+
+All values are aggregates. No race, runner or JRDB record is included.

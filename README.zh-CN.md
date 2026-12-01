@@ -2,124 +2,107 @@
 
 [English](README.md) | 简体中文
 
-JockeyBench 评测 LLM 智能体在研究预算约束下开发预测程序的能力。
-论文比较同一框架下的两种工作流。在仓库根目录安装一次即可使用两者。
+论文 **JockeyBench: The Racing Analyst's Last Exam** 的代码
+（[arXiv:2610.19589v2](https://arxiv.org/abs/2610.19589v2) · [项目主页](https://hkust-knowcomp.github.io/JockeyBench/)）。
 
-| 工作流 | 命令 | 智能体开发的内容 | 实验臂 |
-| --- | --- | --- | --- |
-| **code-as-policy** | `jockeybench code-as-policy` | 输出完整排名和获胜概率的 Python 预测程序 | A：每日修订；S：冻结初始程序 |
-| **LLM-as-policy** | `jockeybench llm-as-policy` | 可复用的证据采集计划，LLM 根据计划收集的证据逐场预测 | Adaptive：每日更新策略；Frozen：使用相同初始策略且不更新 |
+JockeyBench 是一个基于 12 年日本赛马数据、控制信息泄漏的回放式基准。智能体要在 10 个比赛日内预测 324 场比赛。
+市场赔率和专家评分不提供给智能体，证据需要通过计费工具购买，赛果在当日预测封存之后才发布。
 
-已有脚本仍可用 `jockeybench program` 调用 code-as-policy，用 `jockeybench research` 调用 LLM-as-policy。
+| 工作流 | 每场比赛由谁决策 | 命令 |
+| --- | --- | --- |
+| **Code-as-policy** | 智能体编写的 Python 预测程序，每个比赛日后可以修订 | `jockeybench code-as-policy` |
+| **LLM-as-policy** | 每场一次新的 LLM 调用，所用证据由智能体编写并可修订的采集计划提供 | `jockeybench llm-as-policy` |
 
-两种设定共用按时间门控的数据服务、计费、预测校验和评分引擎。公开的 LLM-as-policy 整合版使用独立的
-`jockeybench-research-v1` profile；这是新的部署配置，不能视作历史 DeepSeek/Frozen 实验的逐字节复现。
-详见[架构](docs/ARCHITECTURE.md)和 [LLM-as-policy 说明](docs/RESEARCH.md)。
+每条 **Reflect** 轨迹（每日修订）都配有一条 **Frozen** 对照：在相同比赛上始终使用该智能体自己的初始程序或初始计划。
 
-**不分发任何数据。** 使用者需自行订阅 JRDB，再用仓库内的导入器构建私有数据库。2026 年数据仍保持封存。
-详见[数据说明](docs/DATA.md)。
+## 结果
 
-<a id="当前-program-实验结果"></a>
+Table 2 的前几行（code-as-policy，五次运行的均值）。完整的 29 行和两种工作流的对比见 [results](results/README.md)。
 
-## 当前 code-as-policy 实验结果
+| 模型 | 每场净分 | Log gain | Top-1 % | Kelly % | 平注 WIN % |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| GPT-6-Astra | +61.3 | 0.523 | 30.0 | −3.2 | −7.8 |
+| GPT-6.1-Sol | +59.5 | 0.525 | 28.5 | −12.4 | −10.9 |
+| Gemini 4 Argon | +54.2 | 0.471 | 27.4 | −22.8 | −16.9 |
+| Claude Opus 5.5 | +53.1 | 0.453 | 27.5 | −21.2 | −13.1 |
+| GPT-6.1-Terra | +52.6 | 0.460 | 26.9 | −22.6 | −16.5 |
+| *大样本 logit 基线* | – | 0.462 | 25.3 | −32.8 | −25.0 |
+| *收盘市场* | – | 0.757 | 34.0 | – | −19.4 |
 
-[2026-10-18 结果快照](results/README.md)纳入 **26 个模型，每个模型的 A、S 两组均取第 1–5 轮**：
-共 130 条 A 轨迹和 130 条 S 轨迹，使用相同的 324 场比赛、10 个比赛日。
-额外完成的轮次单独用于稳健性比较；不足五个完整轮次的两个模型列入排除说明。
-这些结果属于 code-as-policy，表格同时提供[机器可读汇总](results/program-results.json)。
+按含 20% 抽水的官方派彩结算，没有任何配置盈利。
 
-## LLM-as-policy 论文净分与配套材料
+## 可以复现什么
 
-论文跨工作流比较的净分取 **`score.common_net`**。报告中的两个净分字段都是单条轨迹总分。
-复算正文的每场净分时，每条完整轨迹先除以 324，再对轨迹取平均。对每场可计分的预测，均计入居中的首选马命中项
-`100 × (命中指示值 − 1/n)`，其中 `n` 是实际参赛马数。均匀提交和执行回退也按此计算。
-报告同时输出 **`score.aligned_net`**，只有预测器直接交付或修复后交付才计入这一项。
-两者使用相同的对数得分，扣除相同的加权研究费，归属该轨迹的热身费只扣一次。供应商费用另以美元统计。
-旧字段 `score.net_after_warmup` 等于 `score.aligned_net`。
+JRDB 数据受许可限制，本仓库不分发，因此复现分为三个层次。
 
-- [论文样本清单](artifacts/workflow-cohort.csv)可按 `workflow` 列的 `LLM-as-policy` 或 `code-as-policy` 筛选。
-  清单含 9 个模型，每个模型在两种工作流中各有 3 条轨迹，每条封存 324 场。配对 Frozen 对照另计。
-  [旧标签清单](artifacts/workflow-cohort-legacy-labels.csv)仅在 `workflow` 列使用旧标签 `Adaptive Acquisition` 和 `Program`，其他各列相同。
-  `updater_lifecycle` 列反映 2026-11-18 完成的检查结果。依据已保存的赛后 updater 检查点，原标记为 UNKNOWN 的 11 条轨迹均确认为 PASS。
-- [投稿版接口附件](artifacts/minimal-interface-supplement.zip)中的 `jracebench-llm-policy/` 收录历史
-  DeepSeek-V4-Flash R1 及其配对 Frozen 对照的参考提示词、工具定义、配置和源码出处。
+| 层次 | 需要 | 得到 |
+| --- | --- | --- |
+| 1. 核对论文数字 | 无 | Table 2、3、8 背后的汇总值：[`results/paper-v2.json`](results/paper-v2.json) |
+| 2. 运行框架 | Python 3.13 | 在合成数据上跑通完整流程：`pytest` |
+| 3. 评测一个模型 | 自己的 JRDB 订阅和模型接口 | 同样 324 场比赛上的一行新结果 |
 
-## 统一安装
+模型输出不是确定性的，新下载的 JRDB 数据也可能与我们的不同，所以第 3 层得到的是可比较的分布，不是逐条相同的轨迹。
+可能产生差异的地方见[复现说明](docs/REPRODUCING.md)。
 
-使用 **Python 3.13**。支持 macOS、Linux，以及 **Windows 上的 WSL2 + Ubuntu 22.04**。
-Windows 用户请按 [Windows 安装指南](docs/WINDOWS.md)操作，其中提供 PowerShell 启动器和全新环境安装脚本。
-不支持直接使用 Windows 原生 Python 或 WSL1。macOS 使用 `sandbox-exec`；Linux 和 WSL2 使用 bubblewrap 与 libseccomp。
-Ubuntu 22.04/24.04 先安装系统依赖：
+## 安装
 
-```bash
-sudo apt-get update
-sudo apt-get install bubblewrap libseccomp2 libarchive-tools lsof build-essential
-```
-
-Python 需包含匹配的开发头文件，以构建 `lhafile` 扩展。Linux 主机需允许 bubblewrap 用户命名空间；
-部分容器或 AppArmor 策略会限制它。隔离失败时运行停止，请使用配置合适的主机，不要全局关闭安全限制。
-
-在仓库根目录运行：
+macOS 或 Linux 上的 Python 3.13。Windows 通过 [WSL2](docs/WINDOWS.md) 运行。
+Ubuntu 需先执行 `sudo apt-get install bubblewrap libseccomp2 libarchive-tools lsof build-essential`。
 
 ```bash
 python3.13 -m venv .venv
 .venv/bin/pip install -r requirements-lock.txt
 .venv/bin/pip install --no-build-isolation --no-deps -e .
-.venv/bin/jockeybench code-as-policy --help
-.venv/bin/jockeybench llm-as-policy --help
-```
-
-现在只有一个 Python 包 `jockeybench`，LLM-as-policy 位于 `jockeybench.research`。其公开入口无需
-另装 `active_research`、`jrdb_lh` 或提供外部 warmup 源码归档。
-旧版源码整理记录保留在[来源说明](provenance/active-research/README.md)中。
-
-## 使用合成数据检查
-
-```bash
 .venv/bin/pytest
-JRDB_NATIVE=1 .venv/bin/pytest -m native
-.venv/bin/python -B scripts/verify_research_provenance.py
 ```
 
-默认测试使用合成输入，不调用模型。源码内嵌的历史 LLM-as-policy 测试不被默认收集；它们不能证明新 profile
-复现了历史轨迹。CI 针对 Ubuntu、macOS，以及实际启动 WSL2 Ubuntu 22.04 的 Windows Server 2025；
-Windows 10/11 用户电脑属于部署目标，并不表示已测试每种硬件。贡献者另安装 `requirements-dev.txt`。
+测试使用合成数据，不调用任何模型。
 
-## 运行两种设定
+## 评测一个模型
 
-真实数据读取和模型调用只在已配置 `.experiment-host` 标记的实验主机上进行。数据库、运行目录和凭据
-均在该主机本地配置。不要把标记复制到开发机器，也不要在开发机器上创建它。
+1. **构建数据库。** 用自己的账号下载 JRDB 归档并导入，步骤见[数据说明](docs/DATA.md)。
+2. **描述模型接口。** 为任意支持工具调用的 OpenAI 兼容接口写一个 `provider.local.json`，字段见[模型说明](docs/MODELS.md)。
+3. **运行两个臂。** 读取真实数据的命令只在含有 `.experiment-host` 文件的检出目录中运行，该文件是防止误触真实数据的本地标记。
 
 ```bash
+touch .experiment-host
 export JRDB_SOURCE="$PWD/data/private/expanded.sqlite" JRDB_RUNS="$PWD/runs"
 
-# code-as-policy 的离线参考程序，不调用模型。
-.venv/bin/jockeybench code-as-policy --config configs/smoke.json doctor
-.venv/bin/jockeybench code-as-policy --config configs/smoke.json run --run-id program-r2 --reference R2
+# Code-as-policy：先跑 Reflect，再从同一个初始程序跑 Frozen
+.venv/bin/jockeybench code-as-policy --config configs/paper.json --arm A run \
+  --run-id my-model --provider-config provider.local.json
+.venv/bin/jockeybench code-as-policy --config configs/paper.json --arm S run \
+  --run-id my-model-frozen --provider-config provider.local.json --initial-from my-model
 
-# LLM-as-policy 的 Adaptive 臂及其配对的 Frozen 对照。
+# LLM-as-policy：先跑 Reflect，再从同一个初始计划跑 Frozen
 .venv/bin/jockeybench llm-as-policy --config configs/research.json run \
-  --run-id research-adaptive --provider-config provider.local.json --arm adaptive
+  --run-id my-model-llm --provider-config provider.local.json --arm adaptive
 .venv/bin/jockeybench llm-as-policy --config configs/research.json run \
-  --run-id research-frozen --provider-config provider.local.json --arm frozen \
-  --initial-from research-adaptive
+  --run-id my-model-llm-frozen --provider-config provider.local.json --arm frozen --initial-from my-model-llm
 ```
 
-LLM-as-policy 会调用配置的模型并可能产生费用。provider 文件和运行目录是用户自行准备的私有输入，
-这些命令不是已经完成实验的记录。具体格式见 [LLM-as-policy 配置](docs/RESEARCH.md)。原有
-`jockeybench --config ...` 命令仍默认选择 code-as-policy。另见[模型配置](docs/MODELS.md)与
-[code-as-policy 复现说明](docs/REPRODUCING.md)。
+把 `--provider-config` 换成 `--reference R2` 即运行简单 logit 基线，不调用模型。
+调用模型会产生接口费用。论文中每个配置报告五对 Reflect 与 Frozen 轨迹。
 
-## 目录
+## 论文与仓库的对应
 
-```text
-src/jockeybench/             共享引擎、code-as-policy 工作流及命令行入口
-src/jockeybench/research/    LLM-as-policy 工作流及兼容组件
-configs/                    公开配置模板
-tests/                      当前支持的合成测试与包装检查
-provenance/active-research/ 原源码整理记录与迁移哈希
-results/                    code-as-policy 主实验结果（仅汇总数据）
-```
+| 论文中 | 仓库中 |
+| --- | --- |
+| Reflect / Frozen | `--arm A` / `--arm S`（code-as-policy），`--arm adaptive` / `--arm frozen`（LLM-as-policy） |
+| Table 2、3、8 | [`results/paper-v2.json`](results/paper-v2.json)，渲染后的表格见 [results](results/README.md) |
+| 九模型工作流对比队列（§4.3） | [`artifacts/workflow-cohort.csv`](artifacts/workflow-cohort.csv) |
+| 协议、费率与预算（§3，附录 A.5） | [`configs/paper.json`](configs/paper.json)、[`configs/research.json`](configs/research.json) |
+| 评分（§3.4） | [`src/jockeybench/scoring.py`](src/jockeybench/scoring.py)、[`src/jockeybench/research/common_scoring.py`](src/jockeybench/research/common_scoring.py) |
+| 可见字段（Table 4） | [`src/jockeybench/data/fields.py`](src/jockeybench/data/fields.py) |
+| 提示词与工具定义（附录 C） | [`src/jockeybench/protocol/specification.py`](src/jockeybench/protocol/specification.py)、[`artifacts/minimal-interface-supplement.zip`](artifacts/minimal-interface-supplement.zip) |
+| 简单 logit 基线 | `--reference R2` |
 
-JockeyBench 作者为两种工作流统一采用
-[MIT 许可证](LICENSE)。论文接口附件中由项目作者编写的参考提示词和代码也适用该许可。详见[许可范围](docs/LICENSE-SCOPE.md)。
+延伸阅读：[架构](docs/ARCHITECTURE.md)、[LLM-as-policy 说明](docs/RESEARCH.md)。
+
+## 引用
+
+BibTeX 见[英文 README](README.md#citation)。
+
+## 许可
+
+代码、提示词和合成测试采用 [MIT 许可](LICENSE)。JRDB 数据及其衍生内容仍受各使用者与 JRDB 的协议约束，见[声明](NOTICE.md)。

@@ -1,25 +1,15 @@
 # Architecture
 
-## One package, two settings
+## One package, two workflows
 
-The root distribution is `jockeybench`. `jockeybench code-as-policy` uses the code-as-policy trajectory engine;
-`jockeybench llm-as-policy` uses the public LLM-as-policy lifecycle under `jockeybench.research`.
-The existing command without a setting prefix still selects the code-as-policy workflow.
+The root distribution is `jockeybench`. `jockeybench code-as-policy` runs the code-as-policy trajectory
+engine, and `jockeybench llm-as-policy` runs the LLM-as-policy lifecycle under `jockeybench.research`
+(the aliases `program` and `research`, as well as unprefixed commands for code-as-policy, remain supported).
 
-Both settings use the root `Config`, `Source`, ledger, scoring and sandbox components. The LLM-as-policy workflow
-adds acquisition-policy validation/execution, evidence views, a predictor, released daily feedback,
-Adaptive policy updates and a matched Frozen control. Its compatibility modules translate the
-original extension's interfaces to the installed shared engine; no external `jrdb_lh` installation
-is required by the public entrypoint.
-
-The LLM-as-policy workflow has an explicit new profile, `jockeybench-research-v1`, and a public historical-support
-warmup over the shared engine. The fixed archived warmup and historical experiment preparation code
-are retained for provenance, not used by that public entrypoint. Its deployment and scientific
-differences are documented in [RESEARCH.md](RESEARCH.md).
-
-Original source-drop evidence remains separate from the current migration inventory under
-`provenance/active-research/metadata/`. The static verifier checks original/current file identity and
-imports; it is not an equivalence test or an experiment replay.
+Both workflows share `Config`, `Source`, the score-yen ledger, prediction validation, scoring and the sandbox.
+In code-as-policy, the agent writes and revises a Python predictor that decides every race. In LLM-as-policy
+(profile `jockeybench-research-v1`; see [RESEARCH.md](RESEARCH.md)), the agent writes and revises an evidence
+plan (`acquisition policy` in the code), and a fresh LLM call forecasts each race from the evidence collected.
 
 <a name="program-contract"></a>
 
@@ -123,9 +113,9 @@ Linux requires bubblewrap, libseccomp and a host policy permitting user namespac
 distributions are Ubuntu 22.04/24.04 on x86_64 and aarch64. A missing dependency, denied namespace
 operation or failed isolation check refuses execution. There is no unsandboxed fallback. Containers
 and Ubuntu 24.04 AppArmor policies may require an appropriately configured host. Native tests
-exercise isolation using fabricated data and require no experiment-host marker.
+exercise isolation using fabricated data.
 
-Windows runs both settings through WSL2 with Ubuntu 22.04, using this same Linux backend.
+Windows runs both workflows through WSL2 with Ubuntu 22.04, using this same Linux backend.
 The PowerShell launcher forwards an argument array into an existing Linux checkout under the
 distribution's home filesystem. It does not provide a native Windows sandbox. WSL1 and Windows
 mounted project directories are refused. See [Windows setup and validation](WINDOWS.md).
@@ -180,8 +170,7 @@ sandbox environment, including machine architecture. A resume with any of them c
 
 Moving between macOS, native Linux and WSL2 requires a new trajectory, including a new warmup. Checkpoints must
 not be resumed or spliced across operating systems. The protocol rules remain the same, but native
-library behavior and CPU time can differ; Linux support does not establish equal predictions,
-CPU fees or final scores across platforms.
+library behavior and CPU time can differ.
 
 * `replay-audit` re-serves every successful response from the unchanged source and checks its
   digest, evidence count and fee. It also reconciles the ledger with the receipts and recomputes

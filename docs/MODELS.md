@@ -2,8 +2,7 @@
 
 # Evaluating a model in the code-as-policy workflow
 
-For LLM-as-policy, see the separate [provider configuration](RESEARCH.md). Its public
-profile validates a narrower set of provider fields and uses a different lifecycle.
+For LLM-as-policy provider requirements and commands, see [LLM-as-policy](RESEARCH.md).
 
 Any OpenAI-compatible chat-completions endpoint with tool calling can be evaluated. Model calls happen
 only when `--provider-config` is given. A provider receives the permitted projection of your licensed
@@ -46,22 +45,24 @@ score-yen ledger (`net_B_yen` subtracts it at `tariff.usd_to_yen`).
 ## Running
 
 ```bash
+touch .experiment-host
+export JRDB_SOURCE="$PWD/data/private/expanded.sqlite" JRDB_RUNS="$PWD/runs"
 export JOCKEYBENCH_API_KEY=...
-.venv/bin/jockeybench --config configs/paper.json run --run-id m-warmup --warmup-only --provider-config provider.json
-.venv/bin/jockeybench --config configs/paper.json --arm S run --run-id m-S --initial-from m-warmup --provider-config provider.json
-.venv/bin/jockeybench --config configs/paper.json --arm A run --run-id m-A --initial-from m-warmup --provider-config provider.json
-.venv/bin/jockeybench --config configs/paper.json --arm S replay-audit --run-id m-S
-.venv/bin/jockeybench --config configs/paper.json --arm A reexecute-audit --run-id m-A
+
+.venv/bin/jockeybench code-as-policy --config configs/paper.json run --run-id m-warmup --warmup-only --provider-config provider.local.json
+.venv/bin/jockeybench code-as-policy --config configs/paper.json --arm S run --run-id m-S --initial-from m-warmup --provider-config provider.local.json
+.venv/bin/jockeybench code-as-policy --config configs/paper.json --arm A run --run-id m-A --initial-from m-warmup --provider-config provider.local.json
+.venv/bin/jockeybench code-as-policy --config configs/paper.json --arm S replay-audit --run-id m-S
+.venv/bin/jockeybench code-as-policy --config configs/paper.json --arm A reexecute-audit --run-id m-A
 ```
 
-Audit each run with the same `--config` and `--arm` it ran with. One runs root holds one active
-trajectory, and `--initial-from` reads from the same root, so a model's warmup and arms run one after
-another; run other models or repetitions in their own roots.
+`configs/paper.json` runs the 324-race paper window (10 race days); use `configs/smoke.json` for a quick
+two-day, six-race check. Audit each run with the same `--config` and `--arm` it ran with. One runs root holds
+one active trajectory, and `--initial-from` reads from the same root, so a model's warmup and arms run one
+after another; run other models or repetitions in their own roots.
 
-For comparison with the [current code-as-policy result snapshot](../results/README.md), use five independent
-repetitions per model, each with a shared warmup for its matched A/S pair. The published main table
-selects round indices 1–5 for both arms; extra complete rounds are reported separately as robustness
-comparisons. These commands run one pair at a time and do not automatically repeat it five times.
+For comparison with the [reported results](../results/README.md), run five independent repetitions per model,
+each with a shared warmup for its Frozen (S) and Reflect (A) pair. These commands run one pair at a time.
 
 A run that exits with code 3 has an interrupted provider request. Resume it by re-running the same
 command; the checkpoint continues exactly where it stopped. Never resume a run with a changed

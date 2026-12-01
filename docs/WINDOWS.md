@@ -46,11 +46,11 @@ The optional `--install-system` flag installs Ubuntu dependencies with `sudo`: `
 Linux user, not root.
 
 The installer uses `uv==0.13.1` to install Python 3.13.2, creates a fresh `.venv`, installs the locked
-dependencies and both settings, and finishes by running synthetic native sandbox fixtures.
-It refuses an existing environment or a checkout designated as an experiment host. To update,
+dependencies for both workflows, and finishes by running synthetic native sandbox fixtures.
+It refuses an existing environment or a checkout that already contains `.experiment-host`. To update,
 install a fresh checkout with a new environment. The installer never creates `.experiment-host`.
 
-After successful setup, either setting is available directly in Ubuntu:
+After successful setup, either workflow is available directly in Ubuntu:
 
 ```bash
 .venv/bin/jockeybench code-as-policy --help
@@ -87,25 +87,14 @@ are Linux inputs; the launcher does not copy Windows environment variables or tr
 An environment variable exported in one Ubuntu terminal is not inherited by a later PowerShell
 launch. For provider-backed runs, export the credentials and run `.venv/bin/jockeybench` in that
 same Ubuntu terminal. The launcher also clears `WSLENV` for its child process.
-Real-data and model runs still require a separately authorized and provisioned experiment host.
-Follow the normal [code-as-policy](REPRODUCING.md) or [LLM-as-policy](RESEARCH.md) configuration inside that host.
+Real-data and model runs need the `.experiment-host` file described in [data](DATA.md).
+Follow the normal [code-as-policy](REPRODUCING.md) or [LLM-as-policy](RESEARCH.md) steps inside the WSL2 checkout.
 
-## What CI verifies
+## Notes
 
-The Windows workflow targets **Windows Server 2025**. It checks the launcher with both PowerShell
-versions, imports a SHA-256-pinned Ubuntu 22.04.5 image into WSL2, verifies that a WSL2 kernel actually
-starts, and bootstraps an ordinary user's Linux checkout through the launcher. It then runs both
-CLI entrypoints, the full synthetic test suite, native sandbox fixtures and source-provenance checks.
-The image comes from [Canonical's Ubuntu releases](https://releases.ubuntu.com/jammy/), with its hash
-also published in [Microsoft's distribution list](https://github.com/microsoft/WSL/blob/master/distributions/DistributionInfo.json).
+CI tests the PowerShell bridge under Windows PowerShell 5.1 and PowerShell 7, imports a SHA-256-pinned
+Ubuntu 22.04 image into WSL2, bootstraps a Linux checkout through the launcher, and runs the synthetic
+test suite and native sandbox fixtures (with no fallback if WSL2 or bubblewrap isolation is unavailable).
 
-Windows 10/11 are deployment targets; this CI is not certification of every desktop, CPU or virtual
-machine. GitHub's [Windows 2025 image](https://github.com/actions/runner-images/blob/main/images/windows/Windows2025-Readme.md)
-includes WSL2, but GitHub does not guarantee nested virtualization across its hosted runner service.
-See [GitHub's runner limitations](https://docs.github.com/en/actions/concepts/runners/github-hosted-runners).
-If WSL2 or sandbox isolation cannot start, the job fails; it does not skip or fall back to unsandboxed
-execution. No CI job uses real JRDB data, provider credentials or an experiment-host marker.
-
-Moving a trajectory between macOS, native Linux and WSL2 requires a fresh run and warmup. This
-release does not establish identical predictions, CPU accounting or scores across environments,
-and does not reproduce the paper's experiments on Windows.
+Moving a trajectory between macOS, native Linux and WSL2 requires a fresh run and warmup;
+see [what can differ](REPRODUCING.md#what-does-not-reproduce-exactly).

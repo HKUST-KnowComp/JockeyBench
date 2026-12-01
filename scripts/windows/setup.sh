@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Install in a fresh Linux checkout (including WSL2); never designate an experiment host.
+# Install in a fresh Linux checkout (including WSL2); never creates .experiment-host.
 set -euo pipefail
 
 fail() { printf '%s\n' "JockeyBench setup: $*" >&2; exit 2; }
@@ -35,7 +35,7 @@ esac
 [[ -f pyproject.toml && -f requirements-lock.txt ]] || fail 'Run from a complete JockeyBench source checkout.'
 
 if ! "$check_only"; then
-    [[ ! -e .experiment-host ]] || fail 'This checkout is designated for experiments. Install a fresh checkout instead of changing its environment.'
+    [[ ! -e .experiment-host ]] || fail 'This checkout contains .experiment-host. Install in a fresh checkout instead of changing its environment.'
     [[ ! -e .venv && ! -L .venv ]] || fail 'An environment already exists. Use --check, or install in a fresh checkout.'
 fi
 if "$install_system"; then
@@ -71,4 +71,4 @@ PYTEST_ADDOPTS='' PYTEST_PLUGINS='' PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 \
     PYTHONPATH="$project/src" JRDB_NATIVE=1 .venv/bin/python -m pytest -q -m native \
     tests/test_sandbox.py tests/test_linux_sandbox.py tests/test_trajectory.py \
     tests/test_research_warmup.py tests/test_research_lifecycle.py
-printf '%s\n' 'JockeyBench setup/check passed using synthetic data only. No experiment host was designated.'
+printf '%s\n' 'JockeyBench setup/check passed using synthetic data only.'

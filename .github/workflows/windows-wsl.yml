@@ -85,16 +85,16 @@ jobs:
         run: |
           & .\scripts\windows\jockeybench.ps1 -Distribution $env:JOCKEYBENCH_CI_DISTRO -ProjectPath $env:JOCKEYBENCH_CI_PROJECT -Action setup
           if ($LASTEXITCODE -ne 0) { throw 'WSL2 bootstrap failed' }
-      - name: Run both setting entrypoints through Windows PowerShell
+      - name: Run both workflow entrypoints through Windows PowerShell
         shell: powershell
         run: |
-          & .\scripts\windows\jockeybench.ps1 -Distribution $env:JOCKEYBENCH_CI_DISTRO -ProjectPath $env:JOCKEYBENCH_CI_PROJECT -Action run -BenchmarkArgs @('program', '--help')
-          if ($LASTEXITCODE -ne 0) { throw 'Program launcher failed' }
-          & .\scripts\windows\jockeybench.ps1 -Distribution $env:JOCKEYBENCH_CI_DISTRO -ProjectPath $env:JOCKEYBENCH_CI_PROJECT -Action run -BenchmarkArgs @('research', '--help')
-          if ($LASTEXITCODE -ne 0) { throw 'Research launcher failed' }
+          & .\scripts\windows\jockeybench.ps1 -Distribution $env:JOCKEYBENCH_CI_DISTRO -ProjectPath $env:JOCKEYBENCH_CI_PROJECT -Action run -BenchmarkArgs @('code-as-policy', '--help')
+          if ($LASTEXITCODE -ne 0) { throw 'code-as-policy launcher failed' }
+          & .\scripts\windows\jockeybench.ps1 -Distribution $env:JOCKEYBENCH_CI_DISTRO -ProjectPath $env:JOCKEYBENCH_CI_PROJECT -Action run -BenchmarkArgs @('llm-as-policy', '--help')
+          if ($LASTEXITCODE -ne 0) { throw 'llm-as-policy launcher failed' }
       - name: Preserve a refused command exit code through the real bridge
         run: |
-          & .\scripts\windows\jockeybench.ps1 -Distribution $env:JOCKEYBENCH_CI_DISTRO -ProjectPath $env:JOCKEYBENCH_CI_PROJECT -Action run -BenchmarkArgs @('program', '--config', 'nonexistent config ; literal.json', 'doctor')
+          & .\scripts\windows\jockeybench.ps1 -Distribution $env:JOCKEYBENCH_CI_DISTRO -ProjectPath $env:JOCKEYBENCH_CI_PROJECT -Action run -BenchmarkArgs @('code-as-policy', '--config', 'nonexistent config ; literal.json', 'doctor')
           if ($LASTEXITCODE -ne 2) { throw 'The launcher did not preserve the benchmark refusal status' }
           $global:LASTEXITCODE = 0
       - name: Verify source provenance inside WSL2

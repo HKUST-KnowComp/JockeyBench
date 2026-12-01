@@ -2,43 +2,40 @@
 
 # LLM-as-policy
 
-The public `jockeybench llm-as-policy` entrypoint is installed alongside the code-as-policy workflow.
-It uses the shared JockeyBench engine and does not require an external framework checkout or warmup archive.
-It runs on macOS, Linux, and [Windows through WSL2 with Ubuntu 22.04](WINDOWS.md).
+`jockeybench llm-as-policy` (`jockeybench research` as an alias) runs the LLM-as-policy workflow on the
+shared JockeyBench engine on macOS, Linux, and [Windows through WSL2 with Ubuntu 22.04](WINDOWS.md).
 
 ## Lifecycle and profile
 
-`jockeybench-research-v1` is the public LLM-as-policy deployment profile:
+`jockeybench-research-v1` is the LLM-as-policy profile:
 
-1. Adaptive constructs an initial acquisition policy using historical support before the configured
-   origin, subject to the public warmup's publication-time boundary.
-2. The acquisition policy selects evidence for each race; a predictor produces the sealed forecast.
-3. Outcomes are released at the day boundary. The framework builds a daily feedback Frame.
-4. Adaptive may update its policy for later days. Frozen loads the exact initial policy from a
-   completed matching Adaptive run and neither warms up again nor runs the updater.
+1. **Reflect** (`--arm adaptive`) builds an initial evidence plan (`acquisition policy` in the code) from
+   historical support before the configured origin, subject to the warmup's publication-time boundary.
+2. Before each race, the plan selects evidence; a fresh LLM call produces the sealed forecast.
+3. Outcomes are released at the day boundary, and the framework builds a daily feedback Frame.
+4. Reflect may revise its plan for later days. **Frozen** (`--arm frozen`) loads the exact initial plan from a
+   completed matching Reflect run and neither warms up again nor runs the updater.
 
 The updater after the first race day must pass its lifecycle check before the second day starts.
-From the second day onward, a failed check retains the previous validated policy and execution
+From the second day onward, a failed check retains the previous validated plan and execution
 continues. Each check is saved in `updater-checkpoint-<day>.json`; the final report lists the failed
 dates in `updater_failed_days`, including a failure after the last race day. A candidate saved during
-an unsuccessful updater session remains in the audit records, while the previous policy stays active.
+an unsuccessful updater session remains in the audit records, while the previous plan stays active.
 
-The public warmup is identified separately as `jockeybench-research-warmup-v1`. It uses the installed
-engine's source projection and services. Its output transfers an acquisition policy into the evaluated
-trajectory; it is not a replacement claiming the fixed historical archive's hash or behavior.
+The warmup is identified as `jockeybench-research-warmup-v1`. It uses the shared engine's source
+projection and services, and its output is the initial evidence plan of the evaluated trajectory.
 
-The LLM-as-policy workflow uses the common configuration with core `arm: "A"` and `tariff.hit_bonus_yen: 0`.
-Select the LLM-as-policy arm with `--arm adaptive` or `--arm frozen`. The A/S flag controls the
-code-as-policy arm. The score components and weighted research charges remain distinct from provider USD and from real betting profit. See `research/common_scoring.py` and the run report.
+The workflow uses `Config` with core `arm: "A"` and `tariff.hit_bonus_yen: 0`.
+Select the LLM-as-policy arm with `--arm adaptive` or `--arm frozen` (`--arm A|S` is for code-as-policy).
+Score-yen charges remain distinct from provider USD and from real betting profit; see `research/common_scoring.py`.
 
 ## Provider settings
 
-Create a private `provider.local.json` file and replace the example endpoint, model and prices with
-values for your chosen provider. Keys are read only from the named environment variable.
+Write a `provider.local.json` file for an OpenAI-compatible chat-completions endpoint that supports tool calling.
+Keys are read only from the named environment variable.
 
 ```json
 {
-  "research_profile": "jockeybench-research-v1",
   "base_url": "https://api.example.com/v1",
   "model": "example-model",
   "api_key_env": "JOCKEYBENCH_API_KEY",
@@ -53,26 +50,24 @@ values for your chosen provider. Keys are read only from the named environment v
 }
 ```
 
-The example prices and ceiling are illustrative, not a price quote or a recommended experiment budget.
-The public profile requires positive finite prices, timeout and cost ceiling, positive integer retry
-and reservation limits, and `output_token_field: "max_tokens"`. Optional `seed`, `reasoning_effort`,
-`retry_base_seconds` and `retry_max_seconds` follow the provider transport. Unknown fields, embedded
-credentials and unsupported output-token conventions are rejected. A provider must support the
-native chat-completions tools used by the builder, predictor and updater.
+LLM-as-policy requires positive finite prices, timeout and cost ceiling, positive integer retry
+and reservation limits, and `output_token_field: "max_tokens"` (`research_profile` defaults to
+`"jockeybench-research-v1"` when omitted, so the same file also works with `code-as-policy`).
+Optional `seed`, `reasoning_effort`, `retry_base_seconds` and `retry_max_seconds` follow the provider
+transport. Unknown fields, embedded credentials and other output-token fields are rejected.
 
 `max_estimated_cost_usd` applies separately to the warmup, each race's prediction session and each
-daily updater session. **It is not a total-trajectory spending cap.** A trajectory can therefore spend
-more than this value across its sessions. Reports keep provider accounting separate from the
-score-yen ledger; choose and authorize the overall experiment budget before launching.
+daily updater session. **It is not a total-trajectory spending cap**, so a trajectory can spend more
+than this value across its sessions. Reports list provider USD separately from the score-yen ledger.
 
-Only call providers permitted by your data agreement. Model support depends on that provider's
-behavior; structural compatibility is not evidence of end-to-end validation of every model.
+Only call providers permitted by your data agreement.
 
 ## Commands
 
-On the designated experiment host, using its local private data and credentials:
+From a checkout that contains `.experiment-host` (see [data](DATA.md)):
 
 ```bash
+touch .experiment-host
 export JRDB_SOURCE="$PWD/data/private/expanded.sqlite" JRDB_RUNS="$PWD/runs"
 export JOCKEYBENCH_API_KEY=...
 
@@ -87,32 +82,25 @@ export JOCKEYBENCH_API_KEY=...
   --initial-from research-adaptive
 ```
 
-Frozen's source must be a completed Adaptive run under the same managed root, with matching config,
-provider, source, code, platform environment and schedule. Initial-policy and warmup-accounting
-identities are checked. Every new run requires a new name. Stopped or interrupted LLM-as-policy runs are
-not restarted, resumed or spliced; changes require a fresh trajectory.
+`configs/research.json` runs the 324-race paper window (10 race days); use `configs/research-smoke.json` for a
+quick two-day, six-race check.
 
-The manifest records the public profile, config, source identity, code, provider, environment and
-schedule. The paper compares trajectories using `score.common_net`; the forecast prompt uses the
-delivery-gated objective reported as `score.aligned_net`. The [README](../README.md#llm-as-policy-paper-scores-and-materials)
-defines both scores. For completed reports from earlier public LLM-as-policy versions, the two scores agree
-when the saved delivery counts show that every forecast was direct or repaired. Otherwise, `report`
-computes `common_net` in memory from the saved scoring checkpoints. If the available records cannot
-establish the common score, it returns `null` for that field and retains the recorded aligned net.
-`replay-audit` separately verifies recorded evidence and scoring on the experiment host.
-For an exact replay audit or a matched Frozen control, use the source revision recorded in the
-original run's manifest. On an older revision, the LLM-as-policy command is `jockeybench research`.
+Frozen's `--initial-from` run must be a completed Adaptive run under the same managed root, with matching config,
+provider, source, code, platform environment and schedule. Initial-plan and warmup-accounting
+identities are checked. Every new run requires a new name; stopped or interrupted LLM-as-policy runs are
+not resumed.
 
-## Historical evidence and verification scope
+The report gives two net scores as trajectory totals. Both use the same log reward and deduct the same weighted
+research fees, including the warmup cost once:
 
-The original ActiveResearch publication contained 128 Python files and metadata for 27 excluded
-historical files. Those original hashes and its earlier macOS validation results are preserved under
-[provenance](../provenance/active-research/README.md). The current migration records original and
-current hashes separately. Namespace and runtime changes are intentional changes, not byte identity.
+* **`score.common_net`** adds the centered Top-1 term, `100 × (hit − 1/n)`, for every scorable forecast. This is
+  the net score of the paper's workflow comparison (Appendix A.5.2); divide by 324 for the per-race value.
+* **`score.aligned_net`** adds that term only for forecasts the predictor delivered directly or after repair.
+  This is the objective stated in the forecast prompt.
 
-The historical fixed 324-race deployment, DeepSeek-specific identities, original archive hash and
-specialized model adapters are not silently treated as interchangeable with the public profile.
-Root synthetic tests verify the supported migrated behavior; the static provenance checker verifies
-file identity and imports. Neither constitutes a rerun of the paper or verification with private data
-and live providers. Legacy preparation modules remain for traceability and are not the public launch
-interface.
+For an exact replay audit or a matched Frozen control, keep the source revision recorded in the run's manifest.
+
+## Source history
+
+The LLM-as-policy modules were imported from an earlier standalone package; original and migrated file hashes
+are recorded under [provenance](../provenance/active-research/README.md).

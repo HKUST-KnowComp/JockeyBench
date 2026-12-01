@@ -21,6 +21,17 @@ def test_smoke_config_differs_only_in_schedule():
     assert {k for k in paper if paper[k] != smoke[k]} == {'smoke_days', 'races_per_day', 'schedule_mode'}
 
 
+def test_research_configs_match_paper_and_smoke_schedules():
+    from jockeybench.research.profile import validate_config
+
+    paper = Config.load(CONFIGS / 'paper.json')
+    smoke = Config.load(CONFIGS / 'smoke.json')
+    research = validate_config(Config.load(CONFIGS / 'research.json'))
+    research_smoke = validate_config(Config.load(CONFIGS / 'research-smoke.json'))
+    assert research == replace(paper, tariff=replace(paper.tariff, hit_bonus_yen=0))
+    assert research_smoke == replace(smoke, tariff=replace(smoke.tariff, hit_bonus_yen=0))
+
+
 @pytest.mark.parametrize(
     'changes',
     [

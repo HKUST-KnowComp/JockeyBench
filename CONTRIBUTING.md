@@ -9,13 +9,10 @@ sudo apt-get install bubblewrap libseccomp2 libarchive-tools lsof build-essentia
 ```
 
 On Windows, use [WSL2 with Ubuntu 22.04](docs/WINDOWS.md). Run the Python suite inside Linux;
-the native Windows checks are standalone scripts under `scripts/windows/` and deliberately do not
-collect the POSIX test fixture. CI tests the PowerShell bridge on Windows Server 2025 and imports
-a pinned Ubuntu image into WSL2 for the full synthetic suite and real sandbox fixtures.
+the Windows launcher checks are standalone scripts under `scripts/windows/`.
 
-`lhafile` may compile its C extension, especially on Linux ARM. Ensure the interpreter includes
-matching Python 3.13 development headers; for a system interpreter these may require its
-`python3.13-dev` package from the same package source. Managed interpreters may include the headers.
+`lhafile` may compile its C extension, especially on Linux ARM, so system Python installations may also
+need `python3.13-dev`.
 
 ```bash
 python3.13 -m venv .venv
@@ -25,27 +22,26 @@ python3.13 -m venv .venv
 .venv/bin/pytest
 python3 scripts/windows/test_setup.py
 JRDB_NATIVE=1 .venv/bin/pytest -m native  # real macOS or Linux sandbox, fabricated data only
-python3 scripts/check_repository.py    # refuses data, keys and local paths in staged files
+python3 scripts/render_results.py --check
+python3 scripts/check_repository.py       # refuses data, keys and local paths in staged files
 python3 scripts/check_repository.py --history   # every commit; run before a push
-python3 -B scripts/verify_research_provenance.py # original evidence and current migration hashes
+python3 -B scripts/verify_research_provenance.py
 ```
 
-Linux native tests need permission to create user namespaces. A container or Ubuntu 24.04 AppArmor
-policy can prevent this; use a suitable host or runner instead of disabling host security controls
-globally. CI keeps Ubuntu 24.04 unit coverage and uses Ubuntu 22.04 for Linux native jobs. Sandbox
-startup must fail closed when isolation is unavailable. Development tests require neither private
-data nor an `.experiment-host` marker; only a designated experiment host may carry that marker.
+Linux native tests need permission to create user namespaces (some containers or Ubuntu 24.04 AppArmor
+profiles restrict this; CI runs unit tests on Ubuntu 24.04 and native sandbox jobs on Ubuntu 22.04).
+Sandbox startup fails closed when isolation is unavailable. Development tests need neither private data
+nor `.experiment-host`.
 
 Rules that keep results comparable:
 
-* **One package, separate setting contracts.** Install from the root. Default pytest collects `tests/`
-  only; historical tests embedded in the LLM-as-policy source are not a supported regression suite by themselves.
-  The public LLM-as-policy profile is versioned separately from the code-as-policy contract described below.
-* **Preserve provenance.** Never rewrite the original LLM-as-policy metadata to make current code appear
-  unchanged. After reviewing an LLM-as-policy source change, refresh only its current migration record with
-  `python3 -B scripts/verify_research_provenance.py --record-migration`, then rerun verification and
-  the relevant synthetic tests. The imported LLM-as-policy tree is excluded from blanket formatting to avoid
-  gratuitous changes; lint and format new adapters explicitly.
+* **One package, separate workflow contracts.** Install from the root. Default `pytest` collects `tests/`
+  only. The `jockeybench-research-v1` LLM-as-policy profile is versioned separately from the code-as-policy
+  protocol described below.
+* **Keep provenance in sync.** After an intentional change under `src/jockeybench/research/`, update the
+  migration record with `python3 -B scripts/verify_research_provenance.py --record-migration`, then rerun
+  verification and `pytest` (`source-drop-evidence.json` stays unchanged). Imported `research/` modules are
+  excluded from blanket reformatting; lint and format new adapters explicitly.
 
 * **Never commit data.** No archives, specification documents, databases, keys, checkpoints, run
   directories or model transcripts. Tests build fabricated archives in memory or in temporary
@@ -54,7 +50,7 @@ Rules that keep results comparable:
   or agent-visible error message changes the protocol. `tests/test_specification.py` pins the system
   prompt, the tool specifications, the session task texts and the literal and constant messages of
   raised protocol errors; review messages built at run time and tool-response changes by hand. A protocol change needs a new `PROTOCOL_VERSION`, an
-  entry in `protocol/revisions.py` and `CHANGELOG.md`, new pins, and fresh trajectories. Never update
+  entry in `protocol/revisions.py`, new pins, and fresh trajectories. Never update
   the pins without recording the change.
 * **A checkpoint binds the code.** Editing runtime code changes the code hash, and existing trajectories
   then refuse to resume. Finish or abandon running trajectories before changing code. Platform and

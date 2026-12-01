@@ -3,8 +3,8 @@
   "arm": "A",
   "start": "2024-01-01",
   "end": "2024-06-30",
-  "smoke_days": 2,
-  "schedule_mode": "smoke",
+  "smoke_days": 10,
+  "schedule_mode": "full",
   "limits": {
     "cache_mib": null,
     "rss_bytes": 10737418240,
@@ -37,6 +37,6 @@
     "usd_to_yen": 150,
     "hit_bonus_yen": 0
   },
-  "races_per_day": 3,
+  "races_per_day": 5,
   "projection": "objective-v5"
 }
