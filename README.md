@@ -1,4 +1,4 @@
-# JockeyBench
+# JockeyBench: The Racing Analyst's Last Exam
 
 English | [简体中文](README.zh-CN.md)
 
