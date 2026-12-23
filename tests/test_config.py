@@ -26,8 +26,8 @@ def test_research_configs_match_paper_and_smoke_schedules():
 
     paper = Config.load(CONFIGS / 'paper.json')
     smoke = Config.load(CONFIGS / 'smoke.json')
-    research = validate_config(Config.load(CONFIGS / 'research.json'))
-    research_smoke = validate_config(Config.load(CONFIGS / 'research-smoke.json'))
+    research = validate_config(Config.load(CONFIGS / 'llm-as-policy.json'))
+    research_smoke = validate_config(Config.load(CONFIGS / 'llm-as-policy-smoke.json'))
     assert research == replace(paper, tariff=replace(paper.tariff, hit_bonus_yen=0))
     assert research_smoke == replace(smoke, tariff=replace(smoke.tariff, hit_bonus_yen=0))
 

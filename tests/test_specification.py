@@ -71,9 +71,9 @@ TRUSTED_RESEARCH_BROKER_MESSAGES = frozenset(
 
 
 def program_sources():
-    """The Program runtime and shared engine; Research owns a separate contract."""
-    package = Path(jockeybench.__file__).parent
-    return [path for path in sorted(package.rglob('*.py')) if 'research' not in path.relative_to(package).parts]
+    """The modules whose text a code-as-policy agent can read; LLM-as-policy and the operator tools are separate."""
+    package, separate = Path(jockeybench.__file__).parent, {'research', 'analysis', 'demo.py', 'synthetic.py'}
+    return [path for path in sorted(package.rglob('*.py')) if path.relative_to(package).parts[0] not in separate]
 
 
 def sha(text):
@@ -157,15 +157,27 @@ def error_messages():
     return sorted(messages) + built
 
 
+# Startup messages only the operator sees, with the text they had when the corpus was pinned (None: added since).
+OPERATOR_MESSAGES = {
+    repr('Full execution requires macOS sandbox-exec or Linux bubblewrap; no isolation fallback is provided'): repr(
+        'Full execution requires macOS sandbox-exec; no isolation fallback is provided'
+    ),
+    "f'Real data are read only from a checkout containing {HOST_MARKER}: run `touch {HOST_MARKER}` there first'": (
+        "f'Run from the designated experiment checkout containing {HOST_MARKER}'"
+    ),
+    repr('response_model must be the model name the endpoint reports'): None,
+    repr('max_estimated_cost_usd needs input_usd_per_million and output_usd_per_million (docs/RUNNING.md)'): repr(
+        'max_estimated_cost_usd needs input_usd_per_million and output_usd_per_million (docs/MODELS.md)'
+    ),
+}
+
+
 def test_protocol_error_messages_are_pinned():
-    # 1.1.0 extends one host-only startup diagnostic to Linux. All messages
-    # delivered through the scientific protocol remain byte-for-byte pinned.
-    old = repr('Full execution requires macOS sandbox-exec; no isolation fallback is provided')
-    new = repr('Full execution requires macOS sandbox-exec or Linux bubblewrap; no isolation fallback is provided')
     messages = error_messages()
-    assert messages.count(new) == 1 and old not in messages
-    original = [text for text in messages[:-3] if text not in TRUSTED_RESEARCH_BROKER_MESSAGES]
-    assert digest(sorted(old if text == new else text for text in original) + messages[-3:]) == V061_ERROR_MESSAGES
+    assert all(messages.count(text) == 1 for text in OPERATOR_MESSAGES)
+    kept = [text for text in messages[:-3] if text not in TRUSTED_RESEARCH_BROKER_MESSAGES]
+    original = [text for text in (OPERATOR_MESSAGES.get(text, text) for text in kept) if text is not None]
+    assert digest(sorted(original) + messages[-3:]) == V061_ERROR_MESSAGES
 
 
 def test_trusted_research_broker_diagnostics_are_pinned_separately():

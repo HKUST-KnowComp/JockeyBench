@@ -31,12 +31,14 @@ def refuse_native_windows():
     return True
 
 
-def require_experiment_host():
-    """Real data and model calls require a supported OS and a designated experiment checkout."""
+def require_experiment_host(source=None):
+    """Real data require a supported OS and a designated experiment checkout; the synthetic archive needs no marker."""
     if platform.system() not in {'Darwin', 'Linux'}:
         raise Rejected('Full execution requires macOS sandbox-exec or Linux bubblewrap; no isolation fallback is provided')
-    if not (Path.cwd() / HOST_MARKER).is_file():
-        raise Rejected(f'Run from the designated experiment checkout containing {HOST_MARKER}')
+    from .synthetic import is_synthetic
+
+    if not (Path.cwd() / HOST_MARKER).is_file() and not (source and is_synthetic(source)):
+        raise Rejected(f'Real data are read only from a checkout containing {HOST_MARKER}: run `touch {HOST_MARKER}` there first')
 
 
 def build_parser(prog='jockeybench'):
@@ -100,7 +102,7 @@ def execute(args, config):
     if args.command == 'report':
         with gzip.open(Path(config.managed_root) / args.run_id / 'report.json.gz', 'rt') as f:
             return json.load(f)
-    require_experiment_host()
+    require_experiment_host(config.source)
     if args.command == 'doctor':
         from .canonical import code_hash
         from .data.source import Source
@@ -137,18 +139,32 @@ def execute(args, config):
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     if not argv or argv in (['--help'], ['-h']):
-        parser = argparse.ArgumentParser(prog='jockeybench', description='Forecasting workflows in JockeyBench.')
-        commands = parser.add_subparsers(dest='setting', metavar='{code-as-policy,llm-as-policy}')
-        commands.add_parser('code-as-policy', aliases=['program'], help='Build and revise an executable predictor (A/S)')
-        commands.add_parser(
-            'llm-as-policy', aliases=['research'], help='Run an evidence plan and forecast each race with an LLM (Adaptive/Frozen)'
-        )
+        parser = argparse.ArgumentParser(prog='jockeybench', description='A leakage-controlled forecasting benchmark for LLM agents.')
+        parser.add_argument('--version', action='store_true', help='print the package and protocol versions')
+        commands = parser.add_subparsers(dest='command', metavar='{demo,code-as-policy,llm-as-policy,analyze}')
+        commands.add_parser('demo', help='run the pipeline on fabricated races: no data, no key, no model call')
+        commands.add_parser('code-as-policy', help='the agent writes and revises a Python predictor')
+        commands.add_parser('llm-as-policy', help='the agent plans evidence and an LLM call forecasts each race')
+        commands.add_parser('analyze', help='offline baselines and betting settlement')
         parser.epilog = (
-            'Use jockeybench code-as-policy --help or jockeybench llm-as-policy --help. '
-            'The aliases program and research remain available. Unprefixed commands select code-as-policy. ' + WINDOWS_GUIDANCE
+            'Add --help to a command for its options. The aliases program and research select the two workflows, '
+            'and unprefixed commands select code-as-policy. ' + WINDOWS_GUIDANCE
         )
         parser.print_help()
         return 0
+    if argv == ['--version']:
+        from . import PROTOCOL_VERSION, __version__
+
+        print(f'jockeybench {__version__} (protocol {PROTOCOL_VERSION})')
+        return 0
+    if argv[0] == 'demo':
+        from .demo import main as demo_main
+
+        return demo_main(argv[1:])
+    if argv[0] == 'analyze':
+        from .analysis.cli import main as analysis_main
+
+        return analysis_main(argv[1:])
     workflow = argv[0]
     if workflow.lower() in ('code-as-policy', 'llm-as-policy'):
         workflow = workflow.lower()

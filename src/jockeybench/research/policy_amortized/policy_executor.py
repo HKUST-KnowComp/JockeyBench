@@ -3,7 +3,7 @@ import time
 from jockeybench.canonical import digest
 from jockeybench.clock import cutoff
 from jockeybench.errors import BudgetExceeded, BudgetLimit
-from jockeybench.ledger import book, summary
+from jockeybench.ledger import book
 from jockeybench.research.adaptive.domains import fetch, SUPPORTED
 from .policy_contract import interpret, PolicyInvalid, PolicyRuntimeError
 

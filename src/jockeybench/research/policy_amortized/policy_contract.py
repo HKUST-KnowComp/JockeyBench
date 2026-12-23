@@ -9,30 +9,8 @@ import copy
 import hashlib
 import time
 from jockeybench.errors import Rejected
-from jockeybench.canonical import packed, digest
 from jockeybench.research.adaptive.domains import SUPPORTED
 
-CONTRACT = '''Define exactly def collect_evidence(sdk, context): ...
-context is the basic race card with race_id, day_index, feature_asof, facts,
-runners (number, facts, announced_cancelled). No history Frame or outcomes.
-Supported Python: local assignment, for loops over card/list/range, if/else,
-break/continue, constants, lists/tuples/dicts, indexing, comparisons, and/or/not,
-len, range, sorted (no key), dictionary.get(key, default).
-No imports, globals, helpers, comprehensions, arithmetic, attributes, mutation,
-while, recursion, exception handlers, file/network/process/LLM access.
-sdk.call("recent_history", horse_number=runner["number"])
-sdk.call("training", horse_number=runner["number"])
-sdk.call("condition_stats", horse_number=runner["number"])
-sdk.call("track_context")
-Calls return None; the trusted SDK retains every complete observation and receipt.
-recent_history exposes five prior starts; condition_stats uses the same five;
-training bills the original whole-race response, projects only selected horse;
-track_context is race-level. Every backend call is charged under original rules.
-No query budget is added. Original service, CPU and memory limits still apply.
-Finish with return sdk.package(). No other return value is accepted.
-Do not construct predictions, ranking, probabilities, scores or winner artifacts.
-Only the predictor makes predictions. Never query outcomes or another data domain.
-'''
 
 class PolicyInvalid(Rejected): pass
 class PolicyRuntimeError(RuntimeError): pass
@@ -170,21 +148,3 @@ def synthetic_cards():
     return [{'race_id':'synthetic-'+str(n),'day_index':0,'feature_asof':'2024-01-06T00:00:00+09:00',
              'facts':{'distance':1200 if n%2 else 1800,'surface':'turf' if n%2 else None,'direction':None,'venue':None},
              'runners':[{'number':str(i+1).zfill(2),'facts':{'draw':i+1,'sex':None,'carried_weight_tenths_kg':None},'announced_cancelled':False} for i in range(n)]} for n in (1,5,18)]
-
-class SyntheticSDK:
-    def __init__(self,card):self.card=card;self.records=[]
-    def call(self,domain,**args):
-        if domain not in SUPPORTED or set(args)!=(set() if domain=='track_context' else {'horse_number'}):raise PolicyInvalid('Illegal tool')
-        if args and args['horse_number'] not in [r['number'] for r in self.card['runners']]:raise PolicyInvalid('Foreign entrant')
-        # Mirrors the existing strategy_calls engineering bound, not a new query budget.
-        if len(self.records)>=64:raise PolicyInvalid('Original strategy service call limit')
-        self.records.append({'domain':domain,'arguments':args,'observation':{'synthetic':True},'provenance':digest([domain,args]),'receipt':{'charged_cells':1,'cost_micro':255000}})
-    def package(self):return {'schema':'evidence-package-v1','race_id':self.card['race_id'],'entrants':[r['number'] for r in self.card['runners']],'observations':copy.deepcopy(self.records)}
-
-def validate_source(source):
-    parse_source(source);receipts=[]
-    for card in synthetic_cards():
-        results=[interpret(source,card,SyntheticSDK(card)) for _ in range(2)]
-        if packed(results[0])!=packed(results[1]):raise PolicyInvalid('Nondeterministic execution')
-        receipts.append({'field_size':len(card['runners']),'tool_calls':len(results[0]['observations']),'package_digest':digest(results[0])})
-    return {'valid':True,'policy_hash':source_hash(source),'validation':'synthetic-only-v1','deterministic':True,'zero_llm':True,'cases':receipts}

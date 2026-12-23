@@ -1,11 +1,9 @@
-"""Historical support builder; its analysis sandbox is separate from saved policy."""
+"""The warmup session that writes and validates the initial plan."""
 import collections,copy,json,time
 from pathlib import Path
-from types import FunctionType
 from . import transport
-from .policy_builder import Registry,toolset,write
+from .policy_builder import Registry, write
 from .policy_contract import CONTRACT,validate_source,PolicyInvalid,synthetic_cards,SyntheticSDK,interpret
-from jockeybench.research.policy_warmup.archive import load,support_types,CLOCK,ORIGIN,HORIZON
 from jockeybench.research.policy_amortized.model_usage import summarize,capture_session
 
 READ={'history','card','horse_history','training','statistics','coverage','form','results','connections','ledger','status','describe'}
@@ -20,29 +18,7 @@ PROMPT=('Build a reusable information-acquisition program using legal historical
     'Each compute starts fresh; only its own flat workspace persists. No network or external file access. '
     'All data and compute are metered. No prebuilt acquisition policy is supplied. ')
 
-def tools(mod):
-    return [t for t in mod('economic_service').economic_specs(8,'objective-v5','A')
-            if t['function']['name'] in READ|{'compute'}]+toolset()
-
-def service_type(mod):
-    class SupportService(mod('economic_service').EconomicService):
-        def call(self,name,arguments=None,from_sdk=False,operation_id=None):
-            from .source_binding import ensure
-            ensure(self)
-            if self.state['clock']!=CLOCK or self.state['phase']!='warmup':raise mod('common').Rejected('Frozen support session')
-            if name not in READ|{'compute'} or (from_sdk and name=='compute'):
-                raise mod('common').Rejected('Unavailable support capability')
-            return super().call(name,arguments,from_sdk,operation_id)
-        def dispatch(self,name,args,meter=None):
-            if name=='describe':
-                return {'tools':tools(mod),'runtime_contract':CONTRACT,'tariff':self.config.tariff.public(),
-                    'clock':CLOCK,'relative_day_origin':ORIGIN,'support':'All eligible reviewed historical races before origin; no formal cards or outcomes.',
-                    'compute':'sdk.call(tool, **arguments); Python/numpy/scipy/sklearn if installed; result must be JSON serializable.',
-                    'limits':self.config.public()['limits'],'schema':mod('schema').catalog('objective-v5','economic-v1')}
-            return super().dispatch(name,args,meter)
-    return SupportService
-
-def accounting(state,mod=None,*,reconcile=None):
+def accounting(state,*,reconcile):
     entries=state['ledger']['entries'];categories={}
     for e in entries:categories[e['category']]=categories.get(e['category'],0)+e['amount_micro']/1e6
     outputs=state.get('model_outputs',[]);api=sum(o.get('cost_usd') or 0 for o in outputs)
@@ -57,35 +33,21 @@ def accounting(state,mod=None,*,reconcile=None):
         'latency_seconds':sum(r['logical_request_elapsed_seconds'] for r in state.get('llm_trajectory',[])),
         'warmup_weighted_cost_per_324':weighted/324,'warmup_api_usd_per_324':api/324,
         'harmonized_150_units_per_usd':weighted+api*150,
-        'ledger_reconciled':(reconcile or mod('ledger').reconcile)(state),
+        'ledger_reconciled':reconcile(state),
         'compute_settled':all(j['status']=='settled' for j in state.get('compute_jobs',[]))}
 
-def build(out,profile,caller=None,*,backend=None):
-    """Build P0 with the frozen archive, or an explicitly supplied public backend.
+def build(out,profile,caller=None,*,backend):
+    """Run one warmup session and return the accepted initial plan.
 
-    The default still verifies the historical archive. The public backend owns
-    its separate version, boundary, tool schema, source, and provider contract.
+    ``backend`` (see ``portable_warmup.build``) owns the source, the support boundary, the tools and the provider.
     """
     out=Path(out);start=time.monotonic()
-    if backend is None:
-        mod=load(profile)
-        config=mod('config').Config(**{**profile['config'],'source':profile['source'],'python':profile['python'],
-            'managed_root':str(out/'warmup-runs'),'limits':mod('config').Limits(**profile['config']['limits']),
-            'tariff':mod('config').Tariff(**profile['config']['tariff'])})
-        settings=profile['provider'];agent=mod('agents').CompatibleAgent(settings)
-        source=support_types(mod)(config.source,config.limits.cache_mib)
-        run_type=mod('runner').Run;service_class=service_type(mod);tool_specs=tools(mod)
-        rejected=mod('common').Rejected;reconcile=mod('ledger').reconcile
-        default_request=FunctionType(transport.request.__code__,{**transport.request.__globals__,'provider':transport.checked_provider(mod('provider'))})
-        clock,origin,horizon=CLOCK,ORIGIN,HORIZON
-        lineage={'archive_code_hash':profile['archive_code_hash']}
-    else:
-        config,settings,agent=backend.config,backend.settings,backend.agent
-        source=backend.source;run_type=backend.run_type;service_class=backend.service_class
-        tool_specs=backend.tools;rejected=backend.rejected;reconcile=backend.reconcile
-        default_request=backend.request
-        clock,origin,horizon=backend.clock,backend.origin,backend.horizon
-        lineage=backend.lineage
+    config,settings,agent=backend.config,backend.settings,backend.agent
+    source=backend.source;run_type=backend.run_type;service_class=backend.service_class
+    tool_specs=backend.tools;rejected=backend.rejected;reconcile=backend.reconcile
+    default_request=backend.request
+    clock,origin,horizon=backend.clock,backend.origin,backend.horizon
+    lineage=backend.lineage
     source_started=time.process_time();verified_manifest=source.manifest();source_cpu=time.process_time()-source_started
     if verified_manifest!=profile['source_manifest']:source.close();raise PolicyInvalid('Historical source fingerprint mismatch')
     original_manifest=source.manifest
@@ -163,7 +125,7 @@ def build(out,profile,caller=None,*,backend=None):
         write(out/'warmup-context-audit.json',{'guard_bytes':262144,
             'requests':s.get('warmup_context_raw_requests',[]),'evictions':s.get('warmup_context_evictions',[])})
         write(out/'warmup-unpruned-transcript.json',{'messages':messages,'all_tool_observations_preserved':True})
-        cost=backend.accounting(s) if backend is not None else accounting(s,reconcile=reconcile)
+        cost=backend.accounting(s)
         write(out/'warmup-accounting.json',{**cost,'builder_session_usage':session_usage,'elapsed_seconds':time.monotonic()-start,'errors':errors})
         write(out/'warmup-session.json',{'builder_session_usage':session_usage,'llm_trajectory':s.get('llm_trajectory',[]),'provider_attempts':s.get('provider_attempts',[]),'model_outputs':s.get('model_outputs',[])})
         run.close()

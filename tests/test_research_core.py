@@ -13,7 +13,6 @@ from jockeybench.errors import Rejected
 from jockeybench.ledger import reconcile
 from jockeybench.protocol.metering import PROGRAM_BUDGET_VERSION
 from jockeybench.research.finegrained_v3.native_replay import replay_economic
-from jockeybench.research.llm.agent import credential
 from jockeybench.research.policy_amortized.compact_evidence.schema import schema_fields
 from jockeybench.research.runner import ActiveService, seal, settle
 
@@ -119,12 +118,3 @@ def test_shared_catalog_retains_frozen_research_field_contract():
     fields = schema_fields()  # Includes the pinned catalog and domain-projection digest checks.
     assert 'finish' in fields['history_values']
     assert 'distance' in fields['race_facts']
-
-
-def test_research_credentials_use_only_selected_environment(monkeypatch):
-    key = 'JOCKEYBENCH_TEST_RESEARCH_KEY'
-    monkeypatch.delenv(key, raising=False)
-    with pytest.raises(Rejected, match='credential is unavailable'):
-        credential({'api_key_env': key})
-    monkeypatch.setenv(key, 'synthetic-test-key')
-    assert credential({'api_key_env': key}) is None

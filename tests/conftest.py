@@ -17,6 +17,8 @@ from jockeybench.runner import Run
 from jockeybench.sandbox.executor import Executor
 from jockeybench.storage import Storage
 
+pytest_plugins = ('research_fixtures',)  # fixtures of tests/research
+
 # raw0-raw1: initial support (before the 2024 window); raw2-raw5: window races; raw6: 2025; raw7: 2026 holdout.
 DAYS = ['2023-12-01', '2023-12-02', '2024-01-06', '2024-01-06', '2024-01-07', '2024-01-20', '2025-01-01', '2026-01-01']
 NUMBERS = ['01', '02', '03', '04', '05']

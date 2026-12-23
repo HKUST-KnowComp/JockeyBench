@@ -1,4 +1,4 @@
-"""Run the llm-as-policy workflow with an adaptive or frozen evidence plan."""
+"""Run LLM-as-policy: an evidence plan written by the agent, and a fresh LLM forecast of every race."""
 
 import argparse
 import json
@@ -14,14 +14,14 @@ def build_parser(prog='jockeybench llm-as-policy'):
     from jockeybench.cli import WINDOWS_GUIDANCE
 
     parser = argparse.ArgumentParser(prog=prog, description=__doc__, epilog=WINDOWS_GUIDANCE)
-    parser.add_argument('--config', help='Shared engine configuration with hit_bonus_yen=0')
+    parser.add_argument('--config', help='JSON configuration with hit_bonus_yen 0 (defaults: the paper protocol)')
     sub = parser.add_subparsers(dest='command', required=True)
-    sub.add_parser('doctor', help='Check the source and planned schedule on the designated experiment host')
-    run = sub.add_parser('run', help='Start a fresh Active or matched Frozen trajectory; never resumes')
+    sub.add_parser('doctor', help='check the source and the schedule')
+    run = sub.add_parser('run', help='start a new Reflect (adaptive) or Frozen run; stopped runs are not resumed')
     run.add_argument('--run-id', required=True)
-    run.add_argument('--provider-config', required=True, help='Non-secret provider settings with explicit prices and limits')
+    run.add_argument('--provider-config', required=True, help='provider settings with prices and a cost limit; no key')
     run.add_argument('--arm', choices=tuple(ARMS), default='adaptive')
-    run.add_argument('--initial-from', help='Completed Adaptive run in the same managed root; required for Frozen')
+    run.add_argument('--initial-from', help='completed adaptive run in the same root; required for frozen')
     for name in ('report', 'replay-audit'):
         sub.add_parser(name).add_argument('--run-id', required=True)
     return parser
@@ -47,12 +47,12 @@ def main(argv=None, *, prog='jockeybench llm-as-policy'):
         else:
             from jockeybench.cli import require_experiment_host
 
-            require_experiment_host()
+            require_experiment_host(config.source)
             if args.command == 'doctor':
                 from jockeybench.cli import execute as program_execute
 
                 result = program_execute(args, config)
-                result.update(setting='active_research', profile='jockeybench-research-v1')
+                result.update(setting='llm-as-policy', profile='jockeybench-research-v1')
             elif args.command == 'replay-audit':
                 result = audit(config, args.run_id)
             else:

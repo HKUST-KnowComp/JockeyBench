@@ -10,8 +10,8 @@ jobs:
     runs-on: windows-2025
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.13.2'
       # These standalone checks never collect the root POSIX runtime test fixture.
@@ -31,7 +31,7 @@ jobs:
       run:
         shell: pwsh
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - name: Import verified Ubuntu 22.04 into WSL2
@@ -97,10 +97,6 @@ jobs:
           & .\scripts\windows\jockeybench.ps1 -Distribution $env:JOCKEYBENCH_CI_DISTRO -ProjectPath $env:JOCKEYBENCH_CI_PROJECT -Action run -BenchmarkArgs @('code-as-policy', '--config', 'nonexistent config ; literal.json', 'doctor')
           if ($LASTEXITCODE -ne 2) { throw 'The launcher did not preserve the benchmark refusal status' }
           $global:LASTEXITCODE = 0
-      - name: Verify source provenance inside WSL2
-        run: |
-          wsl.exe --distribution $env:JOCKEYBENCH_CI_DISTRO --user jockeyci --cd $env:JOCKEYBENCH_CI_PROJECT --exec "$env:JOCKEYBENCH_CI_PROJECT/.venv/bin/python" -B scripts/verify_research_provenance.py
-          if ($LASTEXITCODE -ne 0) { throw 'The WSL2 source provenance check failed' }
       - name: Full synthetic suite inside WSL2
         run: |
           wsl.exe --distribution $env:JOCKEYBENCH_CI_DISTRO --user jockeyci --cd $env:JOCKEYBENCH_CI_PROJECT --exec "$env:JOCKEYBENCH_CI_PROJECT/.venv/bin/python" -m pytest

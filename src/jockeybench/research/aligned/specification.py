@@ -1,9 +1,6 @@
-"""Scientific arms share this single immutable execution profile."""
-from jockeybench.canonical import digest
-from jockeybench.errors import Rejected
+"""Limits shared by the Reflect and Frozen arms."""
 
 PROTOCOL = 'A2-Aligned-v1'
-ARMS = ('guided_experience', 'frozen_neutral_history')
 PROFILE = {
     'experiment_protocol': PROTOCOL,
     'research_semantics_base': 'A2-experience-guided-v1',
@@ -36,17 +33,3 @@ PROFILE = {
     'uniform_submit_bonus_eligible':False,
     'execution_fallback_bonus_eligible':False,
 }
-UNMATCHED = ('information_interface', 'phase_budget_allocation',
-             'context_retention_policy', 'failure_continuation_policy',
-             'trajectory_provider_budget', 'historical_provider_time_variation')
-
-def execution_hash():
-    return digest(PROFILE)
-
-def validate_manifest(manifest):
-    if manifest.get('scientific_arm') not in ARMS:
-        raise Rejected('Unknown aligned scientific arm')
-    if any(manifest.get(k) != v for k, v in PROFILE.items()):
-        raise Rejected('Aligned execution profile mismatch')
-    if manifest.get('execution_profile_hash') != execution_hash():
-        raise Rejected('Aligned execution profile hash mismatch')

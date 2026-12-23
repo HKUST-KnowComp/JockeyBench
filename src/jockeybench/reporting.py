@@ -2,6 +2,7 @@
 
 import math
 import random
+from collections import Counter
 
 from .errors import Rejected
 from .ledger import MICRO, REVENUE_CATEGORIES, ledger, reconcile
@@ -191,6 +192,7 @@ def report(run):
         'llm_cost_basis': sorted({o.get('cost_basis', 'unavailable') for o in outputs}),
         'llm_requests': len(attempts),
         'model_responses': len(outputs),
+        'response_models': dict(Counter(o.get('response_model') or 'not reported' for o in outputs)),
         'prediction_model_requests': sum(a['phase'] == 'predict' for a in attempts),
         'scores': stats,
         'days': days,

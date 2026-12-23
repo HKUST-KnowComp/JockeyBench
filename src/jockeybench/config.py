@@ -109,7 +109,7 @@ class Config:
     end: str = '2024-06-30'
     arm: str = 'A'
     seed: int = 0
-    smoke_days: int = 10  # number of race days
+    smoke_days: int = 10  # number of race days in the window, for every schedule mode
     races_per_day: int = 5
     schedule_mode: str = 'full'
     limits: Limits = field(default_factory=Limits)
@@ -123,7 +123,7 @@ class Config:
         start, end = date.fromisoformat(self.start), date.fromisoformat(self.end)
         # 2026 races are a sealed holdout and can never be scheduled.
         if not date(2024, 1, 1) <= start <= end < date(2026, 1, 1):
-            raise ValueError('Only 2024 development / consumed 2025 diagnostic windows are enabled')
+            raise ValueError('The window must lie within 2024-2025; 2026 races are a sealed holdout')
         if self.arm not in ARMS:
             raise ValueError('Unknown arm')
         if self.schedule_mode not in SCHEDULE_MODES:

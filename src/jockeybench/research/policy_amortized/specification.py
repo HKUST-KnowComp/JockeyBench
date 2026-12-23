@@ -1,8 +1,6 @@
 from jockeybench.research.aligned.specification import PROFILE as ALIGNED
 from jockeybench.canonical import digest
-from jockeybench.errors import Rejected
 
-ARMS = ('adaptive_research_program', 'frozen_research_program')
 FRAME = 'research-program-frame-v1'
 PROFILE = {
     'experiment_protocol': 'Policy-Amortized-Research-v1.1',
@@ -28,8 +26,3 @@ PROFILE = {
     'automatic_restart': False, 'resume_existing_run': False,
     'context_compression': False, 'query_budget': None,
 }
-
-def validate_manifest(m):
-    if any(m.get(k) != v for k,v in PROFILE.items()) or m.get('scientific_arm') not in ARMS:
-        raise Rejected('Policy-Amortized frozen profile mismatch')
-    if m.get('profile_hash') != digest(PROFILE): raise Rejected('Profile hash mismatch')

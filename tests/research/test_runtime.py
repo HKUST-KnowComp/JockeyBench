@@ -18,7 +18,6 @@ from jockeybench.errors import Rejected
 from jockeybench.ledger import reconcile, summary
 from jockeybench.protocol.metering import PROGRAM_BUDGET_VERSION
 from jockeybench.research.finegrained_v3 import control, runtime
-from jockeybench.research.finegrained_v3.audit_live import evidence_lifecycle
 from jockeybench.research.finegrained_v3.frame import extract, make_frame
 from jockeybench.research.finegrained_v3.marginal_cost import MarginalAcquisition, audit_owned_cache
 from jockeybench.research.finegrained_v3.marginal_cost import seal as seal_cache
@@ -190,7 +189,6 @@ def test_public_core_predict_release_replay_and_frame(memory_run, policy, monkey
     assert state['acquisition_complete'] and not state['scores'] and not state['release_ledger']
     assert runtime.verify_semantics(state)['semantic_json_equality'] == 'PASS'
     assert replay_acquisition(state)['control_view'] == 'PASS'
-    assert evidence_lifecycle(state)['stage'] == 'sealed'
     accounting = audit_owned_cache(state, complete=True)
     assert accounting['logical_actions'] == 11
     assert accounting['native_acquisition_operations'] == 5

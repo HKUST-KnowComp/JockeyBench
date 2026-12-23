@@ -10,7 +10,8 @@ from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).resolve().parents[1]
 REQUIRED = {
-    'jockeybench/research/daily_reflection_budget.json',
+    'jockeybench/analysis/baselines.py',
+    'jockeybench/demo.py',
     'jockeybench/research/cli.py',
     'jockeybench/research/public.py',
     'jockeybench/research/portable_warmup.py',
@@ -37,8 +38,6 @@ print(json.dumps({'setting': setting, 'installed_version': jockeybench.__version
 
 def check(wheel):
     expected = {path.relative_to(ROOT / 'src').as_posix(): path.read_bytes() for path in (ROOT / 'src/jockeybench').rglob('*.py')}
-    resource = 'jockeybench/research/daily_reflection_budget.json'
-    expected[resource] = (ROOT / 'src' / resource).read_bytes()
     with zipfile.ZipFile(wheel) as archive:
         names = set(archive.namelist())
         for name in names:
@@ -49,10 +48,10 @@ def check(wheel):
             raise ValueError('Required runtime files missing: ' + ', '.join(sorted(REQUIRED - names)))
         for name, content in expected.items():
             if name not in names or archive.read(name) != content:
-                raise ValueError('Missing or changed packaged source/resource: ' + name)
+                raise ValueError('Missing or changed packaged source: ' + name)
         with tempfile.TemporaryDirectory(prefix='jockeybench-wheel-') as folder:
             archive.extractall(folder)
-            for setting in ('code-as-policy', 'llm-as-policy', 'program', 'research'):
+            for setting in ('demo', 'code-as-policy', 'llm-as-policy', 'analyze'):
                 result = subprocess.run(
                     [sys.executable, '-I', '-c', PROBE, folder, setting],
                     cwd=folder,
@@ -62,7 +61,7 @@ def check(wheel):
                     check=True,
                 )
                 print(result.stdout.strip().splitlines()[-1])
-    return {'passed': True, 'wheel': wheel.name, 'verified_source_and_resource_files': len(expected), 'provider_calls': 0}
+    return {'passed': True, 'wheel': wheel.name, 'verified_source_files': len(expected), 'provider_calls': 0}
 
 
 def main():

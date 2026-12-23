@@ -1,4 +1,4 @@
-"""Original service metering around a trusted, non-exec policy interpreter."""
+"""Service metering around the plan interpreter."""
 from jockeybench.research.runner import ActiveService
 from jockeybench.errors import Rejected
 from jockeybench.canonical import digest

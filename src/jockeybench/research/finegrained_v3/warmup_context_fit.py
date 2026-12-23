@@ -1,15 +1,9 @@
 """Warmup-only complete-round FIFO; no edits to retained model-visible content."""
-import copy,inspect,json
-from pathlib import Path
-from types import FunctionType
+import copy
 from jockeybench.canonical import digest, packed
 from jockeybench.research.aligned.model import ContextLimit
-from jockeybench.research.policy_amortized.policy_builder import write
-from jockeybench.research.policy_amortized import transport
-from jockeybench.research.policy_warmup import builder
 
 GUARD=262144
-VERSION='historical-warmup-complete-round-FIFO-v1'
 
 def rounds(messages):
     result=[];number=0

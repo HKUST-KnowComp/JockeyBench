@@ -1,6 +1,6 @@
 """scripts/check_repository.py reads what git records: the index, or every commit with --history."""
 
-import csv
+import hashlib
 import importlib.util
 import subprocess
 from pathlib import Path
@@ -61,33 +61,22 @@ def test_staged_files_that_could_carry_data_or_secrets_are_refused(repo, name, c
     assert reason in found(repo)[name]
 
 
-@pytest.mark.parametrize('name', check_repository.PAPER_ARTIFACTS)
-def test_paper_exception_requires_exact_path_and_content(repo, name):
-    content = (check_repository.ROOT / name).read_bytes()
-    (repo / '.gitattributes').write_text('*.csv -text\n*.zip binary\n')
-    add(repo, name, content)
+def test_only_named_result_tables_may_be_csv(repo):
+    add(repo, 'results/runs.csv', 'model,round\n')
     assert found(repo) == {}
-    other = 'artifacts/other' + Path(name).suffix
-    add(repo, other, content)
-    assert 'data or run directory' in found(repo)[other]
-    add(repo, name, content + b'!')
-    assert 'differs from the reviewed paper artifact' in found(repo)[name]
+    add(repo, 'results/raw/runs.csv', 'x\n')
+    assert 'data or run directory' in found(repo)['results/raw/runs.csv']
 
 
-def test_public_and_legacy_rosters_differ_only_in_workflow_names():
-    def read_rows(filename):
-        with (check_repository.ROOT / 'artifacts' / filename).open(encoding='utf-8', newline='') as source:
-            return list(csv.reader(source))
-
-    header, *legacy = read_rows('workflow-cohort-legacy-labels.csv')
-    public_header, *public = read_rows('workflow-cohort.csv')
-    names = {'Program': 'code-as-policy', 'Adaptive Acquisition': 'LLM-as-policy'}
-    workflow = header.index('workflow')
-    assert public_header == header
-    assert len(legacy) == 54
-    for row in legacy:
-        row[workflow] = names[row[workflow]]
-    assert public == legacy
+def test_former_artifacts_are_excepted_in_history_only_and_only_for_their_exact_bytes(repo, monkeypatch):
+    name, content = 'artifacts/cohort.csv', 'model\n'
+    monkeypatch.setattr(check_repository, 'HISTORICAL_ARTIFACTS', {name: hashlib.sha256(content.encode()).hexdigest()})
+    add(repo, name, content)
+    git(repo, 'commit', '-qm', 'former artifact')
+    assert name in found(repo) and found(repo, history=True) == {}
+    add(repo, name, content + '!')
+    git(repo, 'commit', '-qm', 'changed bytes')
+    assert any('differs' in reason for reason in found(repo, history=True).values())
 
 
 def test_the_package_data_module_is_code_not_data(repo):
@@ -122,6 +111,7 @@ def test_history_excludes_website_refs_but_checks_website_files_on_code_branch(r
     if remote_tracking:
         git(repo, 'update-ref', 'refs/remotes/origin/gh-pages', 'HEAD')
     git(repo, 'switch', code_branch)
+    git(repo, 'worktree', 'add', str(repo.parent / 'pages'), 'gh-pages')  # a second checkout adds its HEAD to --all
     assert found(repo, history=True) == {}
     add(repo, 'index.html', 'website fixture\n')
     assert 'file type' in found(repo)['index.html']
@@ -147,8 +137,6 @@ def test_a_shallow_clone_is_refused(repo, tmp_path):
 
 
 def test_historical_machine_path_exception_requires_exact_bytes_and_history(repo, monkeypatch):
-    import hashlib
-
     name = 'ActiveResearch/src/active_research/llm/agent.py'
     original = 'ROOT = "/Us' + 'ers/former-owner"\n'
     monkeypatch.setattr(check_repository, 'HISTORICAL_PERSONAL_PATHS', {name: hashlib.sha256(original.encode()).hexdigest()})
@@ -162,8 +150,6 @@ def test_historical_machine_path_exception_requires_exact_bytes_and_history(repo
 
 
 def test_historical_machine_path_exception_never_exempts_credentials(repo, monkeypatch):
-    import hashlib
-
     name = 'ActiveResearch/src/active_research/llm/agent.py'
     content = 'ROOT = "/Us' + 'ers/former-owner"\nkey = "' + TOKEN + '"\n'
     monkeypatch.setattr(check_repository, 'HISTORICAL_PERSONAL_PATHS', {name: hashlib.sha256(content.encode()).hexdigest()})

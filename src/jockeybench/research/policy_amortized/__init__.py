@@ -1,1 +1,1 @@
-"""Policy-Amortized Research v1; isolated from Sequential A2."""
+"""Race-level and day-level control flow of a plan that persists across races."""

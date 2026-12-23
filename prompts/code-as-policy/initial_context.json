@@ -1,0 +1,36 @@
+{
+  "current_strategy": null,
+  "current_strategy_files": {},
+  "last_validation": [],
+  "ledger": {
+    "cost_yen": 0.0,
+    "currency": "score_yen_not_money",
+    "hit_bonus_yen": 100,
+    "monetary_cap": null,
+    "multiplier": 0.5,
+    "net_score": 0.0,
+    "remaining_days": 10,
+    "revenue_hit_yen": 0.0,
+    "revenue_log_yen": 0.0,
+    "settled_revenue_yen": 0.0,
+    "tariff": "score-yen-v2"
+  },
+  "notes": null,
+  "recent_strategy_errors": [],
+  "remaining_prediction_days": 10,
+  "tariff": {
+    "call_yen": 0.5,
+    "cpu_yen": 0.2,
+    "field_yen": 0.01,
+    "hit_bonus_yen": 100,
+    "multiplier": 0.5,
+    "score_scale": 100,
+    "smoothing": 0.02,
+    "usd_to_yen": 150,
+    "version": "score-yen-v2"
+  },
+  "task": "Initial exploration. Build an initial strategy from scratch and save it. No predictions yet.",
+  "total_days": 10,
+  "total_races": 324,
+  "truncated": []
+}

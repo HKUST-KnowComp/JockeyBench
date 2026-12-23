@@ -88,7 +88,7 @@ An environment variable exported in one Ubuntu terminal is not inherited by a la
 launch. For provider-backed runs, export the credentials and run `.venv/bin/jockeybench` in that
 same Ubuntu terminal. The launcher also clears `WSLENV` for its child process.
 Real-data and model runs need the `.experiment-host` file described in [data](DATA.md).
-Follow the normal [code-as-policy](REPRODUCING.md) or [LLM-as-policy](RESEARCH.md) steps inside the WSL2 checkout.
+Then follow [Running a model](RUNNING.md) inside the WSL2 checkout.
 
 ## Notes
 
@@ -97,4 +97,4 @@ Ubuntu 22.04 image into WSL2, bootstraps a Linux checkout through the launcher, 
 test suite and native sandbox fixtures (with no fallback if WSL2 or bubblewrap isolation is unavailable).
 
 Moving a trajectory between macOS, native Linux and WSL2 requires a fresh run and warmup;
-see [what can differ](REPRODUCING.md#what-does-not-reproduce-exactly).
+see [what can differ](REPRODUCING.md#what-can-differ).

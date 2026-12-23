@@ -228,6 +228,18 @@ def test_changed_model_identity_stops_before_any_release(research_config, fake_p
     assert len(fake_provider) == count
 
 
+def test_a_declared_response_model_is_accepted(research_config, fake_provider, monkeypatch):
+    original = provider.request
+
+    def alias(*args):
+        response, attempt = original(*args)
+        return {**response, 'model': 'synthetic-model-2026'}, attempt
+
+    monkeypatch.setattr(provider, 'request', alias)
+    settings = {**SETTINGS, 'response_model': 'synthetic-model-2026'}
+    assert public.execute(research_config, 'alias', settings, source_factory=lambda *args: make_source())['completed']
+
+
 def test_audit_rejects_changed_manifest(research_config, fake_provider):
     public.execute(research_config, 'audit', SETTINGS, source_factory=lambda *args: make_source())
     out = public.run_path(research_config, 'audit')

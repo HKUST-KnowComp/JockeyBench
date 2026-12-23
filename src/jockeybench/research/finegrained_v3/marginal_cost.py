@@ -3,7 +3,7 @@ import copy,time
 from jockeybench.errors import Rejected
 from jockeybench.clock import cutoff
 from jockeybench.canonical import digest
-from jockeybench.protocol.metering import example_cells, read_identity
+from jockeybench.protocol.metering import read_identity
 from jockeybench.ledger import fee, reconcile
 from jockeybench.protocol.service import Service as EconomicService
 from jockeybench.research.adaptive.domains import project

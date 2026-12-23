@@ -1,4 +1,4 @@
-"""Native bounded history limit; other domains and semantic values unchanged."""
+"""Evidence queries of a plan, with bounded history depth."""
 from jockeybench.errors import Rejected
 from jockeybench.research.adaptive import domains as original
 from .control import DEPTHS
@@ -14,7 +14,6 @@ def backend(action, race):
 # provenance carries the exact limit. Existing "latest five" means the legal
 # upper window, not a promise that five records are available/delivered.
 project=original.project
-legacy_fetch=type(original.fetch)(original.fetch.__code__,{**original.fetch.__globals__,'backend':backend},'fetch')
 
 def fetch(run,action,race,logical_id=None):
     from .marginal_cost import MarginalAcquisition

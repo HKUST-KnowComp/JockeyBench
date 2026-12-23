@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: If you use JockeyBench, please cite the paper.
+title: "JockeyBench: The Racing Analyst's Last Exam"
+type: software
+version: 1.4.0
+license: MIT
+repository-code: https://github.com/HKUST-KnowComp/JockeyBench
+url: https://hkust-knowcomp.github.io/JockeyBench/
+authors: &authors
+  - {family-names: Xie, given-names: Zhongwei}
+  - {family-names: Li, given-names: Xingsu}
+  - {family-names: Yu, given-names: Jingqiao}
+  - {family-names: Wang, given-names: Zihao}
+  - {family-names: Hong, given-names: ChiTat}
+  - {family-names: Wang, given-names: Zhaowei}
+  - {family-names: Du, given-names: Weizhi}
+  - {family-names: Liu, given-names: Yuxuan}
+  - {family-names: Jing, given-names: Huihao}
+  - {family-names: Bai, given-names: Jiaxin}
+  - {family-names: Song, given-names: Yangqiu}
+preferred-citation:
+  type: article
+  title: "JockeyBench: The Racing Analyst's Last Exam"
+  authors: *authors
+  journal: arXiv preprint arXiv:2610.19589
+  year: 2026
+  url: https://arxiv.org/abs/2610.19589

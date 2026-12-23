@@ -1,19 +1,16 @@
 """One bounded finalization request, then honest framework uniform delivery."""
 import copy
-from jockeybench.errors import Rejected, Pending, ProviderCostLimit
-from jockeybench.clock import cutoff
+from jockeybench.errors import Rejected, ProviderCostLimit
 from jockeybench.canonical import digest
 from jockeybench.ledger import summary
 from jockeybench.scoring import validate
 from jockeybench.research.runner import seal
 from jockeybench.research.adaptive.domains import tools, parse, project, trajectory, SUPPORTED, MISSING
-from jockeybench.research.adaptive.runner import SafetyLimit
 from .model import ContextLimit
 from .integrity import verify_integrity, IntegrityFailure
 from .audit import classify_failure
 from .scoring import is_uniform, ELIGIBLE
 
-MAX_FINALIZATION_REPAIR_REQUESTS=1
 
 def uniform_prediction(numbers):
     order=sorted(numbers)

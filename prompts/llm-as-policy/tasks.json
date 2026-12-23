@@ -1,0 +1,7 @@
+{
+  "initial": "Construct initial acquisition policy from legal historical support.",
+  "revision": "Revise the acquisition program or keep it.",
+  "warmup_repair_reserve": "Normal build allowance ended without a valid saved acquisition policy. Use the bounded repair reserve to validate and save, then finish.",
+  "warmup_missing_program": "No valid program saved. Inspect, validate and save an acquisition-only program.",
+  "forecast_repair": "\nResearch is now closed.\n\nUsing only the race information and evidence already available in this request, submit the final prediction for this race.\n\nNo further research tools are available.\nReturn exactly one valid native submit action.\n"
+}

@@ -1,23 +1,9 @@
 # Architecture
 
-## One package, two workflows
-
-The root distribution is `jockeybench`. `jockeybench code-as-policy` runs the code-as-policy trajectory
-engine, and `jockeybench llm-as-policy` runs the LLM-as-policy lifecycle under `jockeybench.research`
-(the aliases `program` and `research`, as well as unprefixed commands for code-as-policy, remain supported).
-
-Both workflows share `Config`, `Source`, the score-yen ledger, prediction validation, scoring and the sandbox.
-In code-as-policy, the agent writes and revises a Python predictor that decides every race. In LLM-as-policy
-(profile `jockeybench-research-v1`; see [RESEARCH.md](RESEARCH.md)), the agent writes and revises an evidence
-plan (`acquisition policy` in the code), and a fresh LLM call forecasts each race from the evidence collected.
-
-<a name="program-contract"></a>
-
-## The code-as-policy contract
-
-The rest of this document describes the code-as-policy workflow and where each rule lives. The agent-facing
-wording of every rule is produced by `protocol/specification.py`. Agents read it as the system prompt
-and through `describe`.
+Both workflows share the configuration, the time-gated data source, the priced tools, the sandbox, the ledger and the scoring rule.
+In code-as-policy the agent writes a program that decides every race. In LLM-as-policy it writes an evidence plan, and a fresh LLM
+call forecasts each race from what the plan collects. Agents read every rule below in their prompt, which
+[`protocol/specification.py`](../src/jockeybench/protocol/specification.py) renders.
 
 ## Modules
 
@@ -35,17 +21,18 @@ cli.py ──► runner.Run ──► lifecycle (warmup · predict · settle · 
 
 | Module | Responsibility |
 | --- | --- |
-| `data/source.py` | Opens the prepared database read-only and immutable, refuses active writers, and serves cards, history pages, results and form at a decision clock |
-| `data/fields.py`, `data/projection.py`, `data/catalog.py` | The field whitelist, typed projection with explicit missing reasons, and the agent-facing field catalogue |
-| `protocol/service.py` | The only boundary between an agent or program and the data: validation, metering, pricing, allowances, cursors, idempotence and the audit log |
-| `protocol/tools.py` | Tool arguments and JSON-schema specifications, in the order sent to the model |
-| `protocol/specification.py` | The task specification (system prompt), `describe`, and the per-session task payload |
-| `sandbox/executor.py` | Platform-specific sandbox jobs, the SDK pipe broker, `wait4` CPU accounting, and content-addressed strategy versions |
-| `lifecycle.py` | The trajectory state machine: sessions, validation, repair, prediction fallbacks and daily settlement |
-| `runner.py` | The checkpoint binding, resume and shared-warmup import, and the isolation preflight |
-| `scoring.py`, `ledger.py` | Prediction validation, the scoring rule, and the integer micro-yen ledger with reconciliation |
-| `audit/` | Replay and re-execution of a completed checkpoint |
+| `data/source.py` | Opens the database read-only and serves cards, form, history and results at a decision clock |
+| `data/fields.py`, `data/projection.py` | The field whitelist and the typed projection with explicit missing reasons |
+| `protocol/service.py` | The only path from an agent or program to the data: validation, prices, allowances and the audit log |
+| `protocol/tools.py`, `protocol/specification.py` | Tool schemas, the system prompt and the session messages |
+| `sandbox/` | Isolated execution of agent code, CPU accounting and content-addressed program versions |
+| `lifecycle.py`, `runner.py` | The trajectory: sessions, validation, repair, fallbacks, settlement, checkpoints and resume |
+| `scoring.py`, `ledger.py` | The scoring rule and the integer ledger |
+| `audit/` | Replay and re-execution of a completed run |
+| `research/` | LLM-as-policy. `public.py` is the entry point; the plan language is in `finegrained_v3/policy_contract.py`. Other folders keep the names of the research code they come from |
+| `analysis/` | Offline baselines, betting settlement and paired inference; never runs during a trajectory |
 | `importer/` | Archive decoding and keyed pseudonymisation; never runs during a trajectory |
+| `demo.py`, `synthetic.py` | The fabricated archive and the demo command |
 
 ## The clock
 
@@ -109,16 +96,9 @@ get the workspace read-only. The SDK reaches the broker through two inherited pi
 `Run.preflight` checks, before any agent code runs, that the archive, its key, a canary and the
 checkpoint are unreadable, and that network and subprocesses are denied.
 
-Linux requires bubblewrap, libseccomp and a host policy permitting user namespaces; the target
-distributions are Ubuntu 22.04/24.04 on x86_64 and aarch64. A missing dependency, denied namespace
-operation or failed isolation check refuses execution. There is no unsandboxed fallback. Containers
-and Ubuntu 24.04 AppArmor policies may require an appropriately configured host. Native tests
-exercise isolation using fabricated data.
-
-Windows runs both workflows through WSL2 with Ubuntu 22.04, using this same Linux backend.
-The PowerShell launcher forwards an argument array into an existing Linux checkout under the
-distribution's home filesystem. It does not provide a native Windows sandbox. WSL1 and Windows
-mounted project directories are refused. See [Windows setup and validation](WINDOWS.md).
+Linux needs bubblewrap, libseccomp and permission to create user namespaces, which some containers and Ubuntu 24.04's AppArmor
+profile deny. There is no unsandboxed fallback: if isolation cannot be set up, nothing runs. Windows uses the same backend through
+[WSL2](WINDOWS.md).
 
 `save_strategy` takes flat `.py/.json/.txt/.md` files. The workspace, and so every saved version, may
 also hold flat `.bin/.pkl` files written by `compute`. Every `.py` file must parse, `strategy.py`
@@ -165,12 +145,8 @@ diagnostics. They are never shown to agents.
 
 A run directory holds `checkpoint.json.gz`, the strategy `versions/` and the `workspace/`. Checkpoints
 are written atomically with an embedded digest. Each one binds the source manifest, the public
-configuration, the runtime code hash (the package minus the importer), the agent identity and the
+configuration, the runtime code hash (the package without `importer/` and `analysis/`), the agent identity and the
 sandbox environment, including machine architecture. A resume with any of them changed is refused.
-
-Moving between macOS, native Linux and WSL2 requires a new trajectory, including a new warmup. Checkpoints must
-not be resumed or spliced across operating systems. The protocol rules remain the same, but native
-library behavior and CPU time can differ.
 
 * `replay-audit` re-serves every successful response from the unchanged source and checks its
   digest, evidence count and fee. It also reconciles the ledger with the receipts and recomputes

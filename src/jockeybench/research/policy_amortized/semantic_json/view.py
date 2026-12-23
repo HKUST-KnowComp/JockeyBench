@@ -3,11 +3,9 @@ import copy
 import json
 from jockeybench.canonical import digest
 from ..compact_evidence.project import model_visible_semantic_projection
-from ..compact_evidence.schema import MODEL_VISIBLE_SEMANTIC_FIELDS, AUDIT_ONLY_FIELDS, exact
+from ..compact_evidence.schema import exact
 
 VERSION = 'SemanticJSON-Light-v1'
-MODEL_VISIBLE_SEMANTIC_ALLOWLIST = copy.deepcopy(MODEL_VISIBLE_SEMANTIC_FIELDS)
-REMOVED_METADATA = copy.deepcopy(AUDIT_ONLY_FIELDS)
 
 
 def serialize(value):

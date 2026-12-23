@@ -24,7 +24,7 @@ def file_hash(path):
 def code_hash():
     """Identity of the runtime source bound into every trajectory.
 
-    The data importer is excluded: it never runs during a trajectory.
+    The importer and the offline analysis are excluded: they never run during a trajectory.
     """
-    files = sorted(p for p in PACKAGE.rglob('*.py') if 'importer' not in p.relative_to(PACKAGE).parts)
+    files = sorted(p for p in PACKAGE.rglob('*.py') if p.relative_to(PACKAGE).parts[0] not in {'importer', 'analysis'})
     return digest({str(p.relative_to(PACKAGE)): file_hash(p) for p in files})

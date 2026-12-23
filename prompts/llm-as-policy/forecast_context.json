@@ -1,0 +1,7 @@
+{
+  "mode": "prediction",
+  "basic_race_card": "<object: legal basic card for this race>",
+  "EvidencePackage": "<object: SemanticJSON-Light evidence acquired for this race>",
+  "ledger": "<object: current charge summary>",
+  "safety_remaining_wall_seconds": null
+}

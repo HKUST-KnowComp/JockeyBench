@@ -1,11 +1,9 @@
-import copy
 import json
 from jockeybench.errors import Rejected
 from jockeybench.clock import cutoff
 from jockeybench.canonical import digest
 from .native_replay import replay_economic
 from jockeybench.ledger import reconcile
-from .domains import backend,project
 from jockeybench.research.adaptive.domains import tools
 from jockeybench.research.aligned.audit import verify_delivery
 from jockeybench.research.aligned.integrity import IntegrityFailure

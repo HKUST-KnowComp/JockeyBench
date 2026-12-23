@@ -29,6 +29,10 @@ class ProviderCostLimit(Rejected):
     """Operator funding stop; must never be converted into a finished learning session."""
 
 
+class ModelMismatch(Rejected):
+    """The endpoint answered as another model; the run stops before that answer is used."""
+
+
 class JobFailed(Rejected):
     """A bounded, recoverable compute failure; never an unknown pending mutation."""
 

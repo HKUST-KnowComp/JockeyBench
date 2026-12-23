@@ -1,16 +1,12 @@
-"""Semantic projections over original paid service responses. No direct DB reads."""
+"""Tool schemas and semantic projections over priced service responses; never reads the database."""
 import json
-import math
-from collections import Counter
 from jockeybench.errors import Rejected
 from jockeybench.canonical import digest
 from jockeybench.research.llm.agent import action_tools as old_tools, parse_action as old_parse
 
-DOMAINS = ("recent_history","training","condition_stats","provider_signals","track_context","reference_odds")
 SUPPORTED = ("recent_history","training","condition_stats","track_context")
 MISSING = {"provider_signals":"Excluded by objective-v5; no authorized service projection",
            "reference_odds":"Market/reference/odds fields excluded by objective-v5"}
-NOTES_LIMIT = 1200
 
 def native(name, description, props, required):
     return {"type":"function","function":{"name":name,"description":description,
@@ -103,48 +99,9 @@ def fetch(run,action,race):
     run.state.setdefault("semantic_provenance",[]).append(provenance)
     return view,answer["_cost"],provenance["evidence_id"],record["operation"]
 
-def neutral():
-    return {"domain_priorities":{d:0.5 for d in DOMAINS},"strategy_notes":"","updated_after_race":None}
-
-def validate_policy(value,race):
-    if not isinstance(value,dict) or set(value)!={"domain_priorities","strategy_notes","updated_after_race"}:
-        raise Rejected("Invalid policy shape")
-    weights=value["domain_priorities"]
-    if not isinstance(weights,dict) or set(weights)!=set(DOMAINS): raise Rejected("Invalid priority domains")
-    if any(type(v) not in (int,float) or not math.isfinite(v) or not 0<=v<=1 for v in weights.values()):
-        raise Rejected("Priority must be finite in [0,1]")
-    if not isinstance(value["strategy_notes"],str) or len(value["strategy_notes"])>NOTES_LIMIT:
-        raise Rejected("Policy notes too long")
-    if value["updated_after_race"]!=race: raise Rejected("Policy race binding mismatch")
-    return value
-
-def reflection_tool(race):
-    return native("update_policy","Return bounded reflection and compact policy; descriptive beliefs, not forced sampling.",
-        {"reflection":{"type":"string","maxLength":1200},
-         "new_policy":{"type":"object","properties":{
-             "domain_priorities":{"type":"object","properties":{d:{"type":"number","minimum":0,"maximum":1} for d in DOMAINS},
-                 "required":list(DOMAINS),"additionalProperties":False},
-             "strategy_notes":{"type":"string","maxLength":NOTES_LIMIT},
-             "updated_after_race":{"type":"string","enum":[race]}},
-             "required":["domain_priorities","strategy_notes","updated_after_race"],"additionalProperties":False}},
-        ["reflection","new_policy"])
-
-def parse_reflection(message,race):
-    name,args=one_call(message)
-    if name!="update_policy" or set(args)!={"reflection","new_policy"}:
-        raise Rejected("Expected update_policy")
-    if not isinstance(args["reflection"],str) or len(args["reflection"])>1200:
-        raise Rejected("Reflection too long")
-    validate_policy(args["new_policy"],race)
-    return args
 
 def trajectory(state):
     return [{"step":e["turn"],"domain":e.get("action",{}).get("domain",e.get("action",{}).get("type","invalid")),
              "horse_number":e.get("action",{}).get("horse_number"),
              "cost":e.get("cost"),"repeated":e.get("repeated_action",False),
              "error":e.get("error")} for e in state.get("active_trace",[])]
-
-def allocation(state):
-    events=[e.get("action",{}) for e in state.get("active_trace",[]) if e.get("action",{}).get("type")=="query"]
-    return {"domains":dict(Counter(a["domain"] for a in events)),
-            "horses":dict(Counter(a["horse_number"] for a in events if "horse_number" in a))}

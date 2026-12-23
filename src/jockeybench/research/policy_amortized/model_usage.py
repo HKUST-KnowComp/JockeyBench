@@ -1,6 +1,5 @@
 """Versioned usage metadata; policy provenance never stands in for session cost."""
 import copy
-import statistics
 
 PROTOCOL = 'policy-session-usage-v1'
 
@@ -30,27 +29,3 @@ def capture_session(state, role, session, finish_received):
     value['termination'] = 'finish' if finish_received else 'terminated_without_finish'
     state[role + '_session_usage'] = copy.deepcopy(value)
     return value
-
-
-def session_totals(states, role):
-    """New snapshots or complete legacy transcripts; never policy.model_usage."""
-    rows = []
-    for state in states:
-        value = state.get(role + '_session_usage')
-        if value is None:
-            value = summarize(state, 'complete_session', state.get('run_id'))
-        if value.get('scope') != 'complete_session':
-            raise ValueError('Report requires complete session usage')
-        rows.append(value)
-    keys = ('logical_requests', 'provider_attempts', 'input_tokens', 'output_tokens',
-            'estimated_cost_usd', 'unknown_cost_outputs', 'failed_attempts')
-    result = {key: sum(row[key] for row in rows) for key in keys}
-    latencies = [x for row in rows for x in row['logical_request_latencies_seconds']]
-    result['latency_seconds'] = {
-        'n': len(latencies), 'sum': sum(latencies),
-        'mean': statistics.mean(latencies) if latencies else None,
-        'median': statistics.median(latencies) if latencies else None,
-        'max': max(latencies) if latencies else None,
-    }
-    result.update(accounting_protocol=PROTOCOL, scope='complete_session')
-    return result

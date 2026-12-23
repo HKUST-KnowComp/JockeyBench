@@ -24,6 +24,7 @@ def provider_settings(raw):
     allowed = {
         'research_profile',
         'model',
+        'response_model',
         'base_url',
         'api_key_env',
         'timeout_seconds',
@@ -47,6 +48,8 @@ def provider_settings(raw):
     for key in ('model', 'api_key_env'):
         if not isinstance(settings.get(key), str) or not settings[key].strip():
             raise Rejected(f'Research provider requires {key}')
+    if 'response_model' in settings and (not isinstance(settings['response_model'], str) or not settings['response_model'].strip()):
+        raise Rejected('response_model must be the model name the endpoint reports')
     if not isinstance(settings.get('base_url'), str):
         raise Rejected('Research provider requires a base_url string')
     url = urlsplit(settings['base_url'])

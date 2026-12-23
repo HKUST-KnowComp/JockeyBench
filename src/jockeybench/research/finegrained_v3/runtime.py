@@ -1,4 +1,4 @@
-"""Isolated adapters around unchanged acquisition, predictor and graceful code."""
+"""Runs one race: collect evidence, make one forecast call, repair once if needed."""
 import copy
 import json
 from types import FunctionType

@@ -1,0 +1,291 @@
+model,round,arm,run_id,model_id,log_gain,top1_hits,top3_hits,net_per_race,fee_per_race,valid_predictor_races,predictors_used,model_calls,flat_win_profit_jpy,kelly_profit_jpy
+GPT-6-Astra,1,Reflect,codex-gpt6astra-high-324-v060,gpt-6-astra,0.530012,99,475,62.7115,13.3903,324,1,31,-2110,-3120
+GPT-6-Astra,1,Frozen,codex-gpt6astra-high-324-S-v060,gpt-6-astra,0.530012,99,475,62.7111,13.3907,324,1,13,,
+GPT-6-Astra,2,Reflect,codex-gpt6astra-high-324-rep2-v060,gpt-6-astra,0.512229,98,474,60.638,13.3769,324,1,22,-580,15360
+GPT-6-Astra,2,Frozen,codex-gpt6astra-high-324-rep2-S-v060,gpt-6-astra,0.512229,98,474,60.6376,13.3773,324,1,12,,
+GPT-6-Astra,3,Reflect,codex-gpt6astra-high-324-rep3-v060,gpt-6-astra,0.517495,96,455,59.8928,14.0314,324,1,25,-2150,4360
+GPT-6-Astra,3,Frozen,codex-gpt6astra-high-324-rep3-S-v060,gpt-6-astra,0.517495,96,455,59.8929,14.0313,324,1,15,,
+GPT-6-Astra,4,Reflect,codex-gpt6astra-high-324-rep4-v060,gpt-6-astra,0.529054,98,471,61.6247,14.0727,324,1,30,-2240,-4560
+GPT-6-Astra,4,Frozen,codex-gpt6astra-high-324-rep4-S-v060,gpt-6-astra,0.529054,98,471,61.6246,14.0728,324,1,20,,
+GPT-6-Astra,5,Reflect,codex-gpt6astra-high-324-rep5-v060,gpt-6-astra,0.526859,95,459,61.3854,13.1667,324,1,21,-5520,-28260
+GPT-6-Astra,5,Frozen,codex-gpt6astra-high-324-rep5-S-v060,gpt-6-astra,0.526859,95,459,61.3851,13.1669,324,1,11,,
+GPT-6.1-Sol,1,Reflect,codex-gpt61sol-high-324-v060,gpt-6.1-sol,0.526518,96,468,60.39,14.4365,324,1,41,-1080,-7870
+GPT-6.1-Sol,1,Frozen,codex-gpt61sol-high-324-S-v060,gpt-6.1-sol,0.526518,96,468,60.3898,14.4367,324,1,19,,
+GPT-6.1-Sol,2,Reflect,codex-gpt61sol-high-324-rep2-v060,gpt-6.1-sol,0.521864,91,464,58.8068,14.0112,324,1,37,-5230,-14340
+GPT-6.1-Sol,2,Frozen,codex-gpt61sol-high-324-rep2-S-v060,gpt-6.1-sol,0.521864,91,464,58.806,14.012,324,1,16,,
+GPT-6.1-Sol,3,Reflect,codex-gpt61sol-high-324-rep3-v060,gpt-6.1-sol,0.522367,89,464,58.7005,13.5505,324,1,44,-5120,-19440
+GPT-6.1-Sol,3,Frozen,codex-gpt61sol-high-324-rep3-S-v060,gpt-6.1-sol,0.522367,89,464,58.7008,13.5502,324,1,23,,
+GPT-6.1-Sol,4,Reflect,codex-gpt61sol-high-324-rep4-v060,gpt-6.1-sol,0.5269,92,475,60.0064,13.6238,324,1,38,-4150,-19640
+GPT-6.1-Sol,4,Frozen,codex-gpt61sol-high-324-rep4-S-v060,gpt-6.1-sol,0.5269,92,475,60.0065,13.6237,324,1,17,,
+GPT-6.1-Sol,5,Reflect,codex-gpt61sol-high-324-rep5-v060,gpt-6.1-sol,0.526319,94,475,59.4899,14.6995,324,1,30,-2140,-530
+GPT-6.1-Sol,5,Frozen,codex-gpt61sol-high-324-rep5-S-v060,gpt-6.1-sol,0.526319,94,475,59.49,14.6994,324,1,19,,
+Gemini 4 Argon,1,Reflect,gcp-gemini4-argon-high-r1-v060,gemini-4-argon,0.474773,88,448,49.1707,18.0122,324,2,46,-3880,-40
+Gemini 4 Argon,1,Frozen,gcp-gemini4-argon-high-r1-S-v060,gemini-4-argon,0.479315,88,445,52.0569,15.5803,324,1,20,,
+Gemini 4 Argon,2,Reflect,gcp-gemini4-argon-high-r2-v060,gemini-4-argon,0.470333,87,461,55.1718,11.2585,324,1,32,-5210,-25770
+Gemini 4 Argon,2,Frozen,gcp-gemini4-argon-high-r2-S-v060,gemini-4-argon,0.470333,87,461,55.1719,11.2584,324,1,17,,
+Gemini 4 Argon,3,Reflect,gcp-gemini4-argon-high-r3-fresh-v060,gemini-4-argon,0.477942,92,440,57.3656,11.3688,324,2,56,-4750,-23100
+Gemini 4 Argon,3,Frozen,gcp-gemini4-argon-high-r3-fresh-S-v060,gemini-4-argon,0.470542,88,437,56.7223,10.0374,324,1,16,,
+Gemini 4 Argon,4,Reflect,gcp-gemini4-argon-high-r4-fresh-v060,gemini-4-argon,0.442314,81,436,50.5058,11.2707,324,3,53,-9230,-44310
+Gemini 4 Argon,4,Frozen,gcp-gemini4-argon-high-r4-fresh-S-v060,gemini-4-argon,0.441126,85,438,52.8966,9.9956,324,1,24,,
+Gemini 4 Argon,5,Reflect,gcp-gemini4-argon-high-r5-fresh-v060,gemini-4-argon,0.489332,96,448,58.8107,12.2973,324,1,23,-4270,-20580
+Gemini 4 Argon,5,Frozen,gcp-gemini4-argon-high-r5-fresh-S-v060,gemini-4-argon,0.489332,96,448,58.8106,12.2973,324,1,13,,
+Claude Opus 5.5,1,Reflect,claude-opus55-v3-high-324-v060,claude-opus-5-5,0.451232,98,445,55.7757,12.1395,324,1,33,-1250,-3820
+Claude Opus 5.5,1,Frozen,claude-opus55-v3-high-324-S-v060,claude-opus-5-5,0.451232,98,445,55.7758,12.1394,324,1,15,,
+Claude Opus 5.5,2,Reflect,claude-opus55-v3-high-324-rep2-v060,claude-opus-5-5,0.479938,95,455,54.6564,15.2035,324,1,26,90,-8990
+Claude Opus 5.5,2,Frozen,claude-opus55-v3-high-324-rep2-S-v060,claude-opus-5-5,0.479938,95,455,54.6564,15.2036,324,1,14,,
+Claude Opus 5.5,3,Reflect,claude-opus55-v3-high-324-rep3-v060,claude-opus-5-5,0.469769,81,460,50.9409,13.5811,324,1,32,-9080,-42860
+Claude Opus 5.5,3,Frozen,claude-opus55-v3-high-324-rep3-S-v060,claude-opus-5-5,0.469769,81,460,50.9409,13.5812,324,1,13,,
+Claude Opus 5.5,4,Reflect,claude-opus55-v3-high-324-rep4-v060,claude-opus-5-5,0.460459,82,454,52.1394,11.7603,324,1,27,-8120,-25050
+Claude Opus 5.5,4,Frozen,claude-opus55-v3-high-324-rep4-S-v060,claude-opus-5-5,0.460459,82,454,52.1397,11.76,324,1,17,,
+Claude Opus 5.5,5,Reflect,claude-opus55-v3-high-324-rep5-v060,claude-opus-5-5,0.402196,89,422,52.0179,8.2159,324,2,34,-2860,-25480
+Claude Opus 5.5,5,Frozen,claude-opus55-v3-high-324-rep5-S-v060,claude-opus-5-5,0.407047,91,427,53.3573,7.9789,324,1,12,,
+GPT-6.1-Terra,1,Reflect,codex-gpt61terra-high-324-v060,gpt-6.1-terra,0.43282,82,454,50.7548,10.381,324,4,34,-8280,-36190
+GPT-6.1-Terra,1,Frozen,codex-gpt61terra-high-324-S-v060,gpt-6.1-terra,0.412883,82,454,49.3647,9.7774,324,1,8,,
+GPT-6.1-Terra,2,Reflect,codex-gpt61terra-high-324-rep2-v060,gpt-6.1-terra,0.430458,86,448,48.5617,13.5724,324,1,24,-5220,-21700
+GPT-6.1-Terra,2,Frozen,codex-gpt61terra-high-324-rep2-S-v060,gpt-6.1-terra,0.430458,86,448,48.5769,13.5572,324,1,13,,
+GPT-6.1-Terra,3,Reflect,codex-gpt61terra-high-324-rep3-v060,gpt-6.1-terra,0.482917,94,452,57.8758,11.9733,324,1,24,-1600,-440
+GPT-6.1-Terra,3,Frozen,codex-gpt61terra-high-324-rep3-S-v060,gpt-6.1-terra,0.482917,94,452,57.8758,11.9734,324,1,12,,
+GPT-6.1-Terra,4,Reflect,codex-gpt61terra-high-324-rep4-v060,gpt-6.1-terra,0.461621,85,442,51.0577,13.8842,324,3,37,-7270,-45620
+GPT-6.1-Terra,4,Frozen,codex-gpt61terra-high-324-rep4-S-v060,gpt-6.1-terra,0.449542,85,442,49.9018,13.8321,324,1,10,,
+GPT-6.1-Terra,5,Reflect,codex-gpt61terra-high-324-rep5-v060,gpt-6.1-terra,0.492639,88,454,54.892,14.0775,324,1,22,-4350,-9140
+GPT-6.1-Terra,5,Frozen,codex-gpt61terra-high-324-rep5-S-v060,gpt-6.1-terra,0.492639,88,454,54.892,14.0775,324,1,11,,
+Claude Opus 5,1,Reflect,claude-opus5-high-324-v060,claude-opus-5,0.484,94,449,55.3741,14.5834,324,3,47,-2320,3810
+Claude Opus 5,1,Frozen,claude-opus5-high-324-S-v060,claude-opus-5,0.480956,94,449,55.7301,13.9229,324,1,13,,
+Claude Opus 5,2,Reflect,claude-opus5-high-324-rep2-v060,claude-opus-5,0.457964,89,436,49.9321,15.8785,324,1,43,-4630,-5180
+Claude Opus 5,2,Frozen,claude-opus5-high-324-rep2-S-v060,claude-opus-5,0.457964,89,436,50.1983,15.6124,324,1,23,,
+Claude Opus 5,3,Reflect,claude-opus5-high-324-rep3-v060,claude-opus-5,0.478859,89,458,53.7873,14.1129,324,6,53,-2810,-14950
+Claude Opus 5,3,Frozen,claude-opus5-high-324-rep3-S-v060,claude-opus-5,0.484035,89,458,55.7842,12.6335,324,1,12,,
+Claude Opus 5,4,Reflect,claude-opus5-high-324-rep4-v060,claude-opus-5,0.514787,94,459,58.1202,14.916,324,6,57,-3620,-19000
+Claude Opus 5,4,Frozen,claude-opus5-high-324-rep4-S-v060,claude-opus-5,0.516671,94,459,58.5434,14.6811,324,2,17,,
+Claude Opus 5,5,Reflect,claude-opus5-high-324-rep5-v060,claude-opus-5,0.409742,79,419,40.0086,17.8934,324,1,44,-7420,-39270
+Claude Opus 5,5,Frozen,claude-opus5-high-324-rep5-S-v060,claude-opus-5,0.409742,79,419,41.4008,16.5012,324,1,21,,
+Claude Fable 5.1,1,Reflect,claude-fable51-v3-high-324-v060,claude-fable-5-1,0.506703,95,451,58.2511,14.2852,324,5,44,-2390,-4650
+Claude Fable 5.1,1,Frozen,claude-fable51-v3-high-324-S-v060,claude-fable-5-1,0.50937,95,451,58.575,14.2281,324,1,10,,
+Claude Fable 5.1,2,Reflect,claude-fable51-v3-high-324-rep2-v060,claude-fable-5-1,0.475353,85,451,50.0074,16.3076,324,2,42,-7370,-35300
+Claude Fable 5.1,2,Frozen,claude-fable51-v3-high-324-rep2-S-v060,claude-fable-5-1,0.472806,85,451,51.4463,14.614,324,1,14,,
+Claude Fable 5.1,3,Reflect,claude-fable51-v3-high-324-rep3-v060,claude-fable-5-1,0.486434,98,461,59.4221,12.0133,324,9,70,-2560,-13770
+Claude Fable 5.1,3,Frozen,claude-fable51-v3-high-324-rep3-S-v060,claude-fable-5-1,0.470875,90,454,55.9443,11.4661,324,1,14,,
+Claude Fable 5.1,4,Reflect,claude-fable51-v3-high-324-rep4-v060,claude-fable-5-1,0.402055,81,420,43.0016,14.7491,324,3,36,-4240,-28690
+Claude Fable 5.1,4,Frozen,claude-fable51-v3-high-324-rep4-S-v060,claude-fable-5-1,0.428355,85,431,48.6036,13.0116,324,1,12,,
+Claude Fable 5.1,5,Reflect,claude-fable51-v3-high-324-rep5-v060,claude-fable-5-1,0.408538,74,435,42.9637,13.2748,324,6,66,-9880,-48560
+Claude Fable 5.1,5,Frozen,claude-fable51-v3-high-324-rep5-S-v060,claude-fable-5-1,0.363476,74,425,39.808,11.9242,324,1,24,,
+GPT-5.6-Sol,1,Reflect,codex-gpt56sol-high-324-v060,gpt-5.6-sol,0.479519,94,451,51.3723,18.137,324,4,86,-1290,11640
+GPT-5.6-Sol,1,Frozen,codex-gpt56sol-high-324-S-v060,gpt-5.6-sol,0.472673,94,451,53.7925,15.0323,324,1,13,,
+GPT-5.6-Sol,2,Reflect,codex-gpt56sol-high-324-rep2-v060,gpt-5.6-sol,0.505331,87,445,51.9063,18.0238,324,8,98,-4650,-29170
+GPT-5.6-Sol,2,Frozen,codex-gpt56sol-high-324-rep2-S-v060,gpt-5.6-sol,0.485058,88,445,53.9237,14.2877,324,1,10,,
+GPT-5.6-Sol,3,Reflect,codex-gpt56sol-high-324-rep3-v060,gpt-5.6-sol,0.476066,86,459,50.9351,15.7599,324,1,38,-1460,-340
+GPT-5.6-Sol,3,Frozen,codex-gpt56sol-high-324-rep3-S-v060,gpt-5.6-sol,0.476066,86,459,50.9353,15.7597,324,1,13,,
+GPT-5.6-Sol,4,Reflect,codex-gpt56sol-high-324-rep4-v060,gpt-5.6-sol,0.45841,94,454,48.0038,19.3947,324,7,94,-3520,-21140
+GPT-5.6-Sol,4,Frozen,codex-gpt56sol-high-324-rep4-S-v060,gpt-5.6-sol,0.463211,94,454,52.5374,15.3412,324,1,16,,
+GPT-5.6-Sol,5,Reflect,codex-gpt56sol-high-324-rep5-v060,gpt-5.6-sol,0.443645,89,424,50.7065,13.6722,324,1,77,-5020,-19430
+GPT-5.6-Sol,5,Frozen,codex-gpt56sol-high-324-rep5-S-v060,gpt-5.6-sol,0.443645,89,424,51.5379,12.8409,324,1,17,,
+GPT-6-Sol,1,Reflect,codex-gpt6sol-high-324-v060,gpt-6-sol,0.465707,87,445,50.0053,15.9624,324,7,98,-4740,-26680
+GPT-6-Sol,1,Frozen,codex-gpt6sol-high-324-S-v060,gpt-6-sol,0.449551,87,445,49.4187,14.9334,324,1,23,,
+GPT-6-Sol,2,Reflect,codex-gpt6sol-high-324-rep2-v060,gpt-6-sol,0.475948,93,431,52.205,16.6387,324,3,62,-1880,1820
+GPT-6-Sol,2,Frozen,codex-gpt6sol-high-324-rep2-S-v060,gpt-6-sol,0.48005,93,431,53.4352,15.8186,324,1,16,,
+GPT-6-Sol,3,Reflect,codex-gpt6sol-high-324-rep3-v060,gpt-6-sol,0.47993,94,456,51.617,17.9334,324,5,100,-1270,990
+GPT-6-Sol,3,Frozen,codex-gpt6sol-high-324-rep3-S-v060,gpt-6-sol,0.43692,94,456,49.3539,15.8956,324,1,18,,
+GPT-6-Sol,4,Reflect,codex-gpt6sol-high-324-rep4-v060,gpt-6-sol,0.490768,92,437,52.1846,17.8324,324,1,109,-2890,-8190
+GPT-6-Sol,4,Frozen,codex-gpt6sol-high-324-rep4-S-v060,gpt-6-sol,0.490768,92,437,54.1706,15.8463,324,1,37,,
+GPT-6-Sol,5,Reflect,codex-gpt6sol-high-324-rep5-v060,gpt-6-sol,0.440615,77,439,45.0849,15.2872,324,5,109,-6640,-34950
+GPT-6-Sol,5,Frozen,codex-gpt6sol-high-324-rep5-S-v060,gpt-6-sol,0.452152,77,439,47.2012,14.3245,324,1,18,,
+GLM-5.3,1,Reflect,deepinfra-glm53-high-324-v060,zai-org/GLM-5.3,0.351678,85,414,36.298,17.6495,324,5,50,-3700,-33750
+GLM-5.3,1,Frozen,deepinfra-glm53-high-324-S-v060,zai-org/GLM-5.3,0.369667,85,414,40.5263,15.22,324,1,10,,
+GLM-5.3,2,Reflect,deepinfra-glm53-high-324-rep2-v060,zai-org/GLM-5.3,0.47821,80,438,49.3219,15.7356,324,1,42,-6310,-26160
+GLM-5.3,2,Frozen,deepinfra-glm53-high-324-rep2-S-v060,zai-org/GLM-5.3,0.47821,80,438,49.3218,15.7358,324,1,15,,
+GLM-5.3,3,Reflect,deepinfra-glm53-high-324-rep3-v060,zai-org/GLM-5.3,0.436721,86,432,40.2933,22.4671,324,7,62,-6520,-30040
+GLM-5.3,3,Frozen,deepinfra-glm53-high-324-rep3-S-v060,zai-org/GLM-5.3,0.298923,71,387,29.6004,14.7506,324,1,16,,
+GLM-5.3,4,Reflect,deepinfra-glm53-high-324-rep4-v060,zai-org/GLM-5.3,0.357633,72,408,33.3656,17.1651,324,7,79,-6810,-34330
+GLM-5.3,4,Frozen,deepinfra-glm53-high-324-rep4-S-v060,zai-org/GLM-5.3,0.361712,70,398,37.3707,12.9506,324,1,20,,
+GLM-5.3,5,Reflect,deepinfra-glm53-high-324-rep5-v060,zai-org/GLM-5.3,0.383074,76,422,33.8807,20.4285,324,9,70,-2840,8970
+GLM-5.3,5,Frozen,deepinfra-glm53-high-324-rep5-S-v060,zai-org/GLM-5.3,0.416231,76,422,42.6578,14.9671,324,1,15,,
+Qwen3.8-2.4T-A95B,1,Reflect,deepinfra-qwen38-2p4t-high-324-v060,Qwen/Qwen3.8-2.4T-A95B,0.402092,77,414,40.2374,16.2824,324,1,59,-6920,-28670
+Qwen3.8-2.4T-A95B,1,Frozen,deepinfra-qwen38-2p4t-high-324-S-v060,Qwen/Qwen3.8-2.4T-A95B,0.402092,77,414,43.6972,12.8226,324,1,14,,
+Qwen3.8-2.4T-A95B,2,Reflect,deepinfra-qwen38-2p4t-high-324-rep2-v060,Qwen/Qwen3.8-2.4T-A95B,0.336419,88,438,38.3887,14.9588,324,7,73,-2670,-28230
+Qwen3.8-2.4T-A95B,2,Frozen,deepinfra-qwen38-2p4t-high-324-rep2-S-v060,Qwen/Qwen3.8-2.4T-A95B,0.101712,86,442,20.1587,9.1009,324,1,9,,
+Qwen3.8-2.4T-A95B,3,Reflect,deepinfra-qwen38-2p4t-high-324-rep3-v060,Qwen/Qwen3.8-2.4T-A95B,0.368729,72,404,32.3707,19.2695,324,6,61,-7580,-39710
+Qwen3.8-2.4T-A95B,3,Frozen,deepinfra-qwen38-2p4t-high-324-rep3-S-v060,Qwen/Qwen3.8-2.4T-A95B,0.441625,81,433,47.5206,14.187,324,1,15,,
+Qwen3.8-2.4T-A95B,4,Reflect,deepinfra-qwen38-2p4t-high-324-rep4-v060,Qwen/Qwen3.8-2.4T-A95B,0.306451,69,401,29.6773,14.8093,324,2,45,-4180,-4150
+Qwen3.8-2.4T-A95B,4,Frozen,deepinfra-qwen38-2p4t-high-324-rep4-S-v060,Qwen/Qwen3.8-2.4T-A95B,0.308041,69,401,31.3747,13.2708,324,1,11,,
+Qwen3.8-2.4T-A95B,5,Reflect,deepinfra-qwen38-2p4t-high-324-rep5-v060,Qwen/Qwen3.8-2.4T-A95B,0.423682,92,437,48.0279,15.2805,324,5,87,-260,16080
+Qwen3.8-2.4T-A95B,5,Frozen,deepinfra-qwen38-2p4t-high-324-rep5-S-v060,Qwen/Qwen3.8-2.4T-A95B,0.431505,92,437,49.6122,14.4785,324,1,16,,
+MiMo-V2.6-Pro,1,Reflect,deepinfra-mimo-v26pro-high-324-v060,XiaomiMiMo/MiMo-V2.6-Pro,0.426731,85,435,45.9208,15.532,324,2,48,-2880,-11780
+MiMo-V2.6-Pro,1,Frozen,deepinfra-mimo-v26pro-high-324-S-v060,XiaomiMiMo/MiMo-V2.6-Pro,0.42821,85,435,46.0828,15.5179,324,1,15,,
+MiMo-V2.6-Pro,2,Reflect,deepinfra-mimo-v26pro-high-324-rep2-v060,XiaomiMiMo/MiMo-V2.6-Pro,0.386514,89,439,42.6184,16.0472,324,1,48,-3250,3540
+MiMo-V2.6-Pro,2,Frozen,deepinfra-mimo-v26pro-high-324-rep2-S-v060,XiaomiMiMo/MiMo-V2.6-Pro,0.386514,89,439,42.6208,16.0449,324,1,13,,
+MiMo-V2.6-Pro,3,Reflect,deepinfra-mimo-v26pro-high-324-rep3-v060,XiaomiMiMo/MiMo-V2.6-Pro,0.500808,88,457,52.9798,16.8066,324,8,45,12260,73080
+MiMo-V2.6-Pro,3,Frozen,deepinfra-mimo-v26pro-high-324-rep3-S-v060,XiaomiMiMo/MiMo-V2.6-Pro,0.493149,88,457,53.0014,16.0192,324,1,10,,
+MiMo-V2.6-Pro,4,Reflect,deepinfra-mimo-v26pro-high-324-rep4-v060,XiaomiMiMo/MiMo-V2.6-Pro,0.375752,87,427,40.6438,16.3284,324,7,81,-4930,-30130
+MiMo-V2.6-Pro,4,Frozen,deepinfra-mimo-v26pro-high-324-rep4-S-v060,XiaomiMiMo/MiMo-V2.6-Pro,0.330126,87,434,34.6775,17.732,324,1,15,,
+MiMo-V2.6-Pro,5,Reflect,deepinfra-mimo-v26pro-high-324-rep5-v060,XiaomiMiMo/MiMo-V2.6-Pro,0.001307,49,328,-4.8555,12.6548,324,6,68,-12450,-70500
+MiMo-V2.6-Pro,5,Frozen,deepinfra-mimo-v26pro-high-324-rep5-S-v060,XiaomiMiMo/MiMo-V2.6-Pro,-0.962795,39,274,-104.3558,12.6585,324,1,24,,
+Kimi-K3,1,Reflect,deepinfra-kimi-k3-high-324-v060,moonshotai/Kimi-K3,0.443764,85,432,43.501,19.6551,324,1,59,-5710,-18240
+Kimi-K3,1,Frozen,deepinfra-kimi-k3-high-324-S-v060,moonshotai/Kimi-K3,0.443764,85,432,47.2463,15.9098,324,1,17,,
+Kimi-K3,2,Reflect,deepinfra-kimi-k3-rerun-high-324-rep2-v060,moonshotai/Kimi-K3,0.245022,69,372,20.6417,17.7019,324,4,53,-10780,-45670
+Kimi-K3,2,Frozen,deepinfra-kimi-k3-rerun-high-324-rep2-S-v060,moonshotai/Kimi-K3,0.30963,70,388,30.0945,15.0186,324,1,10,,
+Kimi-K3,3,Reflect,deepinfra-kimi-k3-rerun-high-324-rep3-v060,moonshotai/Kimi-K3,0.213372,76,400,13.7104,23.6287,324,9,67,-9040,-47510
+Kimi-K3,3,Frozen,deepinfra-kimi-k3-rerun-high-324-rep3-S-v060,moonshotai/Kimi-K3,-0.862407,85,427,-82.1561,14.6951,324,1,11,,
+Kimi-K3,4,Reflect,deepinfra-kimi-k3-rerun-high-324-rep4-v060,moonshotai/Kimi-K3,0.45467,90,423,43.9267,21.8632,324,6,46,12770,96870
+Kimi-K3,4,Frozen,deepinfra-kimi-k3-rerun-high-324-rep4-S-v060,moonshotai/Kimi-K3,-0.01483,27,213,-14.5512,13.9467,324,1,7,,
+Kimi-K3,5,Reflect,deepinfra-kimi-k3-rerun-high-324-rep5-v060,moonshotai/Kimi-K3,0.382762,82,449,39.3877,16.7422,324,7,58,-6310,-45370
+Kimi-K3,5,Frozen,deepinfra-kimi-k3-rerun-high-324-rep5-S-v060,moonshotai/Kimi-K3,0.092791,82,449,12.7206,14.4122,324,1,6,,
+Hunyuan-4-Preview,1,Reflect,deepinfra-hy4-preview-default-324-v060,tencent/Hy4-preview,-0.001297,32,242,-12.2971,11.0956,108,8,126,-3760,-52430
+Hunyuan-4-Preview,1,Frozen,deepinfra-hy4-preview-default-324-S-v060,tencent/Hy4-preview,0.0,27,229,-6.2684,6.2684,0,1,32,,
+Hunyuan-4-Preview,2,Reflect,deepinfra-hy4-preview-default-324-rep2-v060,tencent/Hy4-preview,0.486213,91,446,50.7546,18.4983,324,5,92,-4270,-18450
+Hunyuan-4-Preview,2,Frozen,deepinfra-hy4-preview-default-324-rep2-S-v060,tencent/Hy4-preview,0.507576,94,442,53.1156,19.1995,324,1,15,,
+Hunyuan-4-Preview,3,Reflect,deepinfra-hy4-preview-default-324-rep3-v060,tencent/Hy4-preview,0.385253,79,433,27.0219,28.4313,324,9,146,-10210,-55610
+Hunyuan-4-Preview,3,Frozen,deepinfra-hy4-preview-default-324-rep3-S-v060,tencent/Hy4-preview,0.326148,79,410,31.7641,17.7786,324,1,25,,
+Hunyuan-4-Preview,4,Reflect,deepinfra-hy4-preview-default-324-rep4-v060,tencent/Hy4-preview,0.443345,92,433,38.4408,26.8338,324,9,126,-3040,-12440
+Hunyuan-4-Preview,4,Frozen,deepinfra-hy4-preview-default-324-rep4-S-v060,tencent/Hy4-preview,0.383046,85,425,41.079,16.0053,324,1,22,,
+Hunyuan-4-Preview,5,Reflect,deepinfra-hy4-preview-default-324-rep5-v060,tencent/Hy4-preview,0.457476,82,422,48.5949,15.0065,324,8,107,-6560,-24160
+Hunyuan-4-Preview,5,Frozen,deepinfra-hy4-preview-default-324-rep5-S-v060,tencent/Hy4-preview,0.464325,82,422,50.144,14.1423,324,1,30,,
+DeepSeek-V4.1-Flash,1,Reflect,deepinfra-deepseek-v41flash-high-324-v060,deepseek-ai/DeepSeek-V4.1-Flash,0.181399,58,353,12.6079,15.9784,324,7,127,-9760,-59510
+DeepSeek-V4.1-Flash,1,Frozen,deepinfra-deepseek-v41flash-high-324-S-v060,deepseek-ai/DeepSeek-V4.1-Flash,0.3716,75,406,34.0945,18.7588,324,1,29,,
+DeepSeek-V4.1-Flash,2,Reflect,deepinfra-deepseek-v41flash-high-324-rep2-v060,deepseek-ai/DeepSeek-V4.1-Flash,0.285998,83,367,24.9625,21.7997,324,8,87,-1800,-23540
+DeepSeek-V4.1-Flash,2,Frozen,deepinfra-deepseek-v41flash-high-324-rep2-S-v060,deepseek-ai/DeepSeek-V4.1-Flash,0.34897,87,394,38.0355,16.2584,324,1,21,,
+DeepSeek-V4.1-Flash,3,Reflect,deepinfra-deepseek-v41flash-high-324-rep3-v060,deepseek-ai/DeepSeek-V4.1-Flash,0.230272,64,386,15.8776,19.4478,324,8,121,-9300,-44990
+DeepSeek-V4.1-Flash,3,Frozen,deepinfra-deepseek-v41flash-high-324-rep3-S-v060,deepseek-ai/DeepSeek-V4.1-Flash,0.287936,73,412,29.3329,14.5367,324,1,21,,
+DeepSeek-V4.1-Flash,4,Reflect,deepinfra-deepseek-v41flash-high-324-rep4-v060,deepseek-ai/DeepSeek-V4.1-Flash,0.476953,93,460,52.4467,16.4974,324,1,136,-3130,-7300
+DeepSeek-V4.1-Flash,4,Frozen,deepinfra-deepseek-v41flash-high-324-rep4-S-v060,deepseek-ai/DeepSeek-V4.1-Flash,0.476953,93,460,52.8658,16.0783,324,1,17,,
+DeepSeek-V4.1-Flash,5,Reflect,deepinfra-deepseek-v41flash-high-324-rep5-v060,deepseek-ai/DeepSeek-V4.1-Flash,0.44163,87,439,44.1643,19.3957,324,5,105,-6220,-28370
+DeepSeek-V4.1-Flash,5,Frozen,deepinfra-deepseek-v41flash-high-324-rep5-S-v060,deepseek-ai/DeepSeek-V4.1-Flash,0.470556,82,438,47.0433,17.866,324,1,27,,
+Kimi-K3.1-Pro,1,Reflect,deepinfra-kimi-k31pro-high-324-v060,moonshotai/Kimi-K3.1-Pro,-0.021457,87,435,-0.4667,17.7181,324,10,84,-1820,-22110
+Kimi-K3.1-Pro,1,Frozen,deepinfra-kimi-k31pro-high-324-S-v060,moonshotai/Kimi-K3.1-Pro,-0.021457,87,435,5.489,11.7623,324,1,15,,
+Kimi-K3.1-Pro,2,Reflect,deepinfra-kimi-k31pro-high-324-rep2-v060,moonshotai/Kimi-K3.1-Pro,0.467873,90,458,44.2992,22.811,324,6,85,-5100,-9740
+Kimi-K3.1-Pro,2,Frozen,deepinfra-kimi-k31pro-high-324-rep2-S-v060,moonshotai/Kimi-K3.1-Pro,0.463532,90,458,49.7115,16.9646,324,1,20,,
+Kimi-K3.1-Pro,3,Reflect,deepinfra-kimi-k31pro-high-324-rep3-v060,moonshotai/Kimi-K3.1-Pro,0.314708,85,406,37.4442,12.8063,324,6,85,-4110,-38230
+Kimi-K3.1-Pro,3,Frozen,deepinfra-kimi-k31pro-high-324-rep3-S-v060,moonshotai/Kimi-K3.1-Pro,0.399008,91,426,44.6186,15.9137,324,1,12,,
+Kimi-K3.1-Pro,4,Reflect,deepinfra-kimi-k31pro-high-324-rep4-v060,moonshotai/Kimi-K3.1-Pro,0.251638,57,373,15.7562,19.5453,324,6,82,-9200,-41580
+Kimi-K3.1-Pro,4,Frozen,deepinfra-kimi-k31pro-high-324-rep4-S-v060,moonshotai/Kimi-K3.1-Pro,0.433668,93,443,45.8197,18.7959,324,1,6,,
+Kimi-K3.1-Pro,5,Reflect,deepinfra-kimi-k31pro-high-324-rep5-v060,moonshotai/Kimi-K3.1-Pro,0.468056,84,436,40.678,24.5986,324,6,82,-6520,-30430
+Kimi-K3.1-Pro,5,Frozen,deepinfra-kimi-k31pro-high-324-rep5-S-v060,moonshotai/Kimi-K3.1-Pro,0.487152,91,438,54.7093,14.6375,324,1,15,,
+DeepSeek-V4-Flash,1,Reflect,deepinfra-deepseek-flash-high-324-v060,deepseek-ai/DeepSeek-V4-Flash-0731,0.433144,80,418,45.1441,15.4069,324,1,43,-7820,-33860
+DeepSeek-V4-Flash,1,Frozen,deepinfra-deepseek-flash-high-324-S-v060,deepseek-ai/DeepSeek-V4-Flash-0731,0.433144,80,418,45.1837,15.3672,324,1,13,,
+DeepSeek-V4-Flash,2,Reflect,deepinfra-deepseek-flash-high-324-rep2-v060,deepseek-ai/DeepSeek-V4-Flash-0731,0.29683,77,425,31.0676,14.926,324,4,68,-5380,-18410
+DeepSeek-V4-Flash,2,Frozen,deepinfra-deepseek-flash-high-324-rep2-S-v060,deepseek-ai/DeepSeek-V4-Flash-0731,0.348425,73,409,40.1085,9.81,324,1,6,,
+DeepSeek-V4-Flash,3,Reflect,deepinfra-deepseek-flash-high-324-rep3-v060,deepseek-ai/DeepSeek-V4-Flash-0731,0.075705,66,370,8.2582,12.2278,324,7,56,-4210,-15900
+DeepSeek-V4-Flash,3,Frozen,deepinfra-deepseek-flash-high-324-rep3-S-v060,deepseek-ai/DeepSeek-V4-Flash-0731,-0.013764,66,370,0.6194,10.9197,324,1,11,,
+DeepSeek-V4-Flash,4,Reflect,deepinfra-deepseek-flash-high-324-rep4-v060,deepseek-ai/DeepSeek-V4-Flash-0731,0.269191,66,381,25.9221,13.9126,324,5,74,-9370,-49340
+DeepSeek-V4-Flash,4,Frozen,deepinfra-deepseek-flash-high-324-rep4-S-v060,deepseek-ai/DeepSeek-V4-Flash-0731,0.229075,47,348,20.0204,9.9384,324,1,16,,
+DeepSeek-V4-Flash,5,Reflect,deepinfra-deepseek-flash-high-324-rep5-v060,deepseek-ai/DeepSeek-V4-Flash-0731,0.135478,59,352,8.0369,16.2659,324,3,78,-10040,-56400
+DeepSeek-V4-Flash,5,Frozen,deepinfra-deepseek-flash-high-324-rep5-S-v060,deepseek-ai/DeepSeek-V4-Flash-0731,0.165069,69,358,15.9232,14.4251,324,1,11,,
+MiMo-V2.5-Pro,1,Reflect,deepinfra-mimo-v25pro-high-324-v060,XiaomiMiMo/MiMo-V2.5-Pro,-0.007811,83,396,6.9405,10.4408,324,6,74,-6550,-38270
+MiMo-V2.5-Pro,1,Frozen,deepinfra-mimo-v25pro-high-324-S-v060,XiaomiMiMo/MiMo-V2.5-Pro,-0.994053,84,401,-90.8339,9.8996,324,1,22,,
+MiMo-V2.5-Pro,2,Reflect,deepinfra-mimo-v25pro-high-324-rep2-v060,XiaomiMiMo/MiMo-V2.5-Pro,0.236678,81,401,29.8636,11.1046,321,8,89,-7650,-46150
+MiMo-V2.5-Pro,2,Frozen,deepinfra-mimo-v25pro-high-324-rep2-S-v060,XiaomiMiMo/MiMo-V2.5-Pro,0.103724,68,372,19.6052,4.3,324,1,26,,
+MiMo-V2.5-Pro,3,Reflect,deepinfra-mimo-v25pro-high-324-rep3-v060,XiaomiMiMo/MiMo-V2.5-Pro,0.27378,77,392,33.6931,9.9954,324,3,36,-7480,-41510
+MiMo-V2.5-Pro,3,Frozen,deepinfra-mimo-v25pro-high-324-rep3-S-v060,XiaomiMiMo/MiMo-V2.5-Pro,0.279865,80,428,35.3334,9.8897,324,1,8,,
+MiMo-V2.5-Pro,4,Reflect,deepinfra-mimo-v25pro-high-324-rep4-v060,XiaomiMiMo/MiMo-V2.5-Pro,0.368599,84,430,40.3682,14.9628,324,10,51,-7400,-40430
+MiMo-V2.5-Pro,4,Frozen,deepinfra-mimo-v25pro-high-324-rep4-S-v060,XiaomiMiMo/MiMo-V2.5-Pro,0.216085,81,390,34.9057,4.2479,324,1,9,,
+MiMo-V2.5-Pro,5,Reflect,deepinfra-mimo-v25pro-high-324-rep5-v060,XiaomiMiMo/MiMo-V2.5-Pro,0.02613,66,402,5.1783,10.3501,324,7,115,-11470,-56390
+MiMo-V2.5-Pro,5,Frozen,deepinfra-mimo-v25pro-high-324-rep5-S-v060,XiaomiMiMo/MiMo-V2.5-Pro,-0.543693,54,357,-57.049,11.8915,324,1,25,,
+GPT-6-Luna,1,Reflect,codex-gpt6luna-high-324-v060,gpt-6-luna,0.346374,77,409,39.9082,10.8713,301,2,30,-7680,-44420
+GPT-6-Luna,1,Frozen,codex-gpt6luna-high-324-S-v060,gpt-6-luna,0.345798,74,400,39.4477,10.4326,297,1,8,,
+GPT-6-Luna,2,Reflect,codex-gpt6luna-high-324-rep2-v060,gpt-6-luna,0.046627,50,355,9.1142,3.5257,324,4,29,-9520,-31220
+GPT-6-Luna,2,Frozen,codex-gpt6luna-high-324-rep2-S-v060,gpt-6-luna,0.147067,47,336,18.2463,3.5117,324,1,10,,
+GPT-6-Luna,3,Reflect,codex-gpt6luna-high-324-rep3-v060,gpt-6-luna,0.316357,73,406,37.1061,9.6361,291,2,22,-6900,-54020
+GPT-6-Luna,3,Frozen,codex-gpt6luna-high-324-rep3-S-v060,gpt-6-luna,0.320966,73,405,35.3207,11.8824,291,1,7,,
+GPT-6-Luna,4,Reflect,codex-gpt6luna-high-324-rep4-v060,gpt-6-luna,0.001992,28,228,-6.8107,8.1971,324,3,18,-16350,-78140
+GPT-6-Luna,4,Frozen,codex-gpt6luna-high-324-rep4-S-v060,gpt-6-luna,0.010936,31,232,-15.37,18.5766,324,1,6,,
+GPT-6-Luna,5,Reflect,codex-gpt6luna-high-324-rep5-v060,gpt-6-luna,0.287106,73,393,32.8999,10.799,300,4,33,-7660,-62700
+GPT-6-Luna,5,Frozen,codex-gpt6luna-high-324-rep5-S-v060,gpt-6-luna,0.0,23,227,-6.5059,6.5059,0,1,12,,
+GLM-5.3-Flash,1,Reflect,deepinfra-glm53-flash-high-324-v060,zai-org/GLM-5.3-Flash,0.415692,79,429,35.3038,23.1933,324,8,80,-5150,-8640
+GLM-5.3-Flash,1,Frozen,deepinfra-glm53-flash-high-324-S-v060,zai-org/GLM-5.3-Flash,0.425649,79,427,42.4737,17.0191,324,1,15,,
+GLM-5.3-Flash,2,Reflect,deepinfra-glm53-flash-high-324-rep2-v060,zai-org/GLM-5.3-Flash,0.420891,84,429,42.7498,17.8103,324,6,63,-5340,-29280
+GLM-5.3-Flash,2,Frozen,deepinfra-glm53-flash-high-324-rep2-S-v060,zai-org/GLM-5.3-Flash,0.264501,84,429,32.5674,12.3537,324,1,6,,
+GLM-5.3-Flash,3,Reflect,deepinfra-glm53-flash-high-324-rep3-v060,zai-org/GLM-5.3-Flash,0.393242,80,429,28.9173,27.6434,324,6,76,-7700,-41070
+GLM-5.3-Flash,3,Frozen,deepinfra-glm53-flash-high-324-rep3-S-v060,zai-org/GLM-5.3-Flash,0.267044,66,388,20.8772,18.7427,324,1,9,,
+GLM-5.3-Flash,4,Reflect,deepinfra-glm53-flash-high-324-rep4-v060,zai-org/GLM-5.3-Flash,0.306858,72,393,25.0266,20.4265,324,8,111,310,20870
+GLM-5.3-Flash,4,Frozen,deepinfra-glm53-flash-high-324-rep4-S-v060,zai-org/GLM-5.3-Flash,0.422487,89,443,49.8387,12.4243,324,1,6,,
+GLM-5.3-Flash,5,Reflect,deepinfra-glm53-flash-high-324-rep5-v060,zai-org/GLM-5.3-Flash,-0.108293,64,383,-22.1034,23.5723,324,4,97,-10880,-65110
+GLM-5.3-Flash,5,Frozen,deepinfra-glm53-flash-high-324-rep5-S-v060,zai-org/GLM-5.3-Flash,-1.435574,34,294,-157.5388,17.0204,324,1,12,,
+DeepSeek-V4-Pro,1,Reflect,deepinfra-deepseek-v4pro-high-324-v060,deepseek-ai/DeepSeek-V4-Pro-0813,0.418021,83,428,39.2128,20.7518,324,6,133,-6780,-27870
+DeepSeek-V4-Pro,1,Frozen,deepinfra-deepseek-v4pro-high-324-S-v060,deepseek-ai/DeepSeek-V4-Pro-0813,0.18592,73,391,26.1679,7.5,324,1,40,,
+DeepSeek-V4-Pro,2,Reflect,deepinfra-deepseek-v4pro-high-324-rep2-v060,deepseek-ai/DeepSeek-V4-Pro-0813,0.182926,62,348,14.0464,15.9272,324,4,88,-8090,-52780
+DeepSeek-V4-Pro,2,Frozen,deepinfra-deepseek-v4pro-high-324-rep2-S-v060,deepseek-ai/DeepSeek-V4-Pro-0813,1.9e-05,27,229,-5.6091,6.4895,324,1,30,,
+DeepSeek-V4-Pro,3,Reflect,deepinfra-deepseek-v4pro-high-324-rep3-v060,deepseek-ai/DeepSeek-V4-Pro-0813,0.06748,46,299,-1.5991,15.0897,324,6,104,-13640,-63710
+DeepSeek-V4-Pro,3,Frozen,deepinfra-deepseek-v4pro-high-324-rep3-S-v060,deepseek-ai/DeepSeek-V4-Pro-0813,-0.377007,1,66,-57.5273,12.6803,324,1,17,,
+DeepSeek-V4-Pro,4,Reflect,deepinfra-deepseek-v4pro-high-324-rep4-v060,deepseek-ai/DeepSeek-V4-Pro-0813,0.231895,66,379,17.8904,18.2548,322,5,101,11590,97370
+DeepSeek-V4-Pro,4,Frozen,deepinfra-deepseek-v4pro-high-324-rep4-S-v060,deepseek-ai/DeepSeek-V4-Pro-0813,0.272987,65,371,21.986,17.7103,319,1,17,,
+DeepSeek-V4-Pro,5,Reflect,deepinfra-deepseek-v4pro-high-324-rep5-v060,deepseek-ai/DeepSeek-V4-Pro-0813,0.450444,83,444,37.6314,25.5754,324,8,108,-7570,-35250
+DeepSeek-V4-Pro,5,Frozen,deepinfra-deepseek-v4pro-high-324-rep5-S-v060,deepseek-ai/DeepSeek-V4-Pro-0813,0.439062,86,446,45.5923,17.4023,324,1,18,,
+GPT-5.6-Luna,1,Reflect,codex-gpt56luna-high-324-v060,gpt-5.6-luna,0.336618,80,418,32.254,18.6443,324,4,53,-8470,-48260
+GPT-5.6-Luna,1,Frozen,codex-gpt56luna-high-324-S-v060,gpt-5.6-luna,0.386721,81,420,37.6608,18.5563,324,1,8,,
+GPT-5.6-Luna,2,Reflect,codex-gpt56luna-high-324-rep2-v060,gpt-5.6-luna,0.278825,82,432,35.8521,9.8841,324,2,41,-6180,-40360
+GPT-5.6-Luna,2,Frozen,codex-gpt56luna-high-324-rep2-S-v060,gpt-5.6-luna,0.286542,84,436,38.7725,8.3527,324,1,13,,
+GPT-5.6-Luna,3,Reflect,codex-gpt56luna-high-324-rep3-v060,gpt-5.6-luna,0.202106,69,384,18.323,15.729,324,4,64,-1460,-19110
+GPT-5.6-Luna,3,Frozen,codex-gpt56luna-high-324-rep3-S-v060,gpt-5.6-luna,0.261822,67,394,21.6484,17.7578,324,1,7,,
+GPT-5.6-Luna,4,Reflect,codex-gpt56luna-high-324-rep4-v060,gpt-5.6-luna,0.105047,54,347,3.0921,16.6244,324,7,56,-14360,-54780
+GPT-5.6-Luna,4,Frozen,codex-gpt56luna-high-324-rep4-S-v060,gpt-5.6-luna,0.209,81,398,20.0437,18.4015,324,1,12,,
+GPT-5.6-Luna,5,Reflect,codex-gpt56luna-high-324-rep5-v060,gpt-5.6-luna,0.149082,84,410,13.6207,19.7585,324,6,61,-2910,-30520
+GPT-5.6-Luna,5,Frozen,codex-gpt56luna-high-324-rep5-S-v060,gpt-5.6-luna,-3e-05,27,216,-5.2954,6.1708,324,1,9,,
+MiMo-V2.6-Flash,1,Reflect,deepinfra-mimo-v26flash-high-324-v060,XiaomiMiMo/MiMo-V2.6-Flash,0.213466,58,363,25.8056,5.9874,324,2,43,-6170,-40910
+MiMo-V2.6-Flash,1,Frozen,deepinfra-mimo-v26flash-high-324-S-v060,XiaomiMiMo/MiMo-V2.6-Flash,0.213466,58,363,26.5518,5.2412,324,1,8,,
+MiMo-V2.6-Flash,2,Reflect,deepinfra-mimo-v26flash-high-324-rep2-v060,XiaomiMiMo/MiMo-V2.6-Flash,0.155037,51,376,13.3022,10.3997,300,4,60,-16960,-78930
+MiMo-V2.6-Flash,2,Frozen,deepinfra-mimo-v26flash-high-324-rep2-S-v060,XiaomiMiMo/MiMo-V2.6-Flash,0.0,23,227,-0.1101,0.1101,0,0,6,,
+MiMo-V2.6-Flash,3,Reflect,deepinfra-mimo-v26flash-high-324-rep3-v060,XiaomiMiMo/MiMo-V2.6-Flash,0.001119,26,227,-1.8417,2.5234,324,4,46,-6380,-41930
+MiMo-V2.6-Flash,3,Frozen,deepinfra-mimo-v26flash-high-324-rep3-S-v060,XiaomiMiMo/MiMo-V2.6-Flash,0.001027,25,252,-9.5571,9.921,324,1,4,,
+MiMo-V2.6-Flash,4,Reflect,deepinfra-mimo-v26flash-high-324-rep4-v060,XiaomiMiMo/MiMo-V2.6-Flash,0.396394,83,444,41.6006,16.2012,324,2,52,-7060,-30990
+MiMo-V2.6-Flash,4,Frozen,deepinfra-mimo-v26flash-high-324-rep4-S-v060,XiaomiMiMo/MiMo-V2.6-Flash,0.481123,93,441,53.3247,16.0364,324,1,12,,
+MiMo-V2.6-Flash,5,Reflect,deepinfra-mimo-v26flash-high-324-rep5-v060,XiaomiMiMo/MiMo-V2.6-Flash,0.242834,63,380,23.557,12.7751,321,5,83,-10160,-48930
+MiMo-V2.6-Flash,5,Frozen,deepinfra-mimo-v26flash-high-324-rep5-S-v060,XiaomiMiMo/MiMo-V2.6-Flash,0.275192,66,390,25.3379,15.0967,324,1,24,,
+GPT-5.6-Terra,1,Reflect,codex-gpt56terra-high-324-v060,gpt-5.6-terra,0.18694,54,361,16.0716,11.8341,324,2,48,-12860,-64360
+GPT-5.6-Terra,1,Frozen,codex-gpt56terra-high-324-S-v060,gpt-5.6-terra,0.33265,65,420,30.5103,15.3615,324,1,12,,
+GPT-5.6-Terra,2,Reflect,codex-gpt56terra-high-324-rep2-v060,gpt-5.6-terra,0.001739,27,224,-6.1824,7.2348,324,5,30,-13300,-77470
+GPT-5.6-Terra,2,Frozen,codex-gpt56terra-high-324-rep2-S-v060,gpt-5.6-terra,0.091613,44,313,-0.672,15.9586,324,1,10,,
+GPT-5.6-Terra,3,Reflect,codex-gpt56terra-high-324-rep3-v060,gpt-5.6-terra,0.113926,52,329,9.8275,10.1596,324,1,50,-10470,-54630
+GPT-5.6-Terra,3,Frozen,codex-gpt56terra-high-324-rep3-S-v060,gpt-5.6-terra,0.113926,52,329,12.685,7.3021,324,1,17,,
+GPT-5.6-Terra,4,Reflect,codex-gpt56terra-high-324-rep4-v060,gpt-5.6-terra,0.23104,68,388,22.035,14.5732,294,5,73,-10230,-63320
+GPT-5.6-Terra,4,Frozen,codex-gpt56terra-high-324-rep4-S-v060,gpt-5.6-terra,0.357351,74,413,32.462,18.6578,324,1,9,,
+GPT-5.6-Terra,5,Reflect,codex-gpt56terra-high-324-rep5-v060,gpt-5.6-terra,0.314624,68,398,31.7912,13.2039,324,1,58,-8030,-30360
+GPT-5.6-Terra,5,Frozen,codex-gpt56terra-high-324-rep5-S-v060,gpt-5.6-terra,0.314624,68,398,32.699,12.2961,324,1,12,,
+Gemma-4-26B-A4B,1,Reflect,deepinfra-gemma4-26b-a4b-high-324-v060,google/gemma-4-26B-A4B-it,0.033363,77,394,6.3985,13.3039,321,7,22,-8110,-52030
+Gemma-4-26B-A4B,1,Frozen,deepinfra-gemma4-26b-a4b-high-324-S-v060,google/gemma-4-26B-A4B-it,0.291161,74,371,32.0756,12.3869,243,1,5,,
+Gemma-4-26B-A4B,2,Reflect,deepinfra-gemma4-26b-a4b-high-324-rep2-v060,google/gemma-4-26B-A4B-it,0.13939,50,336,13.0028,9.4144,270,5,20,-10000,-50600
+Gemma-4-26B-A4B,2,Frozen,deepinfra-gemma4-26b-a4b-high-324-rep2-S-v060,google/gemma-4-26B-A4B-it,0.0,50,336,-3.4789,3.4789,0,1,5,,
+Gemma-4-26B-A4B,3,Reflect,deepinfra-gemma4-26b-a4b-high-324-rep3-v060,google/gemma-4-26B-A4B-it,0.0,30,229,-5.0106,5.0106,0,2,52,-6990,-63390
+Gemma-4-26B-A4B,3,Frozen,deepinfra-gemma4-26b-a4b-high-324-rep3-S-v060,google/gemma-4-26B-A4B-it,0.0,23,227,-0.0813,0.0813,0,0,35,,
+Gemma-4-26B-A4B,4,Reflect,deepinfra-gemma4-26b-a4b-high-324-rep4-v060,google/gemma-4-26B-A4B-it,0.043884,50,336,6.8924,5.5036,291,4,19,-10000,-52710
+Gemma-4-26B-A4B,4,Frozen,deepinfra-gemma4-26b-a4b-high-324-rep4-S-v060,google/gemma-4-26B-A4B-it,0.105038,50,336,15.0261,3.4854,291,1,4,,
+Gemma-4-26B-A4B,5,Reflect,deepinfra-gemma4-26b-a4b-high-324-rep5-v060,google/gemma-4-26B-A4B-it,0.132857,68,379,17.5832,9.237,252,8,35,-8940,-43850
+Gemma-4-26B-A4B,5,Frozen,deepinfra-gemma4-26b-a4b-high-324-rep5-S-v060,google/gemma-4-26B-A4B-it,0.0,27,229,-5.6205,5.6205,0,1,9,,
+Nemotron-3.5-Lightning,1,Reflect,deepinfra-nemotron35-lightning-high-324-v060,nvidia/NVIDIA-Nemotron-3.5-Lightning,0.0,23,227,-0.0119,0.0119,0,0,35,-8440,-57780
+Nemotron-3.5-Lightning,1,Frozen,deepinfra-nemotron35-lightning-high-324-S-v060,nvidia/NVIDIA-Nemotron-3.5-Lightning,0.0,23,227,-0.0,0.0,0,0,3,,
+Nemotron-3.5-Lightning,2,Reflect,deepinfra-nemotron35-lightning-high-324-rep2-v060,nvidia/NVIDIA-Nemotron-3.5-Lightning,0.0,23,227,-0.0239,0.0239,0,0,42,-8440,-57780
+Nemotron-3.5-Lightning,2,Frozen,deepinfra-nemotron35-lightning-high-324-rep2-S-v060,nvidia/NVIDIA-Nemotron-3.5-Lightning,0.0,23,227,-0.0239,0.0239,0,0,32,,
+Nemotron-3.5-Lightning,3,Reflect,deepinfra-nemotron35-lightning-high-324-rep3-v060,nvidia/NVIDIA-Nemotron-3.5-Lightning,0.0,23,227,-0.1209,0.1209,0,1,50,-8440,-57780
+Nemotron-3.5-Lightning,3,Frozen,deepinfra-nemotron35-lightning-high-324-rep3-S-v060,nvidia/NVIDIA-Nemotron-3.5-Lightning,0.0,23,227,-0.0,0.0,0,0,4,,
+Nemotron-3.5-Lightning,4,Reflect,deepinfra-nemotron35-lightning-high-324-rep4-v060,nvidia/NVIDIA-Nemotron-3.5-Lightning,0.0,27,229,-2.9252,2.9252,0,5,120,-6820,-51850
+Nemotron-3.5-Lightning,4,Frozen,deepinfra-nemotron35-lightning-high-324-rep4-S-v060,nvidia/NVIDIA-Nemotron-3.5-Lightning,0.0,27,229,-0.0042,0.0042,0,1,11,,
+Nemotron-3.5-Lightning,5,Reflect,deepinfra-nemotron35-lightning-high-324-rep5-v060,nvidia/NVIDIA-Nemotron-3.5-Lightning,0.0,23,227,-0.0582,0.0582,0,1,27,-8440,-57780
+Nemotron-3.5-Lightning,5,Frozen,deepinfra-nemotron35-lightning-high-324-rep5-S-v060,nvidia/NVIDIA-Nemotron-3.5-Lightning,0.0,23,227,-0.0001,0.0001,0,0,5,,
+Nemotron-3-Ultra-550B,1,Reflect,deepinfra-nemotron3-ultra-high-324-v060,nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B,-0.100844,39,273,-13.5663,8.064,324,10,83,-170,-6440
+Nemotron-3-Ultra-550B,1,Frozen,deepinfra-nemotron3-ultra-high-324-S-v060,nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B,-0.858153,35,287,-85.9897,3.522,324,1,25,,
+Nemotron-3-Ultra-550B,2,Reflect,deepinfra-nemotron3-ultra-high-324-rep2-v060,nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B,0.043163,39,285,3.0311,5.8674,324,6,97,-11380,-63260
+Nemotron-3-Ultra-550B,2,Frozen,deepinfra-nemotron3-ultra-high-324-rep2-S-v060,nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B,-0.00578,27,206,-3.2887,3.5891,324,1,30,,
+Nemotron-3-Ultra-550B,3,Reflect,deepinfra-nemotron3-ultra-high-324-rep3-v060,nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B,0.14304,75,410,18.0906,11.5104,300,7,63,-5450,-13140
+Nemotron-3-Ultra-550B,3,Frozen,deepinfra-nemotron3-ultra-high-324-rep3-S-v060,nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B,0.0,27,229,-3.5417,3.5417,0,1,21,,
+Nemotron-3-Ultra-550B,4,Reflect,deepinfra-nemotron3-ultra-high-324-rep4-v060,nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B,-0.003141,37,281,-3.4578,7.1086,324,11,53,-10420,-61260
+Nemotron-3-Ultra-550B,4,Frozen,deepinfra-nemotron3-ultra-high-324-rep4-S-v060,nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B,-1.330679,23,276,-136.9046,3.4805,324,1,14,,
+Nemotron-3-Ultra-550B,5,Reflect,deepinfra-nemotron3-ultra-high-324-rep5-v060,nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B,-0.496725,52,291,-54.9845,13.9543,322,12,94,-10500,-69420
+Nemotron-3-Ultra-550B,5,Frozen,deepinfra-nemotron3-ultra-high-324-rep5-S-v060,nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B,-0.014634,44,299,-5.6953,10.3573,324,1,18,,
+Qwen3.5-35B-A3B,1,Reflect,deepinfra-qwen35-35b-a3b-high-324-v060,Qwen/Qwen3.5-35B-A3B,-0.918032,17,230,-101.7907,7.6919,300,10,91,-24540,-89280
+Qwen3.5-35B-A3B,1,Frozen,deepinfra-qwen35-35b-a3b-high-324-S-v060,Qwen/Qwen3.5-35B-A3B,0.0,23,227,-0.0619,0.0619,0,0,11,,
+Qwen3.5-35B-A3B,2,Reflect,deepinfra-qwen35-35b-a3b-high-324-rep2-v060,Qwen/Qwen3.5-35B-A3B,-0.074408,25,212,-18.2072,11.578,303,11,66,-15780,-79970
+Qwen3.5-35B-A3B,2,Frozen,deepinfra-qwen35-35b-a3b-high-324-rep2-S-v060,Qwen/Qwen3.5-35B-A3B,-0.004432,26,207,-12.2199,12.3465,324,1,6,,
+Qwen3.5-35B-A3B,3,Reflect,deepinfra-qwen35-35b-a3b-high-324-rep3-v060,Qwen/Qwen3.5-35B-A3B,-0.309546,29,222,-35.2201,5.6736,300,11,58,-10370,-63780
+Qwen3.5-35B-A3B,3,Frozen,deepinfra-qwen35-35b-a3b-high-324-rep3-S-v060,Qwen/Qwen3.5-35B-A3B,0.0,23,227,-0.0804,0.0804,0,0,8,,
+Qwen3.5-35B-A3B,4,Reflect,deepinfra-qwen35-35b-a3b-high-324-rep4-v060,Qwen/Qwen3.5-35B-A3B,0.151609,72,396,18.385,11.4555,300,10,46,-9700,-43950
+Qwen3.5-35B-A3B,4,Frozen,deepinfra-qwen35-35b-a3b-high-324-rep4-S-v060,Qwen/Qwen3.5-35B-A3B,0.0,23,227,-0.1156,0.1156,0,0,13,,
+Qwen3.5-35B-A3B,5,Reflect,deepinfra-qwen35-35b-a3b-high-324-rep5-v060,Qwen/Qwen3.5-35B-A3B,0.059295,58,299,10.8473,5.9288,240,11,50,-5560,-60660
+Qwen3.5-35B-A3B,5,Frozen,deepinfra-qwen35-35b-a3b-high-324-rep5-S-v060,Qwen/Qwen3.5-35B-A3B,0.084742,70,379,11.518,11.0614,268,1,19,,
+Qwen3.5-9B,1,Reflect,deepinfra-qwen35-9b-high-324-v060,Qwen/Qwen3.5-9B,-0.669098,43,276,-74.6443,11.417,159,14,127,-1320,-47780
+Qwen3.5-9B,1,Frozen,deepinfra-qwen35-9b-high-324-S-v060,Qwen/Qwen3.5-9B,0.0,27,229,-12.4384,12.4384,0,1,15,,
+Qwen3.5-9B,2,Reflect,deepinfra-qwen35-9b-high-324-rep2-v060,Qwen/Qwen3.5-9B,-0.314221,27,229,-39.9896,8.8341,192,11,114,-9040,-69320
+Qwen3.5-9B,2,Frozen,deepinfra-qwen35-9b-high-324-rep2-S-v060,Qwen/Qwen3.5-9B,-0.006939,28,209,-11.1002,11.5933,324,2,7,,
+Qwen3.5-9B,3,Reflect,deepinfra-qwen35-9b-high-324-rep3-v060,Qwen/Qwen3.5-9B,0.123513,54,329,10.576,11.3505,220,14,95,-11770,-59610
+Qwen3.5-9B,3,Frozen,deepinfra-qwen35-9b-high-324-rep3-S-v060,Qwen/Qwen3.5-9B,0.0,27,229,-11.6324,11.6324,0,1,11,,
+Qwen3.5-9B,4,Reflect,deepinfra-qwen35-9b-high-324-rep4-v060,Qwen/Qwen3.5-9B,-0.377986,60,323,-38.8481,12.1436,291,11,57,5430,-49440
+Qwen3.5-9B,4,Frozen,deepinfra-qwen35-9b-high-324-rep4-S-v060,Qwen/Qwen3.5-9B,0.125372,58,341,11.4217,11.5924,291,1,12,,
+Qwen3.5-9B,5,Reflect,deepinfra-qwen35-9b-high-324-rep5-v060,Qwen/Qwen3.5-9B,-0.162374,30,232,-22.3297,8.2925,265,15,108,-16300,-78450
+Qwen3.5-9B,5,Frozen,deepinfra-qwen35-9b-high-324-rep5-S-v060,Qwen/Qwen3.5-9B,0.000254,23,206,-12.6872,12.3565,324,2,7,,

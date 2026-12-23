@@ -1,26 +1,60 @@
 # JockeyBench: The Racing Analyst's Last Exam
 
-English | [简体中文](README.zh-CN.md)
+English | [简体中文](README.zh-CN.md) · [Paper](https://arxiv.org/abs/2610.19589v2) · [Project page](https://hkust-knowcomp.github.io/JockeyBench/)
 
-Code for **JockeyBench: The Racing Analyst's Last Exam**
-([arXiv:2610.19589v2](https://arxiv.org/abs/2610.19589v2) · [project page](https://hkust-knowcomp.github.io/JockeyBench/)).
-
-JockeyBench is a leakage-controlled replay benchmark built on 12 years of Japanese horse racing.
-An agent forecasts 324 races over 10 race days. Market odds and expert ratings are withheld, evidence is
-bought through priced tools, and outcomes are released only after each day's predictions are sealed.
+JockeyBench is a leakage-controlled replay benchmark for LLM forecasting agents, built on 12 years of Japanese horse racing.
+An agent forecasts 324 races over 10 race days. It buys evidence through priced tools, never sees odds or expert ratings, and
+learns the results only after each day's forecasts are sealed.
 
 | Workflow | What decides each race | Command |
 | --- | --- | --- |
 | **Code-as-policy** | A Python predictor the agent writes and may revise after each race day | `jockeybench code-as-policy` |
 | **LLM-as-policy** | A fresh LLM call, fed by an evidence plan the agent writes and may revise | `jockeybench llm-as-policy` |
 
-Every **Reflect** run, which revises daily, is paired with a **Frozen** control that keeps the agent's own
-initial predictor or plan on the same races.
+Each **Reflect** run, which revises daily, has a **Frozen** twin that keeps the same initial predictor or plan.
+
+## Quick start
+
+Python 3.13 on macOS or Linux; Windows runs through [WSL2](docs/WINDOWS.md).
+On Ubuntu, first run `sudo apt-get install bubblewrap libseccomp2 libarchive-tools lsof build-essential`.
+
+```bash
+git clone https://github.com/HKUST-KnowComp/JockeyBench.git && cd JockeyBench
+python3.13 -m venv .venv && source .venv/bin/activate
+pip install -r requirements-lock.txt && pip install --no-build-isolation --no-deps -e .
+jockeybench demo
+```
+
+`demo` runs the full pipeline on fabricated races in under a minute: evidence purchase, a sandboxed program, sealed forecasts,
+scoring, betting settlement and both audits. It needs no data, no API key and no model.
+
+To try your own model on the same fabricated races, describe an OpenAI-compatible endpoint with tool calling ([limits](docs/RUNNING.md)):
+
+```bash
+cp configs/provider.example.json provider.local.json   # edit the endpoint, model and prices
+export JOCKEYBENCH_API_KEY=...
+jockeybench code-as-policy --config demo/code-as-policy.json run --run-id my-model --provider-config provider.local.json
+```
+
+## Evaluate a model on the real races
+
+JRDB data are licensed and are not distributed here. With your own subscription:
+
+1. Build the database from your archives: [docs/DATA.md](docs/DATA.md).
+2. Run the Reflect arm, then its Frozen twin: [docs/RUNNING.md](docs/RUNNING.md).
+
+```bash
+touch .experiment-host   # marks the checkout that may read real data
+export JRDB_SOURCE="$PWD/data/private/expanded.sqlite" JRDB_RUNS="$PWD/runs"
+jockeybench code-as-policy --arm A run --run-id my-model --provider-config provider.local.json
+jockeybench code-as-policy --arm S run --run-id my-model-frozen --provider-config provider.local.json --initial-from my-model
+```
+
+The defaults are the paper's protocol. The paper reports five such pairs per configuration.
 
 ## Results
 
-Top of Table 2 (code-as-policy, mean of five runs). The full 29 rows and the workflow comparison are in
-[results](results/README.md).
+Top of Table 2 (code-as-policy, mean of five runs). All 29 configurations and the workflow comparison are in [results](results/README.md).
 
 | Model | Net / race | Log gain | Top-1 % | Kelly % | Flat WIN % |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -36,74 +70,25 @@ No configuration is profitable at official dividends, which include the 20% take
 
 ## What you can reproduce
 
-The JRDB archive is licensed and is not distributed, so reproduction has three levels.
-
-| Level | You need | You get |
+| Paper | Here | Needs |
 | --- | --- | --- |
-| 1. Check the reported numbers | Nothing | The aggregates behind Tables 2, 3 and 8: [`results/paper-v2.json`](results/paper-v2.json) |
-| 2. Run the framework | Python 3.13 | The full pipeline on fabricated data: `pytest` |
-| 3. Evaluate a model | Your own JRDB subscription and a model endpoint | A new row on the same 324 races |
+| Tables 2, 3, 8, 13 and 14, with standard errors and Holm tests | `python scripts/check_results.py`, from the per-run files in [results](results/README.md) | nothing |
+| Simple logit and uniform references | `jockeybench code-as-policy run --run-id R2 --reference R2` (or `R0`) | JRDB |
+| Offline baselines and market references (Table 6) | `jockeybench analyze baselines --features F18 FAGENT FV5` | JRDB |
+| Kelly and flat WIN settlement | `jockeybench analyze settle --run-id my-model` | JRDB |
+| A new model, either workflow | the commands above | JRDB, an endpoint |
+| The GPT, Claude and Gemini rows | not runnable: their client adapters are not released | – |
 
-Model outputs are not deterministic and a new JRDB download may differ from ours, so level 3 gives
-comparable distributions, not identical trajectories. [Reproducing](docs/REPRODUCING.md) lists what can differ.
+[docs/REPRODUCING.md](docs/REPRODUCING.md) lists the client behind each configuration, retired models and what can differ.
 
-## Install
+## Repository
 
-Python 3.13 on macOS or Linux. Windows runs through [WSL2](docs/WINDOWS.md).
-On Ubuntu, first run `sudo apt-get install bubblewrap libseccomp2 libarchive-tools lsof build-essential`.
-
-```bash
-python3.13 -m venv .venv
-.venv/bin/pip install -r requirements-lock.txt
-.venv/bin/pip install --no-build-isolation --no-deps -e .
-.venv/bin/pytest
-```
-
-The tests use fabricated data and call no model.
-
-## Evaluate a model
-
-1. **Build the database.** Download the JRDB archives with your own account and import them, as described
-   in [data](docs/DATA.md).
-2. **Describe the endpoint.** Write a `provider.local.json` for any OpenAI-compatible endpoint with tool calling,
-   as described in [models](docs/MODELS.md).
-3. **Run both arms.** Commands that read real data run only from a checkout that contains a `.experiment-host`
-   file, a local guard against touching real data by accident.
-
-```bash
-touch .experiment-host
-export JRDB_SOURCE="$PWD/data/private/expanded.sqlite" JRDB_RUNS="$PWD/runs"
-
-# Code-as-policy: Reflect, then Frozen from the same initial predictor
-.venv/bin/jockeybench code-as-policy --config configs/paper.json --arm A run \
-  --run-id my-model --provider-config provider.local.json
-.venv/bin/jockeybench code-as-policy --config configs/paper.json --arm S run \
-  --run-id my-model-frozen --provider-config provider.local.json --initial-from my-model
-
-# LLM-as-policy: Reflect, then Frozen from the same initial plan
-.venv/bin/jockeybench llm-as-policy --config configs/research.json run \
-  --run-id my-model-llm --provider-config provider.local.json --arm adaptive
-.venv/bin/jockeybench llm-as-policy --config configs/research.json run \
-  --run-id my-model-llm-frozen --provider-config provider.local.json --arm frozen --initial-from my-model-llm
-```
-
-`--reference R2` in place of `--provider-config` runs the simple logit baseline with no model call.
-Model runs incur provider charges. The paper reports five Reflect and Frozen pairs per configuration.
-
-## Paper to repository
-
-| In the paper | In this repository |
+| Path | Contents |
 | --- | --- |
-| Reflect / Frozen | `--arm A` / `--arm S` (code-as-policy), `--arm adaptive` / `--arm frozen` (LLM-as-policy) |
-| Tables 2, 3, 8 | [`results/paper-v2.json`](results/paper-v2.json), rendered in [results](results/README.md) |
-| Nine-model workflow cohort (§4.3) | [`artifacts/workflow-cohort.csv`](artifacts/workflow-cohort.csv) |
-| Protocol, fees and budgets (§3, Appendix A.5) | [`configs/paper.json`](configs/paper.json), [`configs/research.json`](configs/research.json) |
-| Scoring (§3.4) | [`src/jockeybench/scoring.py`](src/jockeybench/scoring.py), [`src/jockeybench/research/common_scoring.py`](src/jockeybench/research/common_scoring.py) |
-| Visible fields (Table 4) | [`src/jockeybench/data/fields.py`](src/jockeybench/data/fields.py) |
-| Prompts and tool schemas (Appendix C) | [`src/jockeybench/protocol/specification.py`](src/jockeybench/protocol/specification.py), [`artifacts/minimal-interface-supplement.zip`](artifacts/minimal-interface-supplement.zip) |
-| Simple logit baseline | `--reference R2` |
-
-Further reading: [architecture](docs/ARCHITECTURE.md) and the [LLM-as-policy guide](docs/RESEARCH.md).
+| [`src/jockeybench/`](src/jockeybench) | The benchmark; [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) maps the modules and states the protocol |
+| [`configs/`](configs) | The paper protocol, smoke-test variants and an example provider file |
+| [`prompts/`](prompts) | The prompts and tool schemas the paper's agents read (Appendix C) |
+| [`results/`](results) | Per-run aggregates and the paper's tables |
 
 ## Citation
 
@@ -119,5 +104,5 @@ Further reading: [architecture](docs/ARCHITECTURE.md) and the [LLM-as-policy gui
 
 ## License
 
-Code, prompts and synthetic tests are under the [MIT License](LICENSE). JRDB data and anything derived from it
-remain under each user's own JRDB agreement. See the [notice](NOTICE.md).
+Code, prompts and tests are under the [MIT License](LICENSE). JRDB data and anything derived from them stay under each user's own
+JRDB agreement; see the [notice](NOTICE.md).

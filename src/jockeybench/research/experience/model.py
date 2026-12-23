@@ -1,8 +1,8 @@
-"""Experience-only observation adapter over the unchanged active prediction loop."""
+"""Checks that a feedback frame holds released outcomes only."""
 import copy,json
 from jockeybench.errors import Rejected
 from jockeybench.clock import release, cutoff
-from jockeybench.research.adaptive.model import AdaptiveAgent,PROMPT as PREDICTION_PROMPT
+from jockeybench.research.adaptive.model import PROMPT as PREDICTION_PROMPT
 from jockeybench.research.adaptive.runner import verify_semantics as legacy_semantics
 from .frame import PROTOCOL,SCHEMA,DOMAINS
 EXPLANATION=("\nHistorical Research Experience\n"
@@ -24,18 +24,6 @@ def validate_frame(frame,clock):
   for part in ['current_day','rolling_history']:
    if set(frame[part]['areas'])!=set(DOMAINS):raise Rejected('Forbidden experience domain')
 
-class ExperienceAgent(AdaptiveAgent):
- def call(self,service,observation,tools,phase_key,forced=None,system=None):
-  if observation.get('mode')!='prediction' or not phase_key.startswith('prediction-'):
-   raise Rejected('Experience protocol permits only per-race prediction calls')
-  expected={'get_'+d for d in DOMAINS}|{'submit'}
-  if {t['function']['name'] for t in tools}!=expected:
-   raise Rejected('Experience permits only the frozen four tools and submit')
-  obs=copy.deepcopy(observation);frame=obs.pop('research_policy')
-  validate_frame(frame,service.state['clock'])
-  if frame!=service.state['memory_before']:raise Rejected('Experience state mismatch')
-  obs[FIELD]=frame
-  return super().call(service,obs,tools,phase_key,forced=forced,system=PROMPT)
 
 def verify_semantics(state):
  # First verify the real experience context, then reuse original evidence projection checks.

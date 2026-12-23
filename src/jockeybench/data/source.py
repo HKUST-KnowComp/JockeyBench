@@ -19,7 +19,7 @@ from ..canonical import digest, file_hash, packed
 from ..clock import cutoff, release
 from ..errors import Rejected
 from .fields import CHA, CONTEXT, CYB, KKA, KYI, RACE, RESULT, RUNNER, TRAINING
-from .projection import extend, labels, pedigree, projection
+from .projection import extend, labels, number, pedigree, projection
 
 ANON_VERSION = 'jrdb-pseudonymization-v4'
 FILTERS = {'day_min', 'day_max', 'distance_min', 'distance_max', 'surface', 'venue', 'condition'}
@@ -198,6 +198,24 @@ class Source:
             # Result availability must not depend on payouts.
             value['result_present'] = history.get('finish') is not None and str(history.get('finish')).strip() != ''
             result[row['number']] = value
+        return result
+
+    def prices(self, public):
+        """Win odds of each runner at three times, for offline analysis only; never shown to agents.
+
+        ``expert`` is JRDB's evening-before reference, ``pre_race`` the last snapshot before the off (TYB), ``closing`` official.
+        """
+        query = 'SELECT number,pre,late,settlement FROM entries WHERE race_id=?'
+        result = {}
+        for row in self.con.execute(query, (self.raw_race(public),)):
+            pre, late, settlement = (json.loads(row[k] or '{}') for k in ('pre', 'late', 'settlement'))
+            raw = {
+                'expert': pre.get('KYI', {}).get('reference_win_odds'),
+                'pre_race': late.get('market_win_odds'),
+                'closing': settlement.get('final_odds'),
+            }
+            odds = {name: number(value) for name, value in raw.items()}
+            result[row['number']] = {name: value if value is not None and value > 0 else None for name, value in odds.items()}
         return result
 
     def history_page(self, clock, origin, after, limit, anchor=None, filters=None, order='recent', scope='all', include_form=0):

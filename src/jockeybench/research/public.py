@@ -1,8 +1,4 @@
-"""Portable Active/Frozen lifecycle using the shared JockeyBench engine.
-
-This is a new versioned deployment profile. Historical fixed-run preparation and
-archive loaders remain provenance tools, not dependencies of this entry point.
-"""
+"""Entry point of LLM-as-policy: run, report and audit a Reflect (adaptive) or Frozen trajectory."""
 
 import json
 import re
@@ -380,7 +376,7 @@ def execute(config, run_id, settings, *, arm='adaptive', initial_from=None, sour
         warmup_cost = warmup['weighted_ledger_cost']
         result = {
             'profile': VERSION,
-            'setting': 'active_research',
+            'setting': 'llm-as-policy',
             'arm': arm,
             'completed': True,
             'run_id': run_id,

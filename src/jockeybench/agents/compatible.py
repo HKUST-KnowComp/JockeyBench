@@ -19,6 +19,7 @@ from . import provider
 
 SETTINGS = {
     'model',
+    'response_model',
     'base_url',
     'api_key_env',
     'timeout_seconds',
@@ -63,6 +64,8 @@ def validate_settings(settings):
         raise Rejected('Provider base_url must be an HTTP endpoint without credentials, query or fragment')
     if set(settings) - SETTINGS:
         raise Rejected('Unknown provider setting')
+    if 'response_model' in settings and (not isinstance(settings['response_model'], str) or not settings['response_model'].strip()):
+        raise Rejected('response_model must be the model name the endpoint reports')
     if not _is_number(settings['timeout_seconds'], 0, 3600, low_open=True):
         raise Rejected('Provider timeout must be between 0 and 3600 seconds')
     if settings['output_token_field'] not in {'max_tokens', 'max_completion_tokens'}:
@@ -173,6 +176,7 @@ class CompatibleAgent:
                 raise BudgetExceeded('Provider call budget for this phase is exhausted')
             request_id = digest([state['run_id'], phase_key, context['turns'], body])
             result, attempt = provider.request(service, self.settings, body, request_id, phase_key)
+            provider.check_served_model(service, self.settings, result, attempt)
             message = result['choices'][0]['message']
             usage, expense, basis = usage_and_cost(result, self.settings)
             state['model_outputs'].append(

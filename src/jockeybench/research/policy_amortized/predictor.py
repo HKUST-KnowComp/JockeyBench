@@ -1,4 +1,4 @@
-"""One stateless submit request; original graceful control flow bound to new audit/context."""
+"""The forecast call: one stateless request that can only submit."""
 import copy
 import json
 import time

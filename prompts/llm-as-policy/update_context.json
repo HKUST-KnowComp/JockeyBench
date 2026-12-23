@@ -1,0 +1,26 @@
+{
+  "context_version": "released-finegrained-updater-context-v1",
+  "task": "Revise the acquisition program or keep it.",
+  "current_policy": {
+    "source": "<string: current valid source>",
+    "policy_version": "<string: current version>",
+    "policy_hash": "<string: SHA-256 of current source>"
+  },
+  "current_day_frame": "<object: current released Frame projection>",
+  "cumulative_historical_summary": "<object: released history through the current day>",
+  "prior_historical_summary": "<object: released history before the current day>",
+  "trend": {
+    "previous_day": "<object or null>",
+    "current_day": "<object>",
+    "delta": "<object or null>"
+  },
+  "recent_frames": [
+    "<object: retained earlier released Frame projection>"
+  ],
+  "previous_policy_changes": [
+    "<object: retained change preceding the latest one>"
+  ],
+  "latest_policy_change": {
+    "status": "initial_policy; no earlier saved change"
+  }
+}

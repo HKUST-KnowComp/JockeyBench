@@ -8,7 +8,7 @@ from jockeybench.clock import release
 from jockeybench.research.adaptive.domains import native,one_call
 from jockeybench.research.aligned.model import validate_settings
 from .policy_contract import CONTRACT,validate_source,source_hash,PolicyInvalid
-from jockeybench.research.policy_amortized.specification import PROFILE,ARMS
+from jockeybench.research.policy_amortized.specification import PROFILE
 from . import FRAME
 from .transport import body,request
 from jockeybench.research.policy_amortized.model_usage import PROTOCOL as USAGE_PROTOCOL,summarize,capture_session
@@ -37,17 +37,6 @@ class Registry:
         with stem.with_suffix('.json').open('x') as f:json.dump(record,f,indent=2)
         return record
 
-def matched_pair(policy,folder):
-    if not policy['validation_result']['valid'] or source_hash(policy['source'])!=policy['policy_hash']:raise PolicyInvalid('Invalid initial policy')
-    root=Path(folder);root.mkdir(parents=True,exist_ok=False)
-    for arm in ARMS:
-        p=root/arm;p.mkdir()
-        (p/'research_policy_v000.py').write_text(policy['source'])
-        write(p/'initial-policy.json',policy)
-    hashes={a:source_hash((root/a/'research_policy_v000.py').read_text()) for a in ARMS}
-    if len(set(hashes.values()))!=1:raise PolicyInvalid('Initial policy mismatch')
-    write(root/'matched-initial-audit.json',{'hashes':hashes,'identical':True})
-    return hashes
 
 def toolset():
     return [native('inspect_contract','Read the task, allowed SDK and interpreter contract.',{},[]),

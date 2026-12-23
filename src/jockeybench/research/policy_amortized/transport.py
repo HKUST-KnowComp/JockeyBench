@@ -1,11 +1,11 @@
-"""Shared trusted A2 provider transport; only payload construction is new."""
+"""Builds a request, sends it through the metered provider and records the result."""
 import copy
 import math
 import time
 from jockeybench.agents import provider
 from jockeybench.canonical import digest, packed
 from jockeybench.errors import Rejected
-from jockeybench.research.aligned.model import guard_body, validate_settings
+from jockeybench.research.aligned.model import guard_body
 from jockeybench.research.llm.agent import cost_record, redact
 
 def request(service,settings,body,phase):

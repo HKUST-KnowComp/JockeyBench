@@ -9,9 +9,7 @@
 *.gz
 *.tar
 *.csv
-!/artifacts/workflow-cohort.csv
-!/artifacts/workflow-cohort-legacy-labels.csv
-!/artifacts/minimal-interface-supplement.zip
+!/results/*.csv
 *.parquet
 *.pkl
 *.jsonl
@@ -22,6 +20,8 @@
 .env.*
 .experiment-host
 provider*.json
+!/configs/provider.example.json
+/demo/
 /configs/*.local.json
 
 # Python

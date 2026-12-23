@@ -1,4 +1,3 @@
-import copy
 import json
 from jockeybench.errors import Rejected
 from jockeybench.clock import cutoff

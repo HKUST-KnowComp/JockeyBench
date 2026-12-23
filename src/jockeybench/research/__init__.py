@@ -1,1 +1,1 @@
-"""Single-race active retrieval integration; independent of the modeling runner."""
+"""LLM-as-policy: the agent writes an evidence plan, and a fresh LLM call forecasts each race from what it collects."""

@@ -20,7 +20,6 @@ def apply_rebinding(service, checkpoint, tool, args):
         raise Rejected('Continuation predecessor not delivered')
     if service._cursor(tool,after,old['position'])!=token:raise Rejected('Continuation HMAC changed')
 
-replay = lambda config, checkpoint: replay_economic(config,checkpoint)
 
 def replay_economic(config, checkpoint, source=None):
     from dataclasses import replace

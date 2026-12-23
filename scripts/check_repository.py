@@ -19,7 +19,8 @@ from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).resolve().parents[1]
 BLOCKED_DIRS = {'data', 'private', 'raw', 'runs', 'logs', 'checkpoints', 'artifacts'}  # at any depth, any case
-PAPER_ARTIFACTS = {
+# Paper files that earlier commits kept under artifacts/; excepted in history only, for exactly these bytes.
+HISTORICAL_ARTIFACTS = {
     'artifacts/workflow-cohort.csv': 'eaeacb9a16bf6b878daa5edcbcdb1524f46c311d824c3e5526d72c8f45971899',
     'artifacts/workflow-cohort-legacy-labels.csv': '207d5de4e674de61dfd3286a5090324e008ca599f7ec83390fd009c76a0ec933',
     'artifacts/minimal-interface-supplement.zip': '4ba56fd554fb9aa496341a8de344006ec4a5abfde4762aa0751f77cae88a8b1a',
@@ -34,6 +35,7 @@ HISTORICAL_PERSONAL_PATHS = {
 }
 PERSONAL_PATH = re.compile(rb'/(?:Users|home)/[A-Za-z0-9._-]+')
 ALLOWED_SUFFIXES = {'.py', '.md', '.toml', '.txt', '.json', '.yml', '.cff', '.in', '.sh', '.ps1'}
+RESULT_TABLES = re.compile(r'results/[a-z-]+\.csv')  # per-run aggregates
 ALLOWED_NAMES = {'.gitignore', '.gitattributes', '.python-version', 'LICENSE'}
 ARCHIVE_NAME = re.compile(r'[A-Za-z]{2,4}(?:_\d{4}|\d{6})(?:\.txt)?\.(?:lzh|zip|txt)', re.I)  # JRDB file naming
 MAX_BYTES = 256 * 1024
@@ -73,7 +75,7 @@ def recorded_files(top, prefix, history):
             yield path[strip:], path, mode, blob
         return
     seen = set()
-    for commit in git(top, 'rev-list', '--exclude=refs/stash', '--exclude=*gh-pages', '--all').decode().split():
+    for commit in git(top, 'rev-list', '--single-worktree', '--exclude=refs/stash', '--exclude=*gh-pages', '--all').decode().split():
         for path, mode, blob in entries(git(top, 'ls-tree', '-r', '-z', commit, '--', prefix or '.'), 2):
             if (path, blob) not in seen:
                 seen.add((path, blob))
@@ -94,12 +96,13 @@ def check(root, path, mode, blob, history=False):
         return 'submodule'
     if not path.isprintable() or any('\udc80' <= ch <= '\udcff' for ch in path):
         return 'path is not printable UTF-8'
-    paper_digest = PAPER_ARTIFACTS.get(path)
+    paper_digest = HISTORICAL_ARTIFACTS.get(path) if history else None
     if paper_digest is None and BLOCKED_DIRS & set(directories):
         return 'path inside a data or run directory'
     if ARCHIVE_NAME.fullmatch(rel.name):
         return 'named like a JRDB archive'
-    if paper_digest is None and rel.suffix not in ALLOWED_SUFFIXES and rel.name not in ALLOWED_NAMES:
+    allowed = rel.suffix in ALLOWED_SUFFIXES or rel.name in ALLOWED_NAMES or RESULT_TABLES.fullmatch(path)
+    if paper_digest is None and not allowed:
         return 'file type not allowed in the repository'
     if int(git(root, 'cat-file', '-s', blob)) > MAX_BYTES:
         return 'file larger than 256 KiB'

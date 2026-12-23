@@ -1,0 +1,873 @@
+{
+  "warmup": [
+    {
+      "type": "function",
+      "function": {
+        "description": "Read the economic-v1 schema, field meanings, tariffs and release contract.",
+        "name": "describe",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {},
+          "required": [],
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "description": "Current physical safety limits and ledger; no monetary budget cap.",
+        "name": "status",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {},
+          "required": [],
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "description": "Paged historical cards with separately released labels; include_form freezes features at each sample cutoff.",
+        "name": "history",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "cursor": {
+              "description": "Opaque continuation token for the same query, trajectory, phase and clock; null starts a page.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "filters": {
+              "additionalProperties": false,
+              "description": "Conjunction of optional day and race-fact filters.",
+              "properties": {
+                "condition": {
+                  "description": "Exact reviewed condition value (A1/A2/A3/OP or 5/10/16).",
+                  "type": [
+                    "integer",
+                    "string"
+                  ]
+                },
+                "day_max": {
+                  "description": "Inclusive maximum relative day index; negative indices precede the window.",
+                  "type": "integer"
+                },
+                "day_min": {
+                  "description": "Inclusive minimum relative day index; 0 is the configured window start.",
+                  "type": "integer"
+                },
+                "distance_max": {
+                  "description": "Inclusive maximum race distance in metres.",
+                  "type": "integer"
+                },
+                "distance_min": {
+                  "description": "Inclusive minimum race distance in metres.",
+                  "type": "integer"
+                },
+                "surface": {
+                  "description": "Exact opaque categorical surface code.",
+                  "type": "integer"
+                },
+                "venue": {
+                  "description": "Exact opaque categorical venue code.",
+                  "type": "integer"
+                }
+              },
+              "type": "object"
+            },
+            "include_form": {
+              "description": "Number of attached prior labelled starts per runner, 0..5; frozen at each historical card cutoff.",
+              "maximum": 5,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "limit": {
+              "description": "Number of races per page, bounded by max_page_size; default_page_size applies when omitted.",
+              "maximum": 8,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "max_spend": {
+              "description": "Maximum score-yen for this data response including its call fee; rejection retains only the call fee.",
+              "minimum": 0,
+              "type": "number"
+            },
+            "order": {
+              "description": "recent sorts by day and race identifier descending; oldest reverses that order.",
+              "enum": [
+                "recent",
+                "oldest"
+              ],
+              "type": "string"
+            },
+            "scope": {
+              "description": "all includes visible cards; support restricts to released initial-support races before day index 0.",
+              "enum": [
+                "all",
+                "support"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [],
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "description": "Read the objective previous-evening card for an available race. Stable fields contain null for unknown values; no absolute dates.",
+        "name": "card",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "max_spend": {
+              "description": "Maximum score-yen for this data response including its call fee; rejection retains only the call fee.",
+              "minimum": 0,
+              "type": "number"
+            },
+            "race_id": {
+              "description": "Pseudonymous race identifier returned by the tools.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "race_id"
+          ],
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "description": "Earlier starts for one target horse with only temporally available objective labels.",
+        "name": "horse_history",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "cursor": {
+              "description": "Opaque continuation token for the same query, trajectory, phase and clock; null starts a page.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "filters": {
+              "additionalProperties": false,
+              "description": "Conjunction of optional day and race-fact filters.",
+              "properties": {
+                "condition": {
+                  "description": "Exact reviewed condition value (A1/A2/A3/OP or 5/10/16).",
+                  "type": [
+                    "integer",
+                    "string"
+                  ]
+                },
+                "day_max": {
+                  "description": "Inclusive maximum relative day index; negative indices precede the window.",
+                  "type": "integer"
+                },
+                "day_min": {
+                  "description": "Inclusive minimum relative day index; 0 is the configured window start.",
+                  "type": "integer"
+                },
+                "distance_max": {
+                  "description": "Inclusive maximum race distance in metres.",
+                  "type": "integer"
+                },
+                "distance_min": {
+                  "description": "Inclusive minimum race distance in metres.",
+                  "type": "integer"
+                },
+                "surface": {
+                  "description": "Exact opaque categorical surface code.",
+                  "type": "integer"
+                },
+                "venue": {
+                  "description": "Exact opaque categorical venue code.",
+                  "type": "integer"
+                }
+              },
+              "type": "object"
+            },
+            "limit": {
+              "description": "Number of races per page, bounded by max_page_size; default_page_size applies when omitted.",
+              "maximum": 8,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "max_spend": {
+              "description": "Maximum score-yen for this data response including its call fee; rejection retains only the call fee.",
+              "minimum": 0,
+              "type": "number"
+            },
+            "number": {
+              "description": "Two-digit entrant number on the target card.",
+              "type": "string"
+            },
+            "order": {
+              "description": "recent sorts by day and race identifier descending; oldest reverses that order.",
+              "enum": [
+                "recent",
+                "oldest"
+              ],
+              "type": "string"
+            },
+            "race_id": {
+              "description": "Pseudonymous race identifier returned by the tools.",
+              "type": "string"
+            },
+            "scope": {
+              "description": "all includes visible cards; support restricts to released initial-support races before day index 0.",
+              "enum": [
+                "all",
+                "support"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "race_id",
+            "number"
+          ],
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "description": "Read permitted pre-race workout fields and explicit missing reasons.",
+        "name": "training",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "max_spend": {
+              "description": "Maximum score-yen for this data response including its call fee; rejection retains only the call fee.",
+              "minimum": 0,
+              "type": "number"
+            },
+            "race_id": {
+              "description": "Pseudonymous race identifier returned by the tools.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "race_id"
+          ],
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "description": "Counts from eligible objective labels in this page. All contributing evidence is charged.",
+        "name": "statistics",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "cursor": {
+              "description": "Opaque continuation token for the same query, trajectory, phase and clock; null starts a page.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "filters": {
+              "additionalProperties": false,
+              "description": "Conjunction of optional day and race-fact filters.",
+              "properties": {
+                "condition": {
+                  "description": "Exact reviewed condition value (A1/A2/A3/OP or 5/10/16).",
+                  "type": [
+                    "integer",
+                    "string"
+                  ]
+                },
+                "day_max": {
+                  "description": "Inclusive maximum relative day index; negative indices precede the window.",
+                  "type": "integer"
+                },
+                "day_min": {
+                  "description": "Inclusive minimum relative day index; 0 is the configured window start.",
+                  "type": "integer"
+                },
+                "distance_max": {
+                  "description": "Inclusive maximum race distance in metres.",
+                  "type": "integer"
+                },
+                "distance_min": {
+                  "description": "Inclusive minimum race distance in metres.",
+                  "type": "integer"
+                },
+                "surface": {
+                  "description": "Exact opaque categorical surface code.",
+                  "type": "integer"
+                },
+                "venue": {
+                  "description": "Exact opaque categorical venue code.",
+                  "type": "integer"
+                }
+              },
+              "type": "object"
+            },
+            "group_by": {
+              "description": "Group this page by surface, distance, venue, draw or sex; counts use only visible labels.",
+              "enum": [
+                "surface",
+                "distance",
+                "venue",
+                "draw",
+                "sex"
+              ],
+              "type": "string"
+            },
+            "limit": {
+              "description": "Number of races per page, bounded by max_page_size; default_page_size applies when omitted.",
+              "maximum": 8,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "max_spend": {
+              "description": "Maximum score-yen for this data response including its call fee; rejection retains only the call fee.",
+              "minimum": 0,
+              "type": "number"
+            },
+            "order": {
+              "description": "recent sorts by day and race identifier descending; oldest reverses that order.",
+              "enum": [
+                "recent",
+                "oldest"
+              ],
+              "type": "string"
+            },
+            "scope": {
+              "description": "all includes visible cards; support restricts to released initial-support races before day index 0.",
+              "enum": [
+                "all",
+                "support"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [],
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "description": "Measure input-field presence/missing counts on one race_id OR a filtered historical page. Does not impute or expose hidden results.",
+        "name": "coverage",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "cursor": {
+              "description": "Opaque continuation token for the same query, trajectory, phase and clock; null starts a page.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "filters": {
+              "additionalProperties": false,
+              "description": "Conjunction of optional day and race-fact filters.",
+              "properties": {
+                "condition": {
+                  "description": "Exact reviewed condition value (A1/A2/A3/OP or 5/10/16).",
+                  "type": [
+                    "integer",
+                    "string"
+                  ]
+                },
+                "day_max": {
+                  "description": "Inclusive maximum relative day index; negative indices precede the window.",
+                  "type": "integer"
+                },
+                "day_min": {
+                  "description": "Inclusive minimum relative day index; 0 is the configured window start.",
+                  "type": "integer"
+                },
+                "distance_max": {
+                  "description": "Inclusive maximum race distance in metres.",
+                  "type": "integer"
+                },
+                "distance_min": {
+                  "description": "Inclusive minimum race distance in metres.",
+                  "type": "integer"
+                },
+                "surface": {
+                  "description": "Exact opaque categorical surface code.",
+                  "type": "integer"
+                },
+                "venue": {
+                  "description": "Exact opaque categorical venue code.",
+                  "type": "integer"
+                }
+              },
+              "type": "object"
+            },
+            "limit": {
+              "description": "Number of races per page, bounded by max_page_size; default_page_size applies when omitted.",
+              "maximum": 8,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "max_spend": {
+              "description": "Maximum score-yen for this data response including its call fee; rejection retains only the call fee.",
+              "minimum": 0,
+              "type": "number"
+            },
+            "order": {
+              "description": "recent sorts by day and race identifier descending; oldest reverses that order.",
+              "enum": [
+                "recent",
+                "oldest"
+              ],
+              "type": "string"
+            },
+            "race_id": {
+              "description": "Pseudonymous race identifier returned by the tools.",
+              "type": "string"
+            },
+            "scope": {
+              "description": "all includes visible cards; support restricts to released initial-support races before day index 0.",
+              "enum": [
+                "all",
+                "support"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [],
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "description": "Run isolated Python; see Program interface and validation in the task specification.",
+        "name": "compute",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "code": {
+              "description": "Python executed in a fresh isolated process with sdk injected; assign a small JSON value to result.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "code"
+          ],
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "description": "All runners recent labelled starts (k<=5), frozen at the requested race cutoff.",
+        "name": "form",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "k": {
+              "description": "Maximum prior labelled starts per runner, 1..5, frozen at the target race cutoff.",
+              "maximum": 5,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "max_spend": {
+              "description": "Maximum score-yen for this data response including its call fee; rejection retains only the call fee.",
+              "minimum": 0,
+              "type": "number"
+            },
+            "race_id": {
+              "description": "Pseudonymous race identifier returned by the tools.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "race_id"
+          ],
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "description": "Timed objective finish and abnormal status, then review fields; never markets or expert signals.",
+        "name": "results",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "cursor": {
+              "description": "Opaque continuation token for the same query, trajectory, phase and clock; null starts a page.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "filters": {
+              "additionalProperties": false,
+              "description": "Conjunction of optional day and race-fact filters.",
+              "properties": {
+                "condition": {
+                  "description": "Exact reviewed condition value (A1/A2/A3/OP or 5/10/16).",
+                  "type": [
+                    "integer",
+                    "string"
+                  ]
+                },
+                "day_max": {
+                  "description": "Inclusive maximum relative day index; negative indices precede the window.",
+                  "type": "integer"
+                },
+                "day_min": {
+                  "description": "Inclusive minimum relative day index; 0 is the configured window start.",
+                  "type": "integer"
+                },
+                "distance_max": {
+                  "description": "Inclusive maximum race distance in metres.",
+                  "type": "integer"
+                },
+                "distance_min": {
+                  "description": "Inclusive minimum race distance in metres.",
+                  "type": "integer"
+                },
+                "surface": {
+                  "description": "Exact opaque categorical surface code.",
+                  "type": "integer"
+                },
+                "venue": {
+                  "description": "Exact opaque categorical venue code.",
+                  "type": "integer"
+                }
+              },
+              "type": "object"
+            },
+            "limit": {
+              "description": "Number of races per page, bounded by max_page_size; default_page_size applies when omitted.",
+              "maximum": 8,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "max_spend": {
+              "description": "Maximum score-yen for this data response including its call fee; rejection retains only the call fee.",
+              "minimum": 0,
+              "type": "number"
+            },
+            "order": {
+              "description": "recent sorts by day and race identifier descending; oldest reverses that order.",
+              "enum": [
+                "recent",
+                "oldest"
+              ],
+              "type": "string"
+            },
+            "race_id": {
+              "description": "Pseudonymous race identifier returned by the tools.",
+              "type": "string"
+            }
+          },
+          "required": [],
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "description": "Current incurred costs and permitted settled gross score.",
+        "name": "ledger",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {},
+          "required": [],
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "description": "Prior 365-day jockey and trainer starts/wins/top3 from labels visible at the target cutoff.",
+        "name": "connections",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "max_spend": {
+              "description": "Maximum score-yen for this data response including its call fee; rejection retains only the call fee.",
+              "minimum": 0,
+              "type": "number"
+            },
+            "race_id": {
+              "description": "Pseudonymous race identifier returned by the tools.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "race_id"
+          ],
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "inspect_contract",
+        "description": "Read the task, allowed SDK and interpreter contract.",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "validate_research_policy",
+        "description": "Run deterministic synthetic validation; no real race data.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "source"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "save_research_policy",
+        "description": "Validate and save a candidate. Invalid candidate retains the previous valid program.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "source"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "finish",
+        "description": "Finish construction or keep the current saved valid policy.",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    }
+  ],
+  "updater": [
+    {
+      "type": "function",
+      "function": {
+        "name": "inspect_contract",
+        "description": "Read the task, allowed SDK and interpreter contract.",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "validate_research_policy",
+        "description": "Run deterministic synthetic validation; no real race data.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "source"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "save_research_policy",
+        "description": "Validate and save a candidate. Invalid candidate retains the previous valid program.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "source"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "finish",
+        "description": "Finish construction or keep the current saved valid policy.",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    }
+  ],
+  "prediction": [
+    {
+      "type": "function",
+      "function": {
+        "name": "submit",
+        "description": "Seal final full ranking and probabilities for the current race.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "ranking": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "01",
+                  "02",
+                  "03"
+                ]
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "probabilities": {
+              "type": "object",
+              "properties": {
+                "01": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "02": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "03": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              },
+              "required": [
+                "01",
+                "02",
+                "03"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "ranking",
+            "probabilities"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ],
+  "repair": [
+    {
+      "type": "function",
+      "function": {
+        "name": "submit",
+        "description": "Seal final full ranking and probabilities for the current race.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "ranking": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "01",
+                  "02",
+                  "03"
+                ]
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "probabilities": {
+              "type": "object",
+              "properties": {
+                "01": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "02": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "03": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              },
+              "required": [
+                "01",
+                "02",
+                "03"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "ranking",
+            "probabilities"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

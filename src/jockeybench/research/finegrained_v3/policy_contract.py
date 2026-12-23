@@ -1,8 +1,6 @@
 """Capability interpreter: Python AST is interpreted, never eval/exec'd."""
 import ast
 import copy
-import math
-import time
 from jockeybench.canonical import digest, packed
 from jockeybench.research.policy_amortized.policy_contract import PolicyInvalid, PolicyRuntimeError, source_hash, synthetic_cards
 from .control import context as project_context, DOMAIN_FIELDS, information_state

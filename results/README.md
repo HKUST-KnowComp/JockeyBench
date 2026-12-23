@@ -1,9 +1,18 @@
 # Results
 
-Aggregates behind the tables of [arXiv:2610.19589v2](https://arxiv.org/abs/2610.19589v2).
-This file is generated from [`paper-v2.json`](paper-v2.json) by `python3 scripts/render_results.py`.
+Numbers of [arXiv:2610.19589v2](https://arxiv.org/abs/2610.19589v2). All runs use the
+same 324 JRA races over 10 race days (2024-01-06 to 2024-02-03).
 
-All runs use the same 324 JRA races over 10 race days (2024-01-06 to 2024-02-03).
+| File | Contents |
+| --- | --- |
+| [`runs.csv`](runs.csv) | One row per code-as-policy run: 29 configurations × 5 rounds × Reflect and Frozen |
+| [`runs-daily.csv`](runs-daily.csv) | Mean log gain of each of those runs on each race day |
+| [`workflow-runs.csv`](workflow-runs.csv) | The 54 runs of the workflow comparison: the values behind Tables 3, 8, 13 and 14 |
+| [`paper-v2.json`](paper-v2.json) | The table values |
+
+`python scripts/check_results.py` recomputes Tables 2, 3, 8, 13 (run profits) and 14 from these files, with every standard error and Holm-adjusted
+p-value, and regenerates this page. `round` is the repeat number of the paper: rounds 1 to 3 of nine models form the workflow
+comparison, and Appendix D cites repeats by it.
 
 ## Table 2: code-as-policy, 29 configurations
 
@@ -52,8 +61,8 @@ Each row averages 5 Reflect runs, each paired with a Frozen control. Rows are ra
 
 ## Tables 3 and 8: code-as-policy vs. LLM-as-policy
 
-9 models, 3 runs per model per workflow. The runs are listed in
-[`artifacts/workflow-cohort.csv`](../artifacts/workflow-cohort.csv).
+9 models, 3 runs per model per workflow. Of the 27 LLM-as-policy runs, 7 resumed from a checkpoint
+and 3 had their report rebuilt after the last race; no sealed forecast changed.
 
 | Workflow | Log gain | Top-1 % | Fee / race | Net / race | Kelly P&L (JPY) |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -86,5 +95,13 @@ Each row averages 5 Reflect runs, each paired with a Frozen control. Rows are ra
 * **Predictors used:** mean number of distinct predictors a Reflect run deployed.
 * **Kelly %:** return on a JPY 100,000 bankroll under WIN staking capped at 1% of the day-start bankroll.
 * **Flat WIN %:** return of JPY 100 on the top pick of every race. Both are settled at official dividends, takeout included.
+
+Two columns of the run files need care:
+
+* **Flat WIN profit** treats a scratched top pick in two ways. `flat_win_profit_jpy` in `runs.csv` backs the next starter
+  (Table 2, Appendix A.5.3). `flat_win_refund_profit_jpy` in `workflow-runs.csv` refunds the ticket (Table 13, Appendix A.5.5).
+  For the runs in both files they differ by at most JPY 160.
+* **Reward** in `workflow-runs.csv` pays the Top-1 term for every forecast (Appendix A.5.2), so `gross_reward` minus
+  `research_fee` can differ from `net_per_race` in `runs.csv`, which pays it only for a validated predictor (§3.4).
 
 All values are aggregates. No race, runner or JRDB record is included.

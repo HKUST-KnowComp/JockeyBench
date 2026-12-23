@@ -9,7 +9,7 @@ import pytest
 from jockeybench.agents.compatible import CompatibleAgent
 from jockeybench.agents.provider import cost_exposure, request_reservation, require_credential
 from jockeybench.canonical import packed
-from jockeybench.errors import BudgetExceeded, Pending, ProviderCostLimit, Rejected
+from jockeybench.errors import BudgetExceeded, ModelMismatch, Pending, ProviderCostLimit, Rejected
 
 
 def agent(**settings):
@@ -56,6 +56,7 @@ def reflect(a, service, day=0):
         ({'max_estimated_cost_usd': 0}, 'threshold'),
         ({'reservation_output_tokens': True}, 'reservation_output_tokens'),
         ({'output_token_field': 'tokens'}, 'output token'),
+        ({'response_model': ' '}, 'response_model'),
     ],
 )
 def test_invalid_provider_settings_are_refused(settings, message):
@@ -100,6 +101,28 @@ def test_network_failures_are_retried_and_never_consume_a_model_call(reflecting,
     assert len(attempts) == 3 and len({a['request_id'] for a in attempts}) == 1
     assert reflecting.state['usage']['model_calls'] == 0 and reflecting.state['provider_failures'] == 3
     assert reflecting.state['pending']['status'] == 'network_pending'
+
+
+def served_as(name):
+    raw = json.loads(reply().getvalue())
+    return lambda *a, **k: io.BytesIO(json.dumps({**raw, 'model': name}).encode())
+
+
+def test_an_answer_from_another_model_stops_the_run_unused(reflecting, monkeypatch):
+    monkeypatch.setattr('urllib.request.urlopen', served_as('replacement'))
+    with pytest.raises(ModelMismatch, match="'replacement', not 'unit'"):
+        agent().reflect(reflecting, {})
+    state = reflecting.state
+    assert state['model_mismatch']['served'] == 'replacement' and state['provider_attempts'][-1]['status'] == 'model_mismatch'
+    assert not state['model_outputs'] and state['usage']['model_calls'] == 0 and state['pending'] is None
+
+
+def test_a_declared_alias_or_an_unnamed_model_is_accepted(reflecting, monkeypatch):
+    monkeypatch.setattr('urllib.request.urlopen', served_as('unit-2026-10-01'))
+    reflect(agent(response_model='unit-2026-10-01'), reflecting, 0)
+    monkeypatch.setattr('urllib.request.urlopen', lambda *a, **k: reply())
+    reflect(agent(), reflecting, 1)
+    assert [o['response_model'] for o in reflecting.state['model_outputs']] == ['unit-2026-10-01', None]
 
 
 @pytest.mark.parametrize('body', ['{"choices":null}', '{"choices":[],"usage":{"estimated_cost":NaN}}'])

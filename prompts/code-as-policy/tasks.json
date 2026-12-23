@@ -1,0 +1,5 @@
+{
+  "initial": "Initial exploration. Build an initial strategy from scratch and save it. No predictions yet.",
+  "revision": "Day complete. You may change strategy or leave it unchanged. No new predictions until next batch.",
+  "repair": "Repair the candidate program with remaining session resources, or choose uniform."
+}

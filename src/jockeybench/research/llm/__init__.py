@@ -1,1 +1,1 @@
-"""Bounded native-action LLM adapter using jrdb_lh.provider transport."""
+"""Provider records shared by every LLM session."""

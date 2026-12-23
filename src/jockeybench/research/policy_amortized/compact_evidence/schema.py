@@ -10,7 +10,6 @@ from pathlib import Path
 from jockeybench.data import catalog as approved
 from jockeybench.canonical import digest
 
-VERSION = 'compact-evidence-v1'
 CATALOG_DIGEST = 'c86927dd02f385c07954e58b023b4ae4830885391e540d43bec4d4b6df7a5022'
 PROJECT_DIGEST = '197f97d688b746c3d8c9b399547180f1adcfc11423e4027dc0cf32507b9104c3'
 
@@ -41,20 +40,6 @@ def schema_fields():
         'training': ('horse_number', 'training', 'missing', 'feature_asof'),
         'condition_stats': ('horse_number', 'groups', 'sample_starts', 'labelled_starts', 'scope'),
     }
-
-
-MODEL_VISIBLE_SEMANTIC_FIELDS = {
-    'package': ('schema', 'race_id', 'entrants', 'observations'),
-    'observation': ('domain', 'arguments', 'observation'),
-    'arguments': ('horse_number',),
-    'domain_observation': {d: schema_fields()[d] for d in ('track_context', 'recent_history', 'training', 'condition_stats')},
-    'nested': {d: schema_fields()[d] for d in ('race_facts', 'runner_facts', 'history_values', 'training_values', 'condition_group', 'history_start')},
-}
-AUDIT_ONLY_FIELDS = {
-    'observations[].provenance': 'EvidenceSDK.package internal evidence/operation linkage; retained in full package.',
-    'observations[].receipt': 'EvidenceSDK.package copies the already-booked tool cost receipt.',
-    'observations[training].observation.billing_scope': 'domains.project describes backend billing granularity, not workout facts.',
-}
 
 
 def checked_keys(value, allowed, location):

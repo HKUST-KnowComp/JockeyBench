@@ -1,1 +1,1 @@
-"""Opt-in A2-Aligned-v1 execution; unchanged A2-v1 research semantics."""
+"""Forecast delivery: one repair, the uniform fallback, and the integrity checks around them."""

@@ -1,8 +1,10 @@
 import json
+from pathlib import Path
 
 import pytest
 
 import jockeybench.cli as cli
+from conftest import native
 
 
 def run(capsys, *argv):
@@ -59,3 +61,50 @@ def test_a_provider_without_its_credential_sends_nothing(capsys, tmp_path, monke
     provider.write_text(json.dumps({'model': 'm', 'base_url': 'https://example.invalid', 'api_key_env': 'UNIT_KEY'}))
     with pytest.raises(cli.Rejected, match='credential is unavailable'):
         cli.make_agent(cli.build_parser().parse_args(['run', '--run-id', 'x', '--provider-config', str(provider)]))
+
+
+def test_help_and_version_need_no_data(capsys):
+    assert cli.main([]) == 0
+    text = capsys.readouterr().out
+    assert all(command in text for command in ('demo', 'code-as-policy', 'llm-as-policy', 'analyze'))
+    assert cli.main(['--version']) == 0 and 'protocol 0.6.1' in capsys.readouterr().out
+
+
+def test_analysis_refuses_real_data_without_the_marker(capsys, tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    for argv in (['analyze', 'baselines'], ['analyze', 'settle', '--run-id', 'x']):
+        code, out = run(capsys, *argv)
+        assert code == 2 and '.experiment-host' in out['reason']
+
+
+def test_synthetic_archive_is_reproducible_and_exempt_from_the_marker(capsys, tmp_path, monkeypatch):
+    from jockeybench.demo import prepare
+    from jockeybench.synthetic import is_synthetic
+
+    monkeypatch.chdir(tmp_path)
+    prepare('demo')
+    prepare('again')
+    schedules = []
+    for folder in ('demo', 'again'):
+        assert is_synthetic(f'{folder}/synthetic.sqlite')
+        code, out = run(capsys, 'code-as-policy', '--config', f'{folder}/code-as-policy.json', 'doctor')
+        assert code == 0 and sum(len(day['races']) for day in out['schedule']) == 24
+        schedules.append(out['schedule'])
+    assert schedules[0] == schedules[1]
+    assert cli.main(['llm-as-policy', '--config', 'demo/llm-as-policy.json', 'doctor']) == 0
+    Path('other.sqlite').write_bytes(b'not a database')
+    assert not is_synthetic('other.sqlite') and not is_synthetic('missing.sqlite')
+
+
+@native
+@pytest.mark.native
+def test_demo_runs_the_pipeline_and_its_run_can_be_settled(capsys, tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    assert cli.main(['demo']) == 0
+    text = capsys.readouterr().out
+    assert '24 scores replayed, 24/24 programs re-executed identically' in text
+    code, out = run(capsys, 'analyze', '--config', 'demo/code-as-policy.json', 'settle', '--run-id', 'simple-logit')
+    assert code == 0 and out['runs']['simple-logit']['races'] == 24
+    settle = ['analyze', '--config', 'demo/code-as-policy.json', 'settle', '--refund-scratched', '--run-id', 'simple-logit']
+    code, refunded = run(capsys, *settle)
+    assert code == 0 and refunded['runs']['simple-logit']['capped_kelly'] == out['runs']['simple-logit']['capped_kelly']

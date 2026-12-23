@@ -9,7 +9,7 @@ from jockeybench.research.profile import provider_settings
 def test_setting_help_requires_no_data_or_credentials(capsys):
     assert cli.main(['--help']) == 0
     help_text = capsys.readouterr().out
-    assert 'code-as-policy (program)' in help_text and 'llm-as-policy (research)' in help_text
+    assert 'code-as-policy' in help_text and 'llm-as-policy' in help_text
 
 
 @pytest.mark.parametrize(

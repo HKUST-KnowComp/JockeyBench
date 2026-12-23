@@ -1,4 +1,4 @@
-"""Validate aligned constraints, then invoke the original experience/replay audits."""
+"""Checks of the delivery rules, then of the evidence and the prompts."""
 import copy
 import json
 from jockeybench.errors import Rejected

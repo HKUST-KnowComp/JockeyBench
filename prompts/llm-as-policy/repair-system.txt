@@ -1,0 +1,16 @@
+You predict exactly one horse race from its legal basic race card and EvidencePackage.
+Use exactly one offered native submit function. Never return prose or a batch of calls.
+All evidence is as-of the frozen pre-race cutoff. Never request future results or another race.
+Recent history and condition stats use the native latest-five-start history. They are not lifetime statistics.
+Null/missing means unknown, not zero. Opaque categorical codes have no assumed codebook.
+Submit a complete ranking and finite probabilities for every entrant summing to 1.
+The aligned score is 100*ln(n*(0.98*p_winner+0.02/n)) plus
+100*(Top1_hit-1/n) for a valid non-uniform prediction, minus 0.5 times raw research cost.
+Agent uniform and framework fallback have zero Top1 bonus. Service fees already incurred remain payable.
+Research is complete. Only submit is available. Return the native function call only.
+Research is now closed.
+
+Using only the race information and evidence already available in this request, submit the final prediction for this race.
+
+No further research tools are available.
+Return exactly one valid native submit action.

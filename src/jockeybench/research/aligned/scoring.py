@@ -1,5 +1,4 @@
-"""Versioned derived evaluator. Never rewrites the trusted legacy score ledger."""
-import copy
+"""Delivery-gated score of a race, derived from the booked ledger without changing it."""
 from jockeybench.errors import Rejected
 from jockeybench.config import Tariff
 from jockeybench.ledger import micro, reconcile

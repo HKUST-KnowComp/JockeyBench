@@ -14,7 +14,7 @@ import urllib.error
 import urllib.request
 
 from ..canonical import packed
-from ..errors import Pending, ProviderCostLimit, Rejected
+from ..errors import ModelMismatch, Pending, ProviderCostLimit, Rejected
 
 MAX_RESPONSE_BYTES = 2 * 1024**2
 RETRYABLE_STATUS = {408, 409, 429}
@@ -36,7 +36,7 @@ def require_prices(settings):
     if settings.get('max_estimated_cost_usd') is not None and any(
         settings.get(k) is None for k in ('input_usd_per_million', 'output_usd_per_million')
     ):
-        raise Rejected('max_estimated_cost_usd needs input_usd_per_million and output_usd_per_million (docs/MODELS.md)')
+        raise Rejected('max_estimated_cost_usd needs input_usd_per_million and output_usd_per_million (docs/RUNNING.md)')
 
 
 def request_reservation(settings, body):
@@ -113,6 +113,24 @@ def parse_response(raw):
             raise ValueError('Invalid tool-call envelope')
         ids.add(call['id'])
     return result
+
+
+def check_served_model(service, settings, result, attempt):
+    """Stop when the response names another model: hosts may silently serve a replacement for a retired one.
+
+    ``response_model`` in the provider file is the name the endpoint is expected to report (default: ``model``).
+    A response that names no model is accepted and recorded as such.
+    """
+    served, expected = result.get('model'), settings.get('response_model', settings['model'])
+    if served is None or served == expected:
+        return
+    attempt.update(status='model_mismatch', response_model=served)
+    service.state.update(pending=None, model_mismatch={'expected': expected, 'served': served, 'request_id': attempt['request_id']})
+    service.persist()
+    raise ModelMismatch(
+        f'The endpoint answered as {served!r}, not {expected!r}. If this is the same model under another name, start a new run '
+        'with "response_model" set to that name in the provider file; otherwise the requested model is no longer served.'
+    )
 
 
 def _count_failure(state):
