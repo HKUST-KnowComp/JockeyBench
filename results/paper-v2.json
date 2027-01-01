@@ -540,7 +540,7 @@
   "tables": "Tables 3, 8, 13 and 14",
   "models": 9,
   "runs_per_model_per_workflow": 3,
-  "source": "values as printed in the paper",
+  "source": "arXiv v2 with complete GLM-5.3 LLM-as-policy reruns for rounds 1 and 2. Updated aggregates use unrounded run values. Original rounds are in superseded-runs.csv.",
   "summary": [
    {
     "workflow": "code-as-policy",
@@ -552,11 +552,11 @@
    },
    {
     "workflow": "LLM-as-policy",
-    "log_gain": 0.316,
-    "top1_pct": 21.9,
-    "fee_per_race": 25.6,
-    "net_per_race": 20.5,
-    "kelly_pnl_jpy": -40192
+    "log_gain": 0.317,
+    "top1_pct": 22.0,
+    "fee_per_race": 24.9,
+    "net_per_race": 21.4,
+    "kelly_pnl_jpy": -39274
    }
   ],
   "code_as_policy_better_on": {
@@ -681,25 +681,25 @@
      "net": 13598.63
     },
     "llm_as_policy": {
-     "log_gain_mean": 0.263,
-     "log_gain_sd": 0.034,
-     "top1_pct": 21.19,
-     "top1_sd": 3.4,
-     "top3_pct": 40.12,
-     "top3_sd": 1.43,
+     "log_gain_mean": 0.264,
+     "log_gain_sd": 0.032,
+     "top1_pct": 22.02,
+     "top1_sd": 2.97,
+     "top3_pct": 40.71,
+     "top3_sd": 0.53,
      "flat_win_refund_profit_jpy": [
-      -7140,
-      -8280,
+      -4570,
+      -11570,
       2230
      ],
      "kelly_profit_jpy": [
-      -46750,
-      -45290,
+      -19170,
+      -48100,
       32810
      ],
-     "gross_reward": 12976.74,
-     "research_fee": 10878.6,
-     "net": 2098.14
+     "gross_reward": 13276.18,
+     "research_fee": 8760.78,
+     "net": 4515.4
     }
    },
    {

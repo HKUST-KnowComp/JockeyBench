@@ -233,18 +233,22 @@ def workflow_tables(doc):
 def render(doc):
     paper, main, window = doc['paper'], doc['main'], doc['window']
     summary, per_model = workflow_tables(doc)
+    llm_runs = [row for row in read('workflow-runs.csv') if row['workflow'] == 'LLM-as-policy']
+    resumed = sum(row['resumed'] == 'yes' for row in llm_runs)
+    rebuilt = sum(row['report_rebuilt'] == 'yes' for row in llm_runs)
     days = window['race_days']
     return f"""# Results
 
-Numbers of [arXiv:{paper['arxiv']}{paper['version']}](https://arxiv.org/abs/{paper['arxiv']}{paper['version']}). All runs use the
+Results based on [arXiv:{paper['arxiv']}{paper['version']}](https://arxiv.org/abs/{paper['arxiv']}{paper['version']}), with the workflow update described below. All runs use the
 same {window['races']} JRA races over {len(days)} race days ({days[0]} to {days[-1]}).
 
 | File | Contents |
 | --- | --- |
 | [`runs.csv`](runs.csv) | One row per code-as-policy run: {main['configurations']} configurations × {main['runs_per_arm']} rounds × Reflect and Frozen |
 | [`runs-daily.csv`](runs-daily.csv) | Mean log gain of each of those runs on each race day |
-| [`workflow-runs.csv`](workflow-runs.csv) | The 54 runs of the workflow comparison: the values behind Tables 3, 8, 13 and 14 |
-| [`paper-v2.json`](paper-v2.json) | The table values |
+| [`workflow-runs.csv`](workflow-runs.csv) | The 54 runs used to update Tables 3, 8, 13 and 14 |
+| [`superseded-runs.csv`](superseded-runs.csv) | Original GLM-5.3 LLM-as-policy rounds 1 and 2 from arXiv v2 and the reason for replacement |
+| [`paper-v2.json`](paper-v2.json) | Table values including the updated workflow comparison |
 
 `python scripts/check_results.py` recomputes Tables 2, 3, 8, 13 (run profits) and 14 from these files, with every standard error and Holm-adjusted
 p-value, and regenerates this page. `round` is the repeat number of the paper: rounds 1 to 3 of nine models form the workflow
@@ -262,8 +266,17 @@ Each row averages {main['runs_per_arm']} Reflect runs, each paired with a Frozen
 
 ## Tables 3 and 8: code-as-policy vs. LLM-as-policy
 
-{doc['workflow_comparison']['models']} models, {doc['workflow_comparison']['runs_per_model_per_workflow']} runs per model per workflow. Of the 27 LLM-as-policy runs, 7 resumed from a checkpoint
-and 3 had their report rebuilt after the last race; no sealed forecast changed.
+{doc['workflow_comparison']['models']} models, {doc['workflow_comparison']['runs_per_model_per_workflow']} runs per model per workflow. Of the {len(llm_runs)} LLM-as-policy runs, {resumed} resumed from a checkpoint
+and {rebuilt} had their reports rebuilt after the last race. Neither procedure changed any sealed forecast.
+
+After arXiv v2, we replaced GLM-5.3 LLM-as-policy rounds 1 and 2 with complete reruns because API rate limits
+(HTTP 429) triggered the cost guard. This affected 27 of 29 fallback forecasts in round 1 and all 39 in round 2.
+Of the 27 in round 1, 23 were tagged `cost_safety_stop` and 4 were tagged `runtime_failure` with the same cost stop
+recorded at finalization. The two remaining fallbacks followed invalid terminal actions.
+
+The updated GLM-5.3 and overall LLM-as-policy results therefore differ from v2. We kept round 3 and all code-as-policy
+runs unchanged. The round 2 rerun includes seven scored day-1 fallbacks caused by model-generated requests exceeding
+the context limit. See [`superseded-runs.csv`](superseded-runs.csv) for the original two runs.
 
 {summary}
 

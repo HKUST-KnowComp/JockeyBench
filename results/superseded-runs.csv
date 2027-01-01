@@ -1,0 +1,3 @@
+model,model_id,workflow,round,run_id,log_gain,top1_hits,top3_hits,gross_reward,research_fee,flat_win_refund_profit_jpy,kelly_profit_jpy,resumed,updater_check_failed,report_rebuilt,probabilities_renormalised,reason
+GLM-5.3,zai-org/GLM-5.3,LLM-as-policy,1,Active-v3-glm53full-Adaptive-R1-324-20261019-fresh-a01-continuation-c01,0.262165,68,399,12878.7808,12159.0966,-7140,-46750,yes,yes,no,no,Replaced after arXiv v2 because HTTP 429 rate limits triggered fallback forecasts
+GLM-5.3,zai-org/GLM-5.3,LLM-as-policy,2,Active-v3-glm53full-Adaptive-R2-324-20261019-fresh-a01-continuation-c01,0.22956,58,374,10822.3619,9089.2882,-8280,-45290,yes,yes,no,no,Replaced after arXiv v2 because HTTP 429 rate limits triggered fallback forecasts
