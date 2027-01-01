@@ -1,14 +1,15 @@
 # Results
 
-Numbers of [arXiv:2610.19589v2](https://arxiv.org/abs/2610.19589v2). All runs use the
+Results based on [arXiv:2610.19589v2](https://arxiv.org/abs/2610.19589v2), with the workflow update described below. All runs use the
 same 324 JRA races over 10 race days (2024-01-06 to 2024-02-03).
 
 | File | Contents |
 | --- | --- |
 | [`runs.csv`](runs.csv) | One row per code-as-policy run: 29 configurations × 5 rounds × Reflect and Frozen |
 | [`runs-daily.csv`](runs-daily.csv) | Mean log gain of each of those runs on each race day |
-| [`workflow-runs.csv`](workflow-runs.csv) | The 54 runs of the workflow comparison: the values behind Tables 3, 8, 13 and 14 |
-| [`paper-v2.json`](paper-v2.json) | The table values |
+| [`workflow-runs.csv`](workflow-runs.csv) | The 54 runs used to update Tables 3, 8, 13 and 14 |
+| [`superseded-runs.csv`](superseded-runs.csv) | Original GLM-5.3 LLM-as-policy rounds 1 and 2 from arXiv v2 and the reason for replacement |
+| [`paper-v2.json`](paper-v2.json) | Table values including the updated workflow comparison |
 
 `python scripts/check_results.py` recomputes Tables 2, 3, 8, 13 (run profits) and 14 from these files, with every standard error and Holm-adjusted
 p-value, and regenerates this page. `round` is the repeat number of the paper: rounds 1 to 3 of nine models form the workflow
@@ -61,20 +62,29 @@ Each row averages 5 Reflect runs, each paired with a Frozen control. Rows are ra
 
 ## Tables 3 and 8: code-as-policy vs. LLM-as-policy
 
-9 models, 3 runs per model per workflow. Of the 27 LLM-as-policy runs, 7 resumed from a checkpoint
-and 3 had their report rebuilt after the last race; no sealed forecast changed.
+9 models, 3 runs per model per workflow. Of the 27 LLM-as-policy runs, 5 resumed from a checkpoint
+and 3 had their reports rebuilt after the last race. Neither procedure changed any sealed forecast.
+
+After arXiv v2, we replaced GLM-5.3 LLM-as-policy rounds 1 and 2 with complete reruns because API rate limits
+(HTTP 429) triggered the cost guard. This affected 27 of 29 fallback forecasts in round 1 and all 39 in round 2.
+Of the 27 in round 1, 23 were tagged `cost_safety_stop` and 4 were tagged `runtime_failure` with the same cost stop
+recorded at finalization. The two remaining fallbacks followed invalid terminal actions.
+
+The updated GLM-5.3 and overall LLM-as-policy results therefore differ from v2. We kept round 3 and all code-as-policy
+runs unchanged. The round 2 rerun includes seven scored day-1 fallbacks caused by model-generated requests exceeding
+the context limit. See [`superseded-runs.csv`](superseded-runs.csv) for the original two runs.
 
 | Workflow | Log gain | Top-1 % | Fee / race | Net / race | Kelly P&L (JPY) |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | code-as-policy | 0.392 | 25.5 | 15.9 | 41.2 | −17,737 |
-| LLM-as-policy | 0.316 | 21.9 | 25.6 | 20.5 | −40,192 |
+| LLM-as-policy | 0.317 | 22.0 | 24.9 | 21.4 | −39,274 |
 | Code-as-policy better on | 7/9 | 8/9 | 9/9 | 8/9 | 7/9 |
 
 | Model | Log gain: code | Log gain: LLM | Top-1 %: code | Top-1 %: LLM | Top-3 %: code | Top-3 %: LLM |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | DeepSeek-V4-Flash | 0.269 ± 0.180 | 0.297 ± 0.030 | 22.94 ± 2.28 | 22.22 ± 1.63 | 41.60 ± 3.08 | 41.70 ± 0.97 |
 | DeepSeek-V4.1-Flash | 0.233 ± 0.052 | 0.277 ± 0.015 | 21.09 ± 4.03 | 21.50 ± 2.62 | 37.93 ± 1.70 | 41.87 ± 0.45 |
-| GLM-5.3 | 0.422 ± 0.065 | 0.263 ± 0.034 | 25.82 ± 0.99 | 21.19 ± 3.40 | 44.03 ± 1.28 | 40.12 ± 1.43 |
+| GLM-5.3 | 0.422 ± 0.065 | 0.264 ± 0.032 | 25.82 ± 0.99 | 22.02 ± 2.97 | 44.03 ± 1.28 | 40.71 ± 0.53 |
 | GLM-5.3-Flash | 0.410 ± 0.015 | 0.258 ± 0.012 | 25.00 ± 0.82 | 21.09 ± 1.78 | 44.14 ± 0.00 | 40.57 ± 0.86 |
 | GPT-6-Astra | 0.520 ± 0.009 | 0.491 ± 0.028 | 30.14 ± 0.47 | 26.65 ± 1.55 | 48.15 ± 1.16 | 46.16 ± 0.49 |
 | GPT-6-Luna | 0.236 ± 0.165 | 0.112 ± 0.146 | 20.58 ± 4.50 | 12.96 ± 5.56 | 40.12 ± 3.12 | 32.03 ± 7.08 |

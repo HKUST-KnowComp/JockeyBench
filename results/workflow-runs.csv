@@ -11,8 +11,8 @@ DeepSeek-V4.1-Flash,deepseek-ai/DeepSeek-V4.1-Flash,LLM-as-policy,3,Active-v3-de
 DeepSeek-V4.1-Flash,deepseek-ai/DeepSeek-V4.1-Flash,code-as-policy,1,deepinfra-deepseek-v41flash-high-324-v060,0.181399,58,353,9261.9427,5176.99,-9660,-59510,,,,
 DeepSeek-V4.1-Flash,deepseek-ai/DeepSeek-V4.1-Flash,code-as-policy,2,deepinfra-deepseek-v41flash-high-324-rep2-v060,0.285998,83,367,15150.9575,7063.1003,-1800,-23540,,,,
 DeepSeek-V4.1-Flash,deepseek-ai/DeepSeek-V4.1-Flash,code-as-policy,3,deepinfra-deepseek-v41flash-high-324-rep3-v060,0.230272,64,386,11445.4274,6301.0771,-9300,-44990,,,,
-GLM-5.3,zai-org/GLM-5.3,LLM-as-policy,1,Active-v3-glm53full-Adaptive-R1-324-20261019-fresh-a01-continuation-c01,0.262165,68,399,12878.7808,12159.0966,-7140,-46750,yes,yes,no,no
-GLM-5.3,zai-org/GLM-5.3,LLM-as-policy,2,Active-v3-glm53full-Adaptive-R2-324-20261019-fresh-a01-continuation-c01,0.22956,58,374,10822.3619,9089.2882,-8280,-45290,yes,yes,no,no
+GLM-5.3,zai-org/GLM-5.3,LLM-as-policy,1,aa-v11-20261127-glm-main-replace-r1-mini-a02,0.261464,73,390,13356.0663,7702.3809,-4570,-19170,no,no,no,no
+GLM-5.3,zai-org/GLM-5.3,LLM-as-policy,2,aa-v11-20261127-glm-main-replace-r2-mini-a01,0.233296,61,400,11243.4112,7192.5395,-11570,-48100,no,no,no,no
 GLM-5.3,zai-org/GLM-5.3,LLM-as-policy,3,Active-v3-glm53full-Adaptive-R3-324-20261025-fresh-a02-continuation-c01,0.297668,80,397,15229.0636,11387.4162,2230,32810,yes,no,no,no
 GLM-5.3,zai-org/GLM-5.3,code-as-policy,1,deepinfra-glm53-high-324-v060,0.351678,85,414,17479.0012,5718.4482,-3700,-33750,,,,
 GLM-5.3,zai-org/GLM-5.3,code-as-policy,2,deepinfra-glm53-high-324-rep2-v060,0.47821,80,438,21078.634,5098.33,-6310,-26160,,,,
